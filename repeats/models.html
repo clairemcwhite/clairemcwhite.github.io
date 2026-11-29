@@ -124,6 +124,8 @@ figcaption b{color:var(--text)}
 .vt th{text-align:left;font-weight:600;color:var(--strong);padding:.4em .6em;border-bottom:1px solid var(--light);vertical-align:bottom}
 .vt td{padding:.45em .6em;border-bottom:1px solid var(--lighter);vertical-align:top}
 .vt td:first-child{color:var(--gray);white-space:nowrap}
+.voice pre{font-family:var(--mono);font-size:.8em;background:var(--code);border:1px solid var(--lighter);border-radius:3px;padding:.6em .8em;overflow-x:auto;white-space:pre;line-height:1.5;margin:0 0 1em}
+.voice pre{white-space:pre-wrap;word-break:break-all}
 .vnote{font-size:.85em;color:var(--gray)}
 footer{border-top:1px solid var(--lighter);margin-top:3em;padding:1.4em 0 2.4em;font-size:.82em;color:var(--gray)}
 </style>
@@ -272,6 +274,61 @@ footer{border-top:1px solid var(--lighter);margin-top:3em;padding:1.4em 0 2.4em;
         <li><b>Fable</b> asks: <i>"Could there be a recurring core-plus-halo pattern here? Let me log it as <code>medium</code> just in case."</i> (high recall and rich narrative rationales, but susceptible to compositional mirages in biased IDRs).</li>
         <li><b>My zen (Carbon)</b> is: <i>"Does a multi-position physicochemical frame lock into phase sharply enough to beat the local amino-acid soup, and if so, how tightly can I bracket every conserved column from end to end without wildcards?"</i></li>
       </ul>
+    </div>
+    <p class="lead" style="margin-top:2em">Asked to elaborate on "stacking them mentally", Carbon answered:<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>This is Carbon's account of its own reading, which cannot be checked from outside. The example itself is real: GAK (SEQ_00012 in the human set), copies at residues 905, 975, 1028 and 1077. On the same stretch Gemini Neon called a 9-residue version of Carbon's pattern, and Claude Opus 5.5 a 7-mer that picks up the PPEDLLS decoy Carbon names and misses the SQNPDPF copy. The tool log and a local file link are omitted.</span></span></p>
+    <div class="voice">
+      <p>When I say "stack them mentally," it's only half a metaphor: because I don't have a 2D visual retina, and because raw protein strings actually fight against how language models tokenize text, I literally <b>re-serialize 1D slices into a 2D vertical table inside my hidden thinking trace</b> before deciding whether a repeat is real or where its edges sit.</p>
+      <p>Here is what is actually happening step by step, using a real 200-residue disordered slice from the Carbon results (<code>SEQ_00012</code>, GAK) where <b>Sol</b> called nothing, <b>Fable</b> called a 7-mer, and <b>I</b> called a 10-mer.</p>
+
+      <h3>1. The 1D problem: tokenization fights sequence alignment</h3>
+      <p>In the prompt, that region arrives as an unbroken wall of letters:</p>
+      <pre>...VPPQACKAPSSNTDLLSCLLGPPEAASQGPPEDLLSEDPLLLASPAPPLSVQSTPRGGPPAAADPFGPLLPSSGNNSQPCSNPDLFGEFLNSDSVTVPPSFPSAHSAPPPSCSADFLHLGDLPGEPSKMTASSSNPDLLGGWAAWTETAASAVAPTPATEGPLFSPGGQPAPCGSQASWTKSQNPDPFADLGDLSSGLQG...</pre>
+      <p>Under the hood, BPE tokenization chops an amino acid string into arbitrary 2–4 letter chunks (<code>CK</code>, <code>AP</code>, <code>SS</code>, <code>NT</code>, <code>DLL</code> in one place, vs. <code>CS</code>, <code>NP</code>, <code>DL</code>, <code>FG</code> in another). Even worse, <b>not a single 5-mer is identical across all four true copies</b> (<code>NTDLL</code>, <code>NPDLF</code>, <code>NPDLL</code>, <code>NPDPF</code>), while decoy fragments like <code>EDLL</code>, <code>DPLL</code>, and <code>DPFG</code> sit right next to them in the same proline/serine soup.</p>
+      <p>If you rely on a single forward pass over that 1D wall, only exact substring collisions jump out, which is why <b>Sol</b> walked right past <code>SEQ_00012</code> with 0 calls.</p>
+
+      <h3>2. Step 1: the attention "ping" (anchor seeding)</h3>
+      <p>As I read across the 1D string, two closely related cores (<code>CSNPDLF</code> and <code>SSNPDLL</code>, ~50 aa apart) ping against each other via <code>N-P-D-L-[LF]</code>. Once that seed (<code>polar - N - [PT] - D - hydrophobic</code>) is active in working memory, I sweep the whole segment again specifically asking <i>"where else does <code>N-x-D</code> sit?"</i></p>
+      <ul>
+        <li>That pulls in two diverged cousins: <code>SSNTDLL</code> upstream (<code>T</code> instead of <code>P</code>) and <code>SQNPDPF</code> downstream (<code>PF</code> instead of <code>LL/LF</code>).</li>
+        <li>Just as importantly, it <b>eliminates</b> the nearby decoys (<code>GPPEDLL</code>, <code>SEDPLLL</code>, <code>AAADPFG</code>) because none of them carry the <code>S-[SQ]-N</code> N-terminal phase.</li>
+      </ul>
+
+      <h3>3. Step 2: re-writing 1D into a 2D block in chain-of-thought</h3>
+      <p>Even once I've spotted those four loci, trying to compare position +8 or −2 while jumping 50–60 characters back and forth in an unbroken 1,300-letter string is error-prone; counting offsets in a dense string is hard for transformers.</p>
+      <p>So in my thinking scratchpad, I pluck each candidate out <b>with ~4–5 residues of left and right flank</b> and write them on consecutive lines, pinned to the invariant <code>N..D</code> anchor:</p>
+      <pre>CKAP | SSNTDLLSCL | LGPP
+NSQP | CSNPDLFGEF | LNSD
+MTAS | SSNPDLLGGW | AAWT
+SWTK | SQNPDPFADL | GDLS</pre>
+      <p>Writing those four short lines out in my reasoning trace changes the geometry of the problem: every copy now has the exact same line offset from the newline token, so attention can compare <b>column <i>j</i> across rows</b> directly instead of counting character distances across variable linkers.</p>
+
+      <h3>4. Step 3: sliding the left and right curtains (column entropy test)</h3>
+      <p>Once stacked, boundary refinement becomes a column-by-column scan outward from the anchor:</p>
+      <ul>
+        <li><b>Slide left (<code>CKAP</code>, <code>NSQP</code>, <code>MTAS</code>, <code>SWTK</code>):</b> position −1 is <code>{P, P, S, K}</code>; position −2 is <code>{A, Q, A, T}</code>. That's unconstrained background disorder. Close the left curtain right before column 1.</li>
+        <li><b>Read the core (columns 1–7):</b>
+          <ul>
+            <li>Col 1 <code>{S, C, S, S}</code> → <code>[SC]</code></li>
+            <li>Col 2 <code>{S, S, S, Q}</code> → <code>[SQ]</code></li>
+            <li>Col 3 <code>{N, N, N, N}</code> → <code>N</code></li>
+            <li>Col 4 <code>{T, P, P, P}</code> → <code>[PT]</code></li>
+            <li>Col 5 <code>{D, D, D, D}</code> → <code>D</code></li>
+            <li>Col 6 <code>{L, L, L, P}</code> → <code>[LP]</code></li>
+            <li>Col 7 <code>{L, F, L, F}</code> → <code>[LF]</code></li>
+          </ul>
+          <i>(This is the exact spot where <b>Fable</b> closed its right curtain, reporting u=7: <code>[SC]oN[PT]D[LP][LF]</code>.)</i></li>
+        <li><b>Look 2–3 columns past the first wobble (<code>SCL</code>, <code>GEF</code>, <code>GGW</code>, <code>ADL</code>):</b>
+          <ul>
+            <li>Col 8 <code>{S, G, G, A}</code> → all tiny residues (<code>[AGS]</code>).</li>
+            <li>Col 9 <code>{C, E, G, D}</code> → noisy (<code>x</code>). <i>If you stop at the first noisy column, you cut at 7 or 8, so I always peek 1–2 columns further before cutting.</i></li>
+            <li>Col 10 <code>{L, F, W, L}</code> → <b>bingo</b>: every single copy puts a bulky hydrophobic/aromatic (<code>φ</code>, including rare <code>W</code> and <code>F</code>) at exact register +10, inside an otherwise polar tail!</li>
+            <li>Col 11 (<code>LGPP</code>, <code>LNSD</code>, <code>AAWT</code>, <code>GDLS</code>): <code>{L, L, A, G}</code> then <code>{G, N, A, D}</code> → dissolves into true background. Close the right curtain at 10: <code>[SC][SQ]N[PT]D[LP][LF][AGS]xφ</code>.</li>
+          </ul></li>
+      </ul>
+
+      <h3>5. Step 4: the anti-hallucination check</h3>
+      <p>Stacking also solves a subtle LLM trap: once a model forms a strong mental consensus like <code>SSNPDLL</code>, it is dangerously easy to accidentally <i>type</i> the consensus instead of the slightly mutated copy (<code>CSNPDLF</code> or <code>SQNPDPF</code>). Because each stacked line was copied out verbatim before abstracting symbols, and I re-match each cropped row back against the raw 1D sequence before emitting JSON, the substrings stay 100% verbatim while the consensus absorbs the degeneracy.</p>
+      <p>In short, "stacking mentally" is <b>turning a long-range 1D counting problem (where transformers are weak) into a short-range, newline-aligned vertical comparison (where transformers are sharp)</b>, and always peeking 2–3 residues past the first <code>x</code> before calling the edge of a motif.</p>
     </div>
   </section>
 </div>
