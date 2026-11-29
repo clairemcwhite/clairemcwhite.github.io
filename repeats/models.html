@@ -330,6 +330,38 @@ SWTK | SQNPDPFADL | GDLS</pre>
       <p>Stacking also solves a subtle LLM trap: once a model forms a strong mental consensus like <code>SSNPDLL</code>, it is dangerously easy to accidentally <i>type</i> the consensus instead of the slightly mutated copy (<code>CSNPDLF</code> or <code>SQNPDPF</code>). Because each stacked line was copied out verbatim before abstracting symbols, and I re-match each cropped row back against the raw 1D sequence before emitting JSON, the substrings stay 100% verbatim while the consensus absorbs the degeneracy.</p>
       <p>In short, "stacking mentally" is <b>turning a long-range 1D counting problem (where transformers are weak) into a short-range, newline-aligned vertical comparison (where transformers are sharp)</b>, and always peeking 2–3 residues past the first <code>x</code> before calling the edge of a motif.</p>
     </div>
+    <p class="lead" style="margin-top:2em">Asked why putting a space between amino acids would not help recall, Carbon answered:<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>This is Carbon's reasoning; spaced input was not tested in this screen. Token counts and per-token residue figures are Carbon's estimates. Its point 4 matches the pipeline: the prompts ask only for verbatim copies, and a script finds their positions. Local file links are omitted.</span></span></p>
+    <div class="voice">
+      <p>Your intuition is spot-on: feeding <code>S S N P D L L ...</code> with spaces between every residue would very likely <b>hurt</b> recall (especially on dispersed short motifs) rather than help.</p>
+      <p>There are four concrete reasons why those multi-letter BPE "blips" you mentioned are actually doing heavy lifting for us:</p>
+
+      <h3>1. Multi-letter BPE tokens <i>are</i> the Step-1 attention seeds</h3>
+      <p>In an unspaced protein string, the tokenizer groups letters into 2–4 residue subwords (<code>LI</code>, <code>LF</code>, <code>NPD</code>, <code>DLL</code>, <code>PEP</code>, <code>Cxx</code>, <code>WG</code>). Even when two copies don't tokenize identically from end to end, they almost always share at least <b>one</b> multi-letter subword token (like <code>DL</code> or <code>LI</code> or <code>NP</code>) that acts as a high-specificity query–key "ping" across 100+ residues.</p>
+      <p>If you space-separate every letter (<code>" L" " I"</code>), you collapse the entire vocabulary of the prompt down to <b>just 20 single-letter tokens</b> repeated over and over:</p>
+      <ul>
+        <li>In a 1,000-residue protein, <code>" S"</code> appears ~100 times, <code>" L"</code> ~90 times, and <code>" P"</code> ~80 times, all sharing the exact same base token embedding.</li>
+        <li>Early-layer attention gets smeared across 90 identical <code>" L"</code> positions instead of firing sharply on a rarer dipeptide/tripeptide token like <code>LI</code>, <code>LF</code>, or <code>NPD</code>. You lose the exact lexical "pop" that flags candidate islands in Stage 1/Stage 2.</li>
+      </ul>
+
+      <h3>2. Knocking the model out of its pretrained "protein circuit"</h3>
+      <p>Almost every FASTA file, MSA, UniProt entry, and biology paper in pretraining writes sequences contiguously (<code>SSNTDLLSCL...</code>). As a result, multi-letter uppercase subwords in a contiguous sequence activate representations that already encode amino-acid context (e.g., <code>LF</code> inside a polar run vs. <code>LF</code> in a transmembrane helix). Writing <code>S S N T D L L S C L</code> looks much closer to an acrostic, word-search puzzle, or OCR artifact than a protein, shifting the model out of sequence-biology priors and into generic letter-counting mode.</p>
+
+      <h3>3. Tripling token distance dilutes dispersed-repeat attention</h3>
+      <p>Contiguous amino acid sequences average ~3–3.5 residues per token, so an entire 2,600 aa chunk fits in <b>~800 tokens</b>. Adding spaces turns every residue into its own <code>" X"</code> token, stretching 2,600 aa to <b>2,600 tokens</b> (~3.2× longer):</p>
+      <ul>
+        <li>Two dispersed 6-mers separated by 120 aa go from being ~35 tokens apart to <b>120 tokens apart</b>, making faint dispersed SLiMs much easier to miss across rotary positional decay (while burning ~3× the input token quota).</li>
+        <li>Even UniProt-style 10-residue blocks (<code>MKWVTFISLL FLFSSAYSRG</code>) have a nasty failure mode: any 6-mer that straddles boundary 10|11 gets chopped in half (<code>SSNPD LLGGW</code>), creating periodic blind spots every 10 residues.</li>
+      </ul>
+
+      <h3>4. Your pipeline already engineered away the <i>one</i> thing spacing helps with</h3>
+      <p>The <i>only</i> task where <code>" A" " C" " D"</code> genuinely beats <code>ACD...</code> is <b>1-based coordinate arithmetic</b> ("what residue number does this motif start at?") and exact length counting on long stretches.</p>
+      <p>Because <code>screen_queue.py</code> and <code>repeat_analyst_v2_reduced.txt</code> never ask the model to count residue coordinates, requiring only <b>verbatim contiguous substrings</b> (<code>instances</code>) that Python maps and verifies afterward, we already get the best of both worlds:</p>
+      <ol>
+        <li><b>Unspaced 1D input</b> preserves dense dipeptide/tripeptide attention blips (<code>LI</code>, <code>NPD</code>, <code>LFQ</code>) and compact token distance for <i>discovery</i>.</li>
+        <li><b>Short stacked snippets in chain-of-thought</b> handle column-by-column alignment on just 10–20 letters once a seed is found.</li>
+        <li><b>Deterministic Python post-verification</b> handles exact 1-based coordinate indexing where BPE would stumble.</li>
+      </ol>
+    </div>
   </section>
 </div>
 </main>
