@@ -424,6 +424,17 @@ details.prompt{margin-top:1.4em}
 details.prompt summary{cursor:pointer;color:var(--strong);font-weight:600;font-size:.92em}
 details.prompt .pl{font-size:.78em;color:var(--gray);margin:1em 0 .3em}
 details.prompt pre{background:var(--code);border:1px solid var(--lighter);padding:.9em 1em;font-family:var(--mono);font-size:.74em;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:28em;overflow:auto;margin:0;color:var(--strong)}
+.msub[id]{scroll-margin-top:1em}
+.runkit{margin-top:.9em;border:1px solid var(--lighter);background:var(--paper)}
+.rktabs{display:flex;border-bottom:1px solid var(--lighter)}
+.rktabs button{font:inherit;font-size:.88em;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.55em 1.1em;color:var(--gray);cursor:pointer}
+.rktabs button[aria-selected="true"]{color:var(--strong);font-weight:600;border-bottom-color:var(--strong)}
+.rktabs button:focus-visible,.rkcopy:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.rkbar{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.55em .8em .55em 1em;font-size:.82em;color:var(--gray)}
+.rkbar b{color:var(--strong);font-weight:600}
+.rkcopy{font:inherit;font-size:.95em;font-weight:600;padding:.3em .9em;border:1px solid var(--strong);background:var(--strong);color:var(--paper);cursor:pointer;white-space:nowrap}
+.rkcopy.done{background:var(--paper);color:var(--strong)}
+.runkit pre{background:var(--code);border-top:1px solid var(--lighter);padding:.9em 1em;font-family:var(--mono);font-size:.72em;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:26em;overflow:auto;margin:0;color:var(--strong)}
 details.figs{margin-top:2em}
 details.figs>summary{cursor:pointer;color:var(--strong);font-weight:600;font-size:.95em}
 .novelset summary{font-size:1em}
@@ -501,7 +512,7 @@ tr.dk-on td:first-child{box-shadow:inset 3px 0 0 var(--strong)}
       <span class="lab">Other patterns</span><span class="grp"><a href="#ptmFixWrap">Repeat PTMs</a><a href="#arch8">Structured repeat types</a></span>
     </nav>
     <nav class="links ql" aria-label="Methods">
-      <span class="lab">Methods</span><span class="grp"><a href="#method">Method</a><a href="./models.html">Model comparison</a></span>
+      <span class="lab">Methods</span><span class="grp"><a href="#method">Method</a><a href="#run">Run it yourself</a><a href="./models.html">Model comparison</a></span>
     </nav>
     <nav class="links ql sp" aria-label="Species catalogs and data">
       <span class="lab">Species catalogs</span><span class="grp"><a href="./human.html">Human</a><a href="./yeast.html">Yeast</a><a href="./arabidopsis.html">Arabidopsis</a><a href="./drosophila.html">Drosophila</a><a href="./ecoli.html">E. coli</a><a href="./bsubtilis.html">B. subtilis</a><a href="./haloferax.html">H. volcanii</a><a href="./mjannaschii.html">M. jannaschii</a><a href="./mimivirus.html">Mimivirus</a><a href="./vaccinia.html">Vaccinia</a><a href="./herpesviruses.html">Herpesviruses</a><a href="catalog.json" download>Data (JSON)</a><span class="off">Preprint in preparation</span></span>
@@ -808,6 +819,1772 @@ M...</pre>
         <span><code>+</code> basic (KR)</span><span><code>-</code> acidic (DE)</span><span><code>o</code> polar (STNQ)</span>
       </div>
     </div>
+    <h3 class="msub" id="run">Run it yourself</h3>
+    <p class="mtxt">Open a new session in an empty folder, attach a protein FASTA and paste the box for your app. It writes the instruction file, the analyst prompt and a small script, runs the screen and returns tables of repeat arrays and their copies.<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>The script blinds the sequences, packs them four to a prompt (at most 2,600 aa), checks that every quoted copy appears verbatim in its sequence, gives copies 1-based full-protein coordinates and unblinds at the end; it never searches for repeats. Each prompt goes to its own analyst with no tools. Proteins over 5,000 aa are read as 3,000 aa windows overlapping by 500. Set MODE to reduced to cut each protein to its predicted disordered regions first, as for the other species (needs metapredict). The FASTA is used as given, so collapse it to one entry per gene first if it holds isoforms.</span></span></p>
+    <!--RUNKIT:BEGIN--><div class="runkit" id="runkit"><div class="rktabs" role="tablist" aria-label="Setup by app"><button type="button" role="tab" id="rk-t-claude" aria-controls="rk-p-claude" aria-selected="true">Claude</button><button type="button" role="tab" id="rk-t-codex" aria-controls="rk-p-codex" aria-selected="false" tabindex="-1">ChatGPT</button><button type="button" role="tab" id="rk-t-antigravity" aria-controls="rk-p-antigravity" aria-selected="false" tabindex="-1">Gemini</button></div><div class="rkpanel" role="tabpanel" id="rk-p-claude" aria-labelledby="rk-t-claude"><div class="rkbar"><span>Paste into a new <b>Claude Code</b> session, as run for Claude Fable 5.2</span><button type="button" class="rkcopy" data-src="rk-pre-claude">Copy</button></div><pre id="rk-pre-claude">Set up a blinded protein repeat screen in this folder and run it on the FASTA file I attached.
+
+MODE: full
+(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. Reduced mode needs `pip install metapredict`; if that fails, stop and tell me.)
+
+1. Create each file below with exactly the text between its BEGIN and END lines (not the markers).
+2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa file in this folder; if there is none, stop and ask me for one.
+3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced).
+4. Follow CLAUDE.md until the screen is complete, then give me the export summary.
+
+===== BEGIN FILE: CLAUDE.md =====
+# Blinded repeat screen (Claude Code)
+
+Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`) reads only predicted disordered regions with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` shows which.
+
+## Rules (do not change)
+1. **The model reads every sequence itself.** Never write or run code (regex, k-mers, alignment, dotplots, periodicity, HMMs, repeat finders) to find, filter or score repeats. `screen.py` only blinds and packs sequences, checks that each quoted copy appears verbatim, maps copies to coordinates, and unblinds at the end.
+2. **Blinding.** Never open `screen_work/.key/`, the input FASTA after `prepare`, or the exported tables while the screen is running. Analysts see only `SEQ_` IDs, lengths and residues.
+3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 3, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the number of chunks per wave (`--chunks`) may change.
+4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
+5. **One folder per run.** Use a new, empty folder for each model or proteome.
+
+## Loop
+1. `python3 screen.py status`
+2. `python3 screen.py next-wave --chunks 8` prints each pending chunk between `=== CHUNK XX ===` lines (it resumes an unfinished wave if there is one). Raise `--chunks` to 16 or 24 if rate limits allow.
+3. Send each chunk&#x27;s text (everything after its `=== CHUNK XX ===` line, up to the next one) to its own analyst, all in parallel. Use the Task tool with `subagent_type: repeat-analyst` for full mode or `repeat-analyst-reduced` for reduced mode, and pass the chunk text as the whole prompt. The analyst&#x27;s reply is the JSON.
+4. Collect the replies into one JSON object keyed by two-digit chunk number, `{&quot;01&quot;: [...], &quot;02&quot;: [...]}`, and write it to `screen_work/waves/wave_NNN/raw_batch.json`. Keep every reply that came back, even if some analysts failed.
+5. `python3 screen.py ingest screen_work/waves/wave_NNN`. Chunks that pass are saved. If a quoted copy is not found verbatim, re-read that chunk&#x27;s `prompt_XX.txt` by eye (no code), correct the copy in a new `raw_batch.json` holding only that chunk, and ingest again. A wave commits when all its chunks pass.
+6. Repeat until `status` reports 100.00%, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+
+## Settings
+Run at medium effort (`.claude/settings.json`). Subagents inherit the session model.
+===== END FILE: CLAUDE.md =====
+
+===== BEGIN FILE: .claude/agents/repeat-analyst.md =====
+---
+name: repeat-analyst
+description: Blinded protein repeat analyst for full sequences. No tools; the prompt is one chunk of raw sequence text.
+tools: []
+model: inherit
+---
+
+You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
+STRICT ISOLATION RULE:
+- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+
+Analysis guidelines:
+- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
+- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong structural repeats never shadow subtle disordered repeats:
+  1. Stage 1 (Long &amp; Structural Repeats): Scan the full sequence for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
+  2. Stage 2 (Independent Disordered-Region Scan): Independently isolate all disordered-like regions (N/C-terminal tails, long linkers, segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) and carefully scan them for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
+- Copy number &amp; minimum length rule:
+  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
+  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
+  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
+- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap), &quot;periodic&quot; (regular linker length), or &quot;dispersed&quot; (variable spacing).
+- Motif quality &amp; low-complexity boundary:
+  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
+  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
+  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
+- Window refinement &amp; non-overlap:
+  - Check whether shifting phase or expanding 1-4 residues left/right yields a longer, higher-information consensus across copies.
+  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a structured repeat domain AND a dispersed 6-10mer motif in flanking disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
+- Proactive structural-bias `flags`:
+  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
+    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
+    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
+    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
+    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
+
+Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
+  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
+  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
+  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
+  ψ     = large aliphatic (V,I,L,M)
+  Ω     = aromatic (F,W,Y)
+  +     = basic / positively charged (K,R)
+  -     = acidic / negatively charged (D,E)
+  o     = polar uncharged (S,T,N,Q)
+  x     = unconstrained single residue
+  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
+
+--- OUTPUT SCHEMA (per sequence) ---
+{
+  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
+  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
+  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
+  &quot;repeats&quot;: [
+    {
+      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
+      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
+      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
+      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
+      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
+      &quot;instances&quot;: [
+        &quot;&lt;exact verbatim uppercase amino acid substring from the input sequence, in N-to-C order&gt;&quot;
+      ],
+      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
+    }
+  ]
+}
+
+CRITICAL RULES:
+1. Every string in `instances` MUST be an exact, contiguous, un-gapped substring copied verbatim from the input sequence.
+2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.
+===== END FILE: .claude/agents/repeat-analyst.md =====
+
+===== BEGIN FILE: .claude/agents/repeat-analyst-reduced.md =====
+---
+name: repeat-analyst-reduced
+description: Blinded protein repeat analyst for disordered-region sequences with -{N}- spacers. No tools; the prompt is one chunk of raw sequence text.
+tools: []
+model: inherit
+---
+
+You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
+STRICT ISOLATION RULE:
+- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+
+Analysis guidelines:
+- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
+- Reduced-sequence &amp; `-{N}-` spacer notation:
+  - Input sequences have been reduced to predicted intrinsically disordered regions padded by 25-aa boundary flanks, with omitted structured/non-IDR intervals replaced by explicit length tokens of the form `-{N}-` (meaning `N` amino acid residues were excised at that position).
+  - Terminal spacers: A leading `-{N}-` means `N` residues were trimmed from the N-terminus (no leading `-{N}-` means the sequence begins at true residue 1); a trailing `-{N}-` means `N` residues were trimmed from the C-terminus (no trailing `-{N}-` means the sequence reaches the true C-terminus).
+  - Never treat `-`, `{`, `}`, or digits as amino acids, and never match or span a repeat instance across a `-{N}-` spacer. The 25-aa flanks are present so repeats near disorder boundaries remain intact.
+- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong longer repeats never shadow subtle short disordered repeats:
+  1. Stage 1 (Long &amp; Boundary Repeats): Scan all retained segments for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
+  2. Stage 2 (Independent Disordered-Region Scan): Independently scan all disordered-like segments and N/C-terminal tails (segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
+- Copy number &amp; minimum length rule:
+  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
+  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
+  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
+- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers (within one segment or across separate retained segments) are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap with NO intervening `-{N}-` spacer), &quot;periodic&quot; (regular true inter-copy linker length), or &quot;dispersed&quot; (variable spacing). Whenever a `-{N}-` spacer lies between two copies, add `N` omitted residues to the true inter-copy linker length (so copies separated by `-{N}-` are never &quot;tandem&quot;).
+- Motif quality &amp; low-complexity boundary:
+  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
+  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
+  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
+- Window refinement &amp; non-overlap:
+  - Check whether shifting phase or expanding 1-4 residues left/right within the retained segment yields a longer, higher-information consensus across copies.
+  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a longer boundary repeat AND a dispersed 6-10mer motif in disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
+- Proactive structural-bias `flags`:
+  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
+    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
+    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
+    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
+    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
+
+Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
+  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
+  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
+  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
+  ψ     = large aliphatic (V,I,L,M)
+  Ω     = aromatic (F,W,Y)
+  +     = basic / positively charged (K,R)
+  -     = acidic / negatively charged (D,E)
+  o     = polar uncharged (S,T,N,Q)
+  x     = unconstrained single residue
+  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
+
+--- OUTPUT SCHEMA (per sequence) ---
+{
+  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
+  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
+  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
+  &quot;repeats&quot;: [
+    {
+      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
+      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
+      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
+      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
+      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
+      &quot;instances&quot;: [
+        &quot;&lt;exact verbatim uppercase amino acid substring from a single retained segment of the input sequence, in N-to-C order&gt;&quot;
+      ],
+      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
+    }
+  ]
+}
+
+CRITICAL RULES:
+1. Every string in `instances` MUST be an exact, contiguous, un-gapped uppercase amino acid substring (`A-Y` letters only) copied verbatim from within a single retained segment of the input sequence -- NEVER include or span across any `-{N}-` spacer token.
+2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.
+===== END FILE: .claude/agents/repeat-analyst-reduced.md =====
+
+===== BEGIN FILE: .claude/settings.json =====
+{
+  &quot;effortLevel&quot;: &quot;medium&quot;
+}
+===== END FILE: .claude/settings.json =====
+
+===== BEGIN FILE: screen.py =====
+#!/usr/bin/env python3
+&quot;&quot;&quot;Blinded LLM repeat screen: bookkeeping only.
+
+This script never looks for repeats. It blinds and packs sequences, checks that every
+copy the model quotes is a verbatim substring, maps copies to 1-based coordinates,
+and unblinds at the end. All repeat calls come from the model reading the sequence.
+
+  python3 screen.py prepare INPUT.fasta [--reduce]   # blind (optionally cut to disordered regions)
+  python3 screen.py status
+  python3 screen.py next-wave [--chunks 8]           # print the next prompts (=== CHUNK XX ===)
+  python3 screen.py ingest screen_work/waves/wave_001  # verify raw_batch.json and commit
+  python3 screen.py export                           # unblinded tables, after the screen is done
+&quot;&quot;&quot;
+import argparse, csv, glob, json, os, random, re, sys
+
+W = &quot;screen_work&quot;
+KEY = os.path.join(W, &quot;.key&quot;, &quot;key.tsv&quot;)          # never shown to analysts
+BLIND = os.path.join(W, &quot;blinded.tsv&quot;)
+RESULTS = os.path.join(W, &quot;results.jsonl&quot;)
+MODE = os.path.join(W, &quot;mode.txt&quot;)
+SEG_RE = re.compile(r&quot;-\{(\d+)\}-|([A-Z]+)&quot;)
+UNIT_RE = re.compile(r&quot;-\{\d+\}-|[A-Z]&quot;)
+AA_RE = re.compile(r&quot;^[A-Z]+$&quot;)
+MAX_PER_CHUNK, MAX_AA = 4, 2600
+WINDOW, OVERLAP, WINDOW_ABOVE = 3000, 500, 5000
+
+
+# ---------- input ----------
+def read_fasta(path):
+    recs, hdr, buf = [], None, []
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith(&quot;&gt;&quot;):
+                if hdr is not None:
+                    recs.append((hdr, &quot;&quot;.join(buf)))
+                hdr, buf = line[1:], []
+            elif line:
+                buf.append(line)
+    if hdr is not None:
+        recs.append((hdr, &quot;&quot;.join(buf)))
+    out = []
+    for hdr, seq in recs:
+        seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, seq).upper()
+        acc = hdr.split(&quot;|&quot;)[1] if hdr.count(&quot;|&quot;) &gt;= 2 else hdr.split()[0]
+        if seq:
+            out.append((acc, hdr, seq))
+    return out
+
+
+def idr_segments(seq, min_idr=30, flank=25):
+    &quot;&quot;&quot;metapredict V3 disordered regions &gt;= min_idr aa, padded by flank, merged. 1-based inclusive.&quot;&quot;&quot;
+    import metapredict as meta
+    doms = meta.predict_disorder_domains(seq).disordered_domain_boundaries
+    iv = [(max(1, s + 1 - flank), min(len(seq), e + flank)) for s, e in doms if e - s &gt;= min_idr]
+    iv.sort()
+    merged = []
+    for s, e in iv:
+        if merged and s &lt;= merged[-1][1] + 1:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return merged
+
+
+def reduce_record(seq, segs):
+    parts, prev = [], 0
+    if segs[0][0] &gt; 1:
+        parts.append(f&quot;-{{{segs[0][0] - 1}}}-&quot;)
+    for s, e in segs:
+        if prev:
+            parts.append(f&quot;-{{{s - prev - 1}}}-&quot;)
+        parts.append(seq[s - 1:e])
+        prev = e
+    if prev &lt; len(seq):
+        parts.append(f&quot;-{{{len(seq) - prev}}}-&quot;)
+    return &quot;&quot;.join(parts)
+
+
+def cmd_prepare(a):
+    if os.path.exists(BLIND):
+        sys.exit(f&quot;{BLIND} already exists; this folder already holds a screen.&quot;)
+    recs = read_fasta(a.fasta)
+    items, skipped = [], 0
+    for acc, hdr, seq in recs:
+        if a.reduce:
+            segs = idr_segments(seq)
+            if not segs:
+                skipped += 1
+                continue
+            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=reduce_record(seq, segs)))
+        elif len(seq) &gt; WINDOW_ABOVE:
+            start = 0
+            while True:
+                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
+                if start + WINDOW &gt;= len(seq):
+                    break
+                start += WINDOW - OVERLAP
+        else:
+            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
+    random.Random(a.seed).shuffle(items)
+    width = max(5, len(str(len(items))))
+    os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    with open(BLIND, &quot;w&quot;) as b, open(KEY, &quot;w&quot;) as k:
+        b.write(&quot;seq_id\tsequence\n&quot;)
+        k.write(&quot;seq_id\taccession\tfull_length\toffset\theader\n&quot;)
+        for i, it in enumerate(items, 1):
+            sid = f&quot;SEQ_{i:0{width}d}&quot;
+            b.write(f&quot;{sid}\t{it[&#x27;seq&#x27;]}\n&quot;)
+            k.write(f&quot;{sid}\t{it[&#x27;acc&#x27;]}\t{it[&#x27;full_length&#x27;]}\t{it[&#x27;offset&#x27;]}\t{it[&#x27;header&#x27;]}\n&quot;)
+    with open(MODE, &quot;w&quot;) as m:
+        m.write(&quot;reduced\n&quot; if a.reduce else &quot;full\n&quot;)
+    print(f&quot;{len(recs)} proteins read; {len(items)} blinded sequences written&quot;
+          + (f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot; if a.reduce else &quot;&quot;)
+          + f&quot;. Mode: {&#x27;reduced&#x27; if a.reduce else &#x27;full&#x27;}. Analyst prompt: &quot;
+          + (&quot;prompts/repeat_analyst_v2_reduced.txt&quot; if a.reduce else &quot;prompts/repeat_analyst_v2.txt&quot;))
+
+
+# ---------- shared ----------
+def load_blind():
+    with open(BLIND) as fh:
+        return {r[&quot;seq_id&quot;]: r[&quot;sequence&quot;] for r in csv.DictReader(fh, delimiter=&quot;\t&quot;)}
+
+
+def load_results():
+    done = {}
+    if os.path.exists(RESULTS):
+        with open(RESULTS) as fh:
+            for line in fh:
+                if line.strip():
+                    r = json.loads(line)
+                    done[r[&quot;seq_id&quot;]] = r
+    return done
+
+
+def parse_tokens(seq):
+    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
+    full, kept, segs, pos = 1, 0, [], 0
+    for m in SEG_RE.finditer(seq):
+        if m.start() != pos:
+            raise ValueError(f&quot;bad characters at {pos}&quot;)
+        pos = m.end()
+        if m.group(1):
+            full += int(m.group(1))
+        else:
+            segs.append((m.start(), m.end(), full))
+            full += len(m.group(2))
+            kept += len(m.group(2))
+    return kept, full - 1, segs
+
+
+def locate(seq, instances):
+    &quot;&quot;&quot;Find each quoted copy in N-to-C order; 1-based coordinates in the (full) sequence.&quot;&quot;&quot;
+    _, _, segs = parse_tokens(seq)
+    out, cursor = [], 0
+    for sub in instances:
+        pos = seq.find(sub, cursor)
+        note = &quot;in_order&quot;
+        if pos == -1:
+            pos = seq.find(sub)
+            note = &quot;out_of_order_or_duplicate&quot;
+        if pos == -1:
+            out.append(dict(subsequence=sub, verified=False))
+            continue
+        start = next(fs + (pos - rs) for rs, re_, fs in segs if rs &lt;= pos &lt; re_)
+        out.append(dict(subsequence=sub, verified=True, start=start, end=start + len(sub) - 1, status=note))
+        if note == &quot;in_order&quot;:
+            cursor = pos + len(sub)
+    return out
+
+
+def wrap(seq, width=60):
+    lines, cur = [], &quot;&quot;
+    for u in UNIT_RE.findall(seq):
+        if cur and len(cur) + len(u) &gt; width:
+            lines.append(cur)
+            cur = &quot;&quot;
+        cur += u
+    return &quot;\n&quot;.join(lines + [cur] if cur else lines)
+
+
+def waves():
+    return sorted(glob.glob(os.path.join(W, &quot;waves&quot;, &quot;wave_*&quot;)))
+
+
+def open_wave():
+    for d in waves():
+        if not os.path.exists(os.path.join(d, &quot;COMMITTED&quot;)):
+            return d
+    return None
+
+
+def print_pending(d):
+    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
+    n = 0
+    for ch in man[&quot;chunks&quot;]:
+        if not os.path.exists(os.path.join(d, f&quot;output_{ch[&#x27;chunk&#x27;]:02d}.json&quot;)):
+            print(f&quot;=== CHUNK {ch[&#x27;chunk&#x27;]:02d} ===&quot;)
+            print(open(os.path.join(d, f&quot;prompt_{ch[&#x27;chunk&#x27;]:02d}.txt&quot;)).read())
+            n += 1
+    print(f&quot;[{n} pending chunk(s) in {d}; save answers to {d}/raw_batch.json, then run: python3 screen.py ingest {d}]&quot;)
+
+
+# ---------- commands ----------
+def cmd_status(a):
+    seqs, done = load_blind(), load_results()
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    print(f&quot;Mode: {open(MODE).read().strip()} | screened {len(done)}/{len(seqs)} &quot;
+          f&quot;({100 * len(done) / max(1, len(seqs)):.2f}%) | with a repeat array: {pos}&quot;)
+    d = open_wave()
+    if d:
+        print(f&quot;Open wave: {d}&quot;)
+
+
+def cmd_next_wave(a):
+    d = open_wave()
+    if d:
+        print_pending(d)
+        return
+    seqs, done = load_blind(), load_results()
+    pending = [(sid, s) for sid, s in seqs.items() if sid not in done]
+    if not pending:
+        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
+        return
+    chunks, cur, cur_aa = [], [], 0
+    for sid, s in pending:
+        L = parse_tokens(s)[0]
+        cap = 1 if L &gt; 2500 else 2 if L &gt; 1200 else MAX_PER_CHUNK
+        if cur and (len(cur) &gt;= cap or any(x[2] &gt; 2500 for x in cur)
+                    or (any(x[2] &gt; 1200 for x in cur) and len(cur) &gt;= 2) or cur_aa + L &gt; MAX_AA):
+            chunks.append(cur)
+            cur, cur_aa = [], 0
+            if len(chunks) &gt;= a.chunks:
+                break
+        cur.append((sid, s, L))
+        cur_aa += L
+        if len(cur) &gt;= cap:
+            chunks.append(cur)
+            cur, cur_aa = [], 0
+            if len(chunks) &gt;= a.chunks:
+                break
+    if cur and len(chunks) &lt; a.chunks:
+        chunks.append(cur)
+    d = os.path.join(W, &quot;waves&quot;, f&quot;wave_{len(waves()) + 1:03d}&quot;)
+    os.makedirs(d)
+    reduced = open(MODE).read().strip() == &quot;reduced&quot;
+    man = {&quot;chunks&quot;: []}
+    for i, ch in enumerate(chunks, 1):
+        blocks = []
+        for sid, s, L in ch:
+            if reduced:
+                kept, full, _ = parse_tokens(s)
+                blocks.append(f&quot;&gt;{sid} retained_aa={kept} full_length={full}\n{wrap(s)}&quot;)
+            else:
+                blocks.append(f&quot;&gt;{sid} length={len(s)}\n{wrap(s)}&quot;)
+        if len(ch) == 1:
+            head = (&quot;Inspect this anonymized protein sequence strictly following your &quot;
+                    &quot;system instructions and output a single JSON object:\n\n&quot;)
+        else:
+            head = (f&quot;Inspect these {len(ch)} anonymized protein sequences strictly following your &quot;
+                    f&quot;system instructions and output a JSON array of {len(ch)} objects (one per sequence, in order):\n\n&quot;)
+        with open(os.path.join(d, f&quot;prompt_{i:02d}.txt&quot;), &quot;w&quot;) as fh:
+            fh.write(head + &quot;\n\n&quot;.join(blocks) + &quot;\n&quot;)
+        man[&quot;chunks&quot;].append({&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]})
+    json.dump(man, open(os.path.join(d, &quot;manifest.json&quot;), &quot;w&quot;), indent=1)
+    print_pending(d)
+
+
+def min_unit(u):
+    nums = [int(x) for x in re.findall(r&quot;\d+&quot;, str(u))]
+    return min(nums) if nums else 0
+
+
+def cmd_ingest(a):
+    d = a.wave_dir.rstrip(&quot;/&quot;)
+    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
+    cmap = {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in man[&quot;chunks&quot;]}
+    seqs = load_blind()
+    errors = []
+    bp = os.path.join(d, &quot;raw_batch.json&quot;)
+    if os.path.exists(bp):
+        batch = json.load(open(bp))
+        for key, val in batch.items():
+            idx = int(re.findall(r&quot;\d+&quot;, key)[0])
+            if idx not in cmap:
+                errors.append(f&quot;chunk {idx:02d} not in this wave&quot;)
+                continue
+            if isinstance(val, str):
+                v = val.strip()
+                v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, v)
+                try:
+                    val = json.loads(v)
+                except Exception as e:
+                    errors.append(f&quot;chunk {idx:02d}: invalid JSON ({e})&quot;)
+                    continue
+            items = val if isinstance(val, list) else [val]
+            got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
+            if got != cmap[idx]:
+                errors.append(f&quot;chunk {idx:02d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
+                continue
+            bad, clean = [], []
+            for rec in items:
+                seq, kept = seqs[rec[&quot;seq_id&quot;]], []
+                for rep in rec.get(&quot;repeats&quot;, []):
+                    inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
+                    if not inst:
+                        continue
+                    nonaa = [s for s in inst if not AA_RE.match(s)]
+                    if nonaa:
+                        bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
+                        continue
+                    if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
+                        continue  # schema floor: units under 5 aa are dropped
+                    bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in locate(seq, inst) if not m[&quot;verified&quot;]]
+                    kept.append(dict(rep, instances=inst))
+                clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept),
+                                  flags=rec.get(&quot;flags&quot;, []), repeats=kept))
+            if bad:
+                errors.append(f&quot;chunk {idx:02d}: copies not found verbatim in the sequence: {bad}&quot;)
+                continue
+            json.dump(clean, open(os.path.join(d, f&quot;output_{idx:02d}.json&quot;), &quot;w&quot;), indent=1)
+        os.remove(bp)
+    have = {int(re.findall(r&quot;\d+&quot;, os.path.basename(p))[0]) for p in glob.glob(os.path.join(d, &quot;output_*.json&quot;))}
+    missing = sorted(set(cmap) - have)
+    if errors:
+        sys.exit(f&quot;Saved {len(have)}/{len(cmap)} chunks. Fix and re-ingest only these: {errors}&quot;)
+    if missing:
+        print(f&quot;Partial wave: {len(have)}/{len(cmap)} chunks saved. Missing: {missing}&quot;)
+        return
+    done = load_results()
+    n_inst = 0
+    for p in sorted(glob.glob(os.path.join(d, &quot;output_*.json&quot;))):
+        for rec in json.load(open(p)):
+            seq = seqs[rec[&quot;seq_id&quot;]]
+            for rep in rec[&quot;repeats&quot;]:
+                rep[&quot;verified_instances&quot;] = locate(seq, rep[&quot;instances&quot;])
+                n_inst += len(rep[&quot;instances&quot;])
+            rec[&quot;source_wave&quot;] = os.path.basename(d)
+            done[rec[&quot;seq_id&quot;]] = rec
+    with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
+        for sid in sorted(done):
+            out.write(json.dumps(done[sid]) + &quot;\n&quot;)
+    os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
+    open(os.path.join(d, &quot;COMMITTED&quot;), &quot;w&quot;).close()
+    print(f&quot;Committed {os.path.basename(d)}: {sum(len(v) for v in cmap.values())} sequences, &quot;
+          f&quot;{n_inst} copies verified.&quot;)
+    cmd_status(a)
+
+
+def cmd_export(a):
+    key = {r[&quot;seq_id&quot;]: r for r in csv.DictReader(open(KEY), delimiter=&quot;\t&quot;)}
+    done = load_results()
+    if len(done) &lt; len(key):
+        print(f&quot;Warning: only {len(done)}/{len(key)} sequences screened.&quot;)
+    prots, arrays, copies = {}, [], []
+    seen = {}  # accession -&gt; set of copy starts already reported (window overlaps)
+    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], int(key[s][&quot;offset&quot;]))):
+        rec, k = done[sid], key[sid]
+        acc, off = k[&quot;accession&quot;], int(k[&quot;offset&quot;])
+        p = prots.setdefault(acc, dict(accession=acc, full_length=k[&quot;full_length&quot;], n_arrays=0,
+                                       flags=set(), header=k[&quot;header&quot;]))
+        p[&quot;flags&quot;].update(rec.get(&quot;flags&quot;, []))
+        for rep in rec[&quot;repeats&quot;]:
+            vi = [m for m in rep[&quot;verified_instances&quot;] if m[&quot;verified&quot;]]
+            starts = {m[&quot;start&quot;] + off for m in vi}
+            if starts and starts &lt;= seen.setdefault(acc, set()):
+                continue  # same array seen in the overlapping window
+            seen[acc] |= starts
+            p[&quot;n_arrays&quot;] += 1
+            n = p[&quot;n_arrays&quot;]
+            arrays.append([acc, n, rep.get(&quot;consensus&quot;, &quot;&quot;), rep.get(&quot;unit_length&quot;, &quot;&quot;), rep.get(&quot;spacing&quot;, &quot;&quot;),
+                           rep.get(&quot;sequence_context&quot;, &quot;&quot;), rep.get(&quot;confidence&quot;, &quot;&quot;), len(vi),
+                           min(starts), max(m[&quot;end&quot;] + off for m in vi), rep.get(&quot;rationale&quot;, &quot;&quot;)])
+            for j, m in enumerate(vi, 1):
+                copies.append([acc, n, j, m[&quot;start&quot;] + off, m[&quot;end&quot;] + off, m[&quot;subsequence&quot;]])
+    with open(&quot;proteins.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tfull_length\thas_repeat\tn_arrays\tflags\theader\n&quot;)
+        for p in prots.values():
+            fh.write(f&quot;{p[&#x27;accession&#x27;]}\t{p[&#x27;full_length&#x27;]}\t{p[&#x27;n_arrays&#x27;] &gt; 0}\t{p[&#x27;n_arrays&#x27;]}\t&quot;
+                     f&quot;{&#x27;,&#x27;.join(sorted(p[&#x27;flags&#x27;]))}\t{p[&#x27;header&#x27;]}\n&quot;)
+    with open(&quot;repeat_arrays.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tarray\tconsensus\tunit_length\tspacing\tsequence_context\tconfidence\t&quot;
+                 &quot;copies\tfirst_start\tlast_end\trationale\n&quot;)
+        for r in arrays:
+            fh.write(&quot;\t&quot;.join(str(x) for x in r) + &quot;\n&quot;)
+    with open(&quot;repeat_copies.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tarray\tcopy\tstart\tend\tsequence\n&quot;)
+        for r in copies:
+            fh.write(&quot;\t&quot;.join(str(x) for x in r) + &quot;\n&quot;)
+    print(f&quot;{len(prots)} proteins, {sum(1 for p in prots.values() if p[&#x27;n_arrays&#x27;])} with a repeat array, &quot;
+          f&quot;{len(arrays)} arrays, {len(copies)} copies -&gt; proteins.tsv, repeat_arrays.tsv, repeat_copies.tsv&quot;)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest=&quot;cmd&quot;, required=True)
+    p = sp.add_parser(&quot;prepare&quot;); p.add_argument(&quot;fasta&quot;); p.add_argument(&quot;--reduce&quot;, action=&quot;store_true&quot;)
+    p.add_argument(&quot;--seed&quot;, type=int, default=1)
+    sp.add_parser(&quot;status&quot;)
+    p = sp.add_parser(&quot;next-wave&quot;); p.add_argument(&quot;--chunks&quot;, type=int, default=8)
+    p = sp.add_parser(&quot;ingest&quot;); p.add_argument(&quot;wave_dir&quot;)
+    sp.add_parser(&quot;export&quot;)
+    a = ap.parse_args()
+    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;next-wave&quot;: cmd_next_wave,
+     &quot;ingest&quot;: cmd_ingest, &quot;export&quot;: cmd_export}[a.cmd](a)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+===== END FILE: screen.py =====
+</pre></div><div class="rkpanel" role="tabpanel" id="rk-p-codex" aria-labelledby="rk-t-codex" hidden><div class="rkbar"><span>Paste into a new <b>Codex</b> session, as run for ChatGPT Sol 6.1 and 6 Astra</span><button type="button" class="rkcopy" data-src="rk-pre-codex">Copy</button></div><pre id="rk-pre-codex">Set up a blinded protein repeat screen in this folder and run it on the FASTA file I attached.
+
+MODE: full
+(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. Reduced mode needs `pip install metapredict`; if that fails, stop and tell me.)
+
+1. Create each file below with exactly the text between its BEGIN and END lines (not the markers).
+2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa file in this folder; if there is none, stop and ask me for one.
+3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced).
+4. Follow AGENTS.md until the screen is complete, then give me the export summary.
+
+===== BEGIN FILE: AGENTS.md =====
+# Blinded repeat screen (Codex)
+
+Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`) reads only predicted disordered regions with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` shows which.
+
+## Rules (do not change)
+1. **The model reads every sequence itself.** Never write or run code (regex, k-mers, alignment, dotplots, periodicity, HMMs, repeat finders) to find, filter or score repeats. `screen.py` only blinds and packs sequences, checks that each quoted copy appears verbatim, maps copies to coordinates, and unblinds at the end.
+2. **Blinding.** Never open `screen_work/.key/`, the input FASTA after `prepare`, or the exported tables while the screen is running. Analysts see only `SEQ_` IDs, lengths and residues.
+3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 3, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the number of chunks per wave (`--chunks`) may change.
+4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
+5. **One folder per run.** Use a new, empty folder for each model or proteome.
+
+## Loop
+1. `python3 screen.py status`
+2. `python3 screen.py next-wave --chunks 8` prints each pending chunk between `=== CHUNK XX ===` lines (it resumes an unfinished wave if there is one). Raise `--chunks` to 16 or 24 if rate limits allow.
+3. Send each chunk&#x27;s text (everything after its `=== CHUNK XX ===` line, up to the next one) to its own analyst, all in parallel. Start one sub-agent per chunk with no tools. Give it the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its instructions and the chunk text as its only input. Its reply is the JSON.
+4. Collect the replies into one JSON object keyed by two-digit chunk number, `{&quot;01&quot;: [...], &quot;02&quot;: [...]}`, and write it to `screen_work/waves/wave_NNN/raw_batch.json`. Keep every reply that came back, even if some analysts failed.
+5. `python3 screen.py ingest screen_work/waves/wave_NNN`. Chunks that pass are saved. If a quoted copy is not found verbatim, re-read that chunk&#x27;s `prompt_XX.txt` by eye (no code), correct the copy in a new `raw_batch.json` holding only that chunk, and ingest again. A wave commits when all its chunks pass.
+6. Repeat until `status` reports 100.00%, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+===== END FILE: AGENTS.md =====
+
+===== BEGIN FILE: prompts/repeat_analyst_v2.txt =====
+You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
+STRICT ISOLATION RULE:
+- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+
+Analysis guidelines:
+- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
+- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong structural repeats never shadow subtle disordered repeats:
+  1. Stage 1 (Long &amp; Structural Repeats): Scan the full sequence for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
+  2. Stage 2 (Independent Disordered-Region Scan): Independently isolate all disordered-like regions (N/C-terminal tails, long linkers, segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) and carefully scan them for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
+- Copy number &amp; minimum length rule:
+  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
+  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
+  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
+- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap), &quot;periodic&quot; (regular linker length), or &quot;dispersed&quot; (variable spacing).
+- Motif quality &amp; low-complexity boundary:
+  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
+  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
+  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
+- Window refinement &amp; non-overlap:
+  - Check whether shifting phase or expanding 1-4 residues left/right yields a longer, higher-information consensus across copies.
+  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a structured repeat domain AND a dispersed 6-10mer motif in flanking disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
+- Proactive structural-bias `flags`:
+  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
+    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
+    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
+    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
+    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
+
+Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
+  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
+  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
+  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
+  ψ     = large aliphatic (V,I,L,M)
+  Ω     = aromatic (F,W,Y)
+  +     = basic / positively charged (K,R)
+  -     = acidic / negatively charged (D,E)
+  o     = polar uncharged (S,T,N,Q)
+  x     = unconstrained single residue
+  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
+
+--- OUTPUT SCHEMA (per sequence) ---
+{
+  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
+  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
+  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
+  &quot;repeats&quot;: [
+    {
+      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
+      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
+      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
+      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
+      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
+      &quot;instances&quot;: [
+        &quot;&lt;exact verbatim uppercase amino acid substring from the input sequence, in N-to-C order&gt;&quot;
+      ],
+      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
+    }
+  ]
+}
+
+CRITICAL RULES:
+1. Every string in `instances` MUST be an exact, contiguous, un-gapped substring copied verbatim from the input sequence.
+2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.
+===== END FILE: prompts/repeat_analyst_v2.txt =====
+
+===== BEGIN FILE: prompts/repeat_analyst_v2_reduced.txt =====
+You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
+STRICT ISOLATION RULE:
+- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+
+Analysis guidelines:
+- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
+- Reduced-sequence &amp; `-{N}-` spacer notation:
+  - Input sequences have been reduced to predicted intrinsically disordered regions padded by 25-aa boundary flanks, with omitted structured/non-IDR intervals replaced by explicit length tokens of the form `-{N}-` (meaning `N` amino acid residues were excised at that position).
+  - Terminal spacers: A leading `-{N}-` means `N` residues were trimmed from the N-terminus (no leading `-{N}-` means the sequence begins at true residue 1); a trailing `-{N}-` means `N` residues were trimmed from the C-terminus (no trailing `-{N}-` means the sequence reaches the true C-terminus).
+  - Never treat `-`, `{`, `}`, or digits as amino acids, and never match or span a repeat instance across a `-{N}-` spacer. The 25-aa flanks are present so repeats near disorder boundaries remain intact.
+- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong longer repeats never shadow subtle short disordered repeats:
+  1. Stage 1 (Long &amp; Boundary Repeats): Scan all retained segments for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
+  2. Stage 2 (Independent Disordered-Region Scan): Independently scan all disordered-like segments and N/C-terminal tails (segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
+- Copy number &amp; minimum length rule:
+  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
+  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
+  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
+- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers (within one segment or across separate retained segments) are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap with NO intervening `-{N}-` spacer), &quot;periodic&quot; (regular true inter-copy linker length), or &quot;dispersed&quot; (variable spacing). Whenever a `-{N}-` spacer lies between two copies, add `N` omitted residues to the true inter-copy linker length (so copies separated by `-{N}-` are never &quot;tandem&quot;).
+- Motif quality &amp; low-complexity boundary:
+  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
+  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
+  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
+- Window refinement &amp; non-overlap:
+  - Check whether shifting phase or expanding 1-4 residues left/right within the retained segment yields a longer, higher-information consensus across copies.
+  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a longer boundary repeat AND a dispersed 6-10mer motif in disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
+- Proactive structural-bias `flags`:
+  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
+    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
+    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
+    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
+    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
+
+Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
+  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
+  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
+  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
+  ψ     = large aliphatic (V,I,L,M)
+  Ω     = aromatic (F,W,Y)
+  +     = basic / positively charged (K,R)
+  -     = acidic / negatively charged (D,E)
+  o     = polar uncharged (S,T,N,Q)
+  x     = unconstrained single residue
+  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
+
+--- OUTPUT SCHEMA (per sequence) ---
+{
+  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
+  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
+  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
+  &quot;repeats&quot;: [
+    {
+      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
+      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
+      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
+      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
+      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
+      &quot;instances&quot;: [
+        &quot;&lt;exact verbatim uppercase amino acid substring from a single retained segment of the input sequence, in N-to-C order&gt;&quot;
+      ],
+      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
+    }
+  ]
+}
+
+CRITICAL RULES:
+1. Every string in `instances` MUST be an exact, contiguous, un-gapped uppercase amino acid substring (`A-Y` letters only) copied verbatim from within a single retained segment of the input sequence -- NEVER include or span across any `-{N}-` spacer token.
+2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.
+===== END FILE: prompts/repeat_analyst_v2_reduced.txt =====
+
+===== BEGIN FILE: screen.py =====
+#!/usr/bin/env python3
+&quot;&quot;&quot;Blinded LLM repeat screen: bookkeeping only.
+
+This script never looks for repeats. It blinds and packs sequences, checks that every
+copy the model quotes is a verbatim substring, maps copies to 1-based coordinates,
+and unblinds at the end. All repeat calls come from the model reading the sequence.
+
+  python3 screen.py prepare INPUT.fasta [--reduce]   # blind (optionally cut to disordered regions)
+  python3 screen.py status
+  python3 screen.py next-wave [--chunks 8]           # print the next prompts (=== CHUNK XX ===)
+  python3 screen.py ingest screen_work/waves/wave_001  # verify raw_batch.json and commit
+  python3 screen.py export                           # unblinded tables, after the screen is done
+&quot;&quot;&quot;
+import argparse, csv, glob, json, os, random, re, sys
+
+W = &quot;screen_work&quot;
+KEY = os.path.join(W, &quot;.key&quot;, &quot;key.tsv&quot;)          # never shown to analysts
+BLIND = os.path.join(W, &quot;blinded.tsv&quot;)
+RESULTS = os.path.join(W, &quot;results.jsonl&quot;)
+MODE = os.path.join(W, &quot;mode.txt&quot;)
+SEG_RE = re.compile(r&quot;-\{(\d+)\}-|([A-Z]+)&quot;)
+UNIT_RE = re.compile(r&quot;-\{\d+\}-|[A-Z]&quot;)
+AA_RE = re.compile(r&quot;^[A-Z]+$&quot;)
+MAX_PER_CHUNK, MAX_AA = 4, 2600
+WINDOW, OVERLAP, WINDOW_ABOVE = 3000, 500, 5000
+
+
+# ---------- input ----------
+def read_fasta(path):
+    recs, hdr, buf = [], None, []
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith(&quot;&gt;&quot;):
+                if hdr is not None:
+                    recs.append((hdr, &quot;&quot;.join(buf)))
+                hdr, buf = line[1:], []
+            elif line:
+                buf.append(line)
+    if hdr is not None:
+        recs.append((hdr, &quot;&quot;.join(buf)))
+    out = []
+    for hdr, seq in recs:
+        seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, seq).upper()
+        acc = hdr.split(&quot;|&quot;)[1] if hdr.count(&quot;|&quot;) &gt;= 2 else hdr.split()[0]
+        if seq:
+            out.append((acc, hdr, seq))
+    return out
+
+
+def idr_segments(seq, min_idr=30, flank=25):
+    &quot;&quot;&quot;metapredict V3 disordered regions &gt;= min_idr aa, padded by flank, merged. 1-based inclusive.&quot;&quot;&quot;
+    import metapredict as meta
+    doms = meta.predict_disorder_domains(seq).disordered_domain_boundaries
+    iv = [(max(1, s + 1 - flank), min(len(seq), e + flank)) for s, e in doms if e - s &gt;= min_idr]
+    iv.sort()
+    merged = []
+    for s, e in iv:
+        if merged and s &lt;= merged[-1][1] + 1:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return merged
+
+
+def reduce_record(seq, segs):
+    parts, prev = [], 0
+    if segs[0][0] &gt; 1:
+        parts.append(f&quot;-{{{segs[0][0] - 1}}}-&quot;)
+    for s, e in segs:
+        if prev:
+            parts.append(f&quot;-{{{s - prev - 1}}}-&quot;)
+        parts.append(seq[s - 1:e])
+        prev = e
+    if prev &lt; len(seq):
+        parts.append(f&quot;-{{{len(seq) - prev}}}-&quot;)
+    return &quot;&quot;.join(parts)
+
+
+def cmd_prepare(a):
+    if os.path.exists(BLIND):
+        sys.exit(f&quot;{BLIND} already exists; this folder already holds a screen.&quot;)
+    recs = read_fasta(a.fasta)
+    items, skipped = [], 0
+    for acc, hdr, seq in recs:
+        if a.reduce:
+            segs = idr_segments(seq)
+            if not segs:
+                skipped += 1
+                continue
+            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=reduce_record(seq, segs)))
+        elif len(seq) &gt; WINDOW_ABOVE:
+            start = 0
+            while True:
+                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
+                if start + WINDOW &gt;= len(seq):
+                    break
+                start += WINDOW - OVERLAP
+        else:
+            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
+    random.Random(a.seed).shuffle(items)
+    width = max(5, len(str(len(items))))
+    os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    with open(BLIND, &quot;w&quot;) as b, open(KEY, &quot;w&quot;) as k:
+        b.write(&quot;seq_id\tsequence\n&quot;)
+        k.write(&quot;seq_id\taccession\tfull_length\toffset\theader\n&quot;)
+        for i, it in enumerate(items, 1):
+            sid = f&quot;SEQ_{i:0{width}d}&quot;
+            b.write(f&quot;{sid}\t{it[&#x27;seq&#x27;]}\n&quot;)
+            k.write(f&quot;{sid}\t{it[&#x27;acc&#x27;]}\t{it[&#x27;full_length&#x27;]}\t{it[&#x27;offset&#x27;]}\t{it[&#x27;header&#x27;]}\n&quot;)
+    with open(MODE, &quot;w&quot;) as m:
+        m.write(&quot;reduced\n&quot; if a.reduce else &quot;full\n&quot;)
+    print(f&quot;{len(recs)} proteins read; {len(items)} blinded sequences written&quot;
+          + (f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot; if a.reduce else &quot;&quot;)
+          + f&quot;. Mode: {&#x27;reduced&#x27; if a.reduce else &#x27;full&#x27;}. Analyst prompt: &quot;
+          + (&quot;prompts/repeat_analyst_v2_reduced.txt&quot; if a.reduce else &quot;prompts/repeat_analyst_v2.txt&quot;))
+
+
+# ---------- shared ----------
+def load_blind():
+    with open(BLIND) as fh:
+        return {r[&quot;seq_id&quot;]: r[&quot;sequence&quot;] for r in csv.DictReader(fh, delimiter=&quot;\t&quot;)}
+
+
+def load_results():
+    done = {}
+    if os.path.exists(RESULTS):
+        with open(RESULTS) as fh:
+            for line in fh:
+                if line.strip():
+                    r = json.loads(line)
+                    done[r[&quot;seq_id&quot;]] = r
+    return done
+
+
+def parse_tokens(seq):
+    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
+    full, kept, segs, pos = 1, 0, [], 0
+    for m in SEG_RE.finditer(seq):
+        if m.start() != pos:
+            raise ValueError(f&quot;bad characters at {pos}&quot;)
+        pos = m.end()
+        if m.group(1):
+            full += int(m.group(1))
+        else:
+            segs.append((m.start(), m.end(), full))
+            full += len(m.group(2))
+            kept += len(m.group(2))
+    return kept, full - 1, segs
+
+
+def locate(seq, instances):
+    &quot;&quot;&quot;Find each quoted copy in N-to-C order; 1-based coordinates in the (full) sequence.&quot;&quot;&quot;
+    _, _, segs = parse_tokens(seq)
+    out, cursor = [], 0
+    for sub in instances:
+        pos = seq.find(sub, cursor)
+        note = &quot;in_order&quot;
+        if pos == -1:
+            pos = seq.find(sub)
+            note = &quot;out_of_order_or_duplicate&quot;
+        if pos == -1:
+            out.append(dict(subsequence=sub, verified=False))
+            continue
+        start = next(fs + (pos - rs) for rs, re_, fs in segs if rs &lt;= pos &lt; re_)
+        out.append(dict(subsequence=sub, verified=True, start=start, end=start + len(sub) - 1, status=note))
+        if note == &quot;in_order&quot;:
+            cursor = pos + len(sub)
+    return out
+
+
+def wrap(seq, width=60):
+    lines, cur = [], &quot;&quot;
+    for u in UNIT_RE.findall(seq):
+        if cur and len(cur) + len(u) &gt; width:
+            lines.append(cur)
+            cur = &quot;&quot;
+        cur += u
+    return &quot;\n&quot;.join(lines + [cur] if cur else lines)
+
+
+def waves():
+    return sorted(glob.glob(os.path.join(W, &quot;waves&quot;, &quot;wave_*&quot;)))
+
+
+def open_wave():
+    for d in waves():
+        if not os.path.exists(os.path.join(d, &quot;COMMITTED&quot;)):
+            return d
+    return None
+
+
+def print_pending(d):
+    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
+    n = 0
+    for ch in man[&quot;chunks&quot;]:
+        if not os.path.exists(os.path.join(d, f&quot;output_{ch[&#x27;chunk&#x27;]:02d}.json&quot;)):
+            print(f&quot;=== CHUNK {ch[&#x27;chunk&#x27;]:02d} ===&quot;)
+            print(open(os.path.join(d, f&quot;prompt_{ch[&#x27;chunk&#x27;]:02d}.txt&quot;)).read())
+            n += 1
+    print(f&quot;[{n} pending chunk(s) in {d}; save answers to {d}/raw_batch.json, then run: python3 screen.py ingest {d}]&quot;)
+
+
+# ---------- commands ----------
+def cmd_status(a):
+    seqs, done = load_blind(), load_results()
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    print(f&quot;Mode: {open(MODE).read().strip()} | screened {len(done)}/{len(seqs)} &quot;
+          f&quot;({100 * len(done) / max(1, len(seqs)):.2f}%) | with a repeat array: {pos}&quot;)
+    d = open_wave()
+    if d:
+        print(f&quot;Open wave: {d}&quot;)
+
+
+def cmd_next_wave(a):
+    d = open_wave()
+    if d:
+        print_pending(d)
+        return
+    seqs, done = load_blind(), load_results()
+    pending = [(sid, s) for sid, s in seqs.items() if sid not in done]
+    if not pending:
+        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
+        return
+    chunks, cur, cur_aa = [], [], 0
+    for sid, s in pending:
+        L = parse_tokens(s)[0]
+        cap = 1 if L &gt; 2500 else 2 if L &gt; 1200 else MAX_PER_CHUNK
+        if cur and (len(cur) &gt;= cap or any(x[2] &gt; 2500 for x in cur)
+                    or (any(x[2] &gt; 1200 for x in cur) and len(cur) &gt;= 2) or cur_aa + L &gt; MAX_AA):
+            chunks.append(cur)
+            cur, cur_aa = [], 0
+            if len(chunks) &gt;= a.chunks:
+                break
+        cur.append((sid, s, L))
+        cur_aa += L
+        if len(cur) &gt;= cap:
+            chunks.append(cur)
+            cur, cur_aa = [], 0
+            if len(chunks) &gt;= a.chunks:
+                break
+    if cur and len(chunks) &lt; a.chunks:
+        chunks.append(cur)
+    d = os.path.join(W, &quot;waves&quot;, f&quot;wave_{len(waves()) + 1:03d}&quot;)
+    os.makedirs(d)
+    reduced = open(MODE).read().strip() == &quot;reduced&quot;
+    man = {&quot;chunks&quot;: []}
+    for i, ch in enumerate(chunks, 1):
+        blocks = []
+        for sid, s, L in ch:
+            if reduced:
+                kept, full, _ = parse_tokens(s)
+                blocks.append(f&quot;&gt;{sid} retained_aa={kept} full_length={full}\n{wrap(s)}&quot;)
+            else:
+                blocks.append(f&quot;&gt;{sid} length={len(s)}\n{wrap(s)}&quot;)
+        if len(ch) == 1:
+            head = (&quot;Inspect this anonymized protein sequence strictly following your &quot;
+                    &quot;system instructions and output a single JSON object:\n\n&quot;)
+        else:
+            head = (f&quot;Inspect these {len(ch)} anonymized protein sequences strictly following your &quot;
+                    f&quot;system instructions and output a JSON array of {len(ch)} objects (one per sequence, in order):\n\n&quot;)
+        with open(os.path.join(d, f&quot;prompt_{i:02d}.txt&quot;), &quot;w&quot;) as fh:
+            fh.write(head + &quot;\n\n&quot;.join(blocks) + &quot;\n&quot;)
+        man[&quot;chunks&quot;].append({&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]})
+    json.dump(man, open(os.path.join(d, &quot;manifest.json&quot;), &quot;w&quot;), indent=1)
+    print_pending(d)
+
+
+def min_unit(u):
+    nums = [int(x) for x in re.findall(r&quot;\d+&quot;, str(u))]
+    return min(nums) if nums else 0
+
+
+def cmd_ingest(a):
+    d = a.wave_dir.rstrip(&quot;/&quot;)
+    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
+    cmap = {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in man[&quot;chunks&quot;]}
+    seqs = load_blind()
+    errors = []
+    bp = os.path.join(d, &quot;raw_batch.json&quot;)
+    if os.path.exists(bp):
+        batch = json.load(open(bp))
+        for key, val in batch.items():
+            idx = int(re.findall(r&quot;\d+&quot;, key)[0])
+            if idx not in cmap:
+                errors.append(f&quot;chunk {idx:02d} not in this wave&quot;)
+                continue
+            if isinstance(val, str):
+                v = val.strip()
+                v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, v)
+                try:
+                    val = json.loads(v)
+                except Exception as e:
+                    errors.append(f&quot;chunk {idx:02d}: invalid JSON ({e})&quot;)
+                    continue
+            items = val if isinstance(val, list) else [val]
+            got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
+            if got != cmap[idx]:
+                errors.append(f&quot;chunk {idx:02d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
+                continue
+            bad, clean = [], []
+            for rec in items:
+                seq, kept = seqs[rec[&quot;seq_id&quot;]], []
+                for rep in rec.get(&quot;repeats&quot;, []):
+                    inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
+                    if not inst:
+                        continue
+                    nonaa = [s for s in inst if not AA_RE.match(s)]
+                    if nonaa:
+                        bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
+                        continue
+                    if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
+                        continue  # schema floor: units under 5 aa are dropped
+                    bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in locate(seq, inst) if not m[&quot;verified&quot;]]
+                    kept.append(dict(rep, instances=inst))
+                clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept),
+                                  flags=rec.get(&quot;flags&quot;, []), repeats=kept))
+            if bad:
+                errors.append(f&quot;chunk {idx:02d}: copies not found verbatim in the sequence: {bad}&quot;)
+                continue
+            json.dump(clean, open(os.path.join(d, f&quot;output_{idx:02d}.json&quot;), &quot;w&quot;), indent=1)
+        os.remove(bp)
+    have = {int(re.findall(r&quot;\d+&quot;, os.path.basename(p))[0]) for p in glob.glob(os.path.join(d, &quot;output_*.json&quot;))}
+    missing = sorted(set(cmap) - have)
+    if errors:
+        sys.exit(f&quot;Saved {len(have)}/{len(cmap)} chunks. Fix and re-ingest only these: {errors}&quot;)
+    if missing:
+        print(f&quot;Partial wave: {len(have)}/{len(cmap)} chunks saved. Missing: {missing}&quot;)
+        return
+    done = load_results()
+    n_inst = 0
+    for p in sorted(glob.glob(os.path.join(d, &quot;output_*.json&quot;))):
+        for rec in json.load(open(p)):
+            seq = seqs[rec[&quot;seq_id&quot;]]
+            for rep in rec[&quot;repeats&quot;]:
+                rep[&quot;verified_instances&quot;] = locate(seq, rep[&quot;instances&quot;])
+                n_inst += len(rep[&quot;instances&quot;])
+            rec[&quot;source_wave&quot;] = os.path.basename(d)
+            done[rec[&quot;seq_id&quot;]] = rec
+    with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
+        for sid in sorted(done):
+            out.write(json.dumps(done[sid]) + &quot;\n&quot;)
+    os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
+    open(os.path.join(d, &quot;COMMITTED&quot;), &quot;w&quot;).close()
+    print(f&quot;Committed {os.path.basename(d)}: {sum(len(v) for v in cmap.values())} sequences, &quot;
+          f&quot;{n_inst} copies verified.&quot;)
+    cmd_status(a)
+
+
+def cmd_export(a):
+    key = {r[&quot;seq_id&quot;]: r for r in csv.DictReader(open(KEY), delimiter=&quot;\t&quot;)}
+    done = load_results()
+    if len(done) &lt; len(key):
+        print(f&quot;Warning: only {len(done)}/{len(key)} sequences screened.&quot;)
+    prots, arrays, copies = {}, [], []
+    seen = {}  # accession -&gt; set of copy starts already reported (window overlaps)
+    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], int(key[s][&quot;offset&quot;]))):
+        rec, k = done[sid], key[sid]
+        acc, off = k[&quot;accession&quot;], int(k[&quot;offset&quot;])
+        p = prots.setdefault(acc, dict(accession=acc, full_length=k[&quot;full_length&quot;], n_arrays=0,
+                                       flags=set(), header=k[&quot;header&quot;]))
+        p[&quot;flags&quot;].update(rec.get(&quot;flags&quot;, []))
+        for rep in rec[&quot;repeats&quot;]:
+            vi = [m for m in rep[&quot;verified_instances&quot;] if m[&quot;verified&quot;]]
+            starts = {m[&quot;start&quot;] + off for m in vi}
+            if starts and starts &lt;= seen.setdefault(acc, set()):
+                continue  # same array seen in the overlapping window
+            seen[acc] |= starts
+            p[&quot;n_arrays&quot;] += 1
+            n = p[&quot;n_arrays&quot;]
+            arrays.append([acc, n, rep.get(&quot;consensus&quot;, &quot;&quot;), rep.get(&quot;unit_length&quot;, &quot;&quot;), rep.get(&quot;spacing&quot;, &quot;&quot;),
+                           rep.get(&quot;sequence_context&quot;, &quot;&quot;), rep.get(&quot;confidence&quot;, &quot;&quot;), len(vi),
+                           min(starts), max(m[&quot;end&quot;] + off for m in vi), rep.get(&quot;rationale&quot;, &quot;&quot;)])
+            for j, m in enumerate(vi, 1):
+                copies.append([acc, n, j, m[&quot;start&quot;] + off, m[&quot;end&quot;] + off, m[&quot;subsequence&quot;]])
+    with open(&quot;proteins.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tfull_length\thas_repeat\tn_arrays\tflags\theader\n&quot;)
+        for p in prots.values():
+            fh.write(f&quot;{p[&#x27;accession&#x27;]}\t{p[&#x27;full_length&#x27;]}\t{p[&#x27;n_arrays&#x27;] &gt; 0}\t{p[&#x27;n_arrays&#x27;]}\t&quot;
+                     f&quot;{&#x27;,&#x27;.join(sorted(p[&#x27;flags&#x27;]))}\t{p[&#x27;header&#x27;]}\n&quot;)
+    with open(&quot;repeat_arrays.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tarray\tconsensus\tunit_length\tspacing\tsequence_context\tconfidence\t&quot;
+                 &quot;copies\tfirst_start\tlast_end\trationale\n&quot;)
+        for r in arrays:
+            fh.write(&quot;\t&quot;.join(str(x) for x in r) + &quot;\n&quot;)
+    with open(&quot;repeat_copies.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tarray\tcopy\tstart\tend\tsequence\n&quot;)
+        for r in copies:
+            fh.write(&quot;\t&quot;.join(str(x) for x in r) + &quot;\n&quot;)
+    print(f&quot;{len(prots)} proteins, {sum(1 for p in prots.values() if p[&#x27;n_arrays&#x27;])} with a repeat array, &quot;
+          f&quot;{len(arrays)} arrays, {len(copies)} copies -&gt; proteins.tsv, repeat_arrays.tsv, repeat_copies.tsv&quot;)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest=&quot;cmd&quot;, required=True)
+    p = sp.add_parser(&quot;prepare&quot;); p.add_argument(&quot;fasta&quot;); p.add_argument(&quot;--reduce&quot;, action=&quot;store_true&quot;)
+    p.add_argument(&quot;--seed&quot;, type=int, default=1)
+    sp.add_parser(&quot;status&quot;)
+    p = sp.add_parser(&quot;next-wave&quot;); p.add_argument(&quot;--chunks&quot;, type=int, default=8)
+    p = sp.add_parser(&quot;ingest&quot;); p.add_argument(&quot;wave_dir&quot;)
+    sp.add_parser(&quot;export&quot;)
+    a = ap.parse_args()
+    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;next-wave&quot;: cmd_next_wave,
+     &quot;ingest&quot;: cmd_ingest, &quot;export&quot;: cmd_export}[a.cmd](a)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+===== END FILE: screen.py =====
+</pre></div><div class="rkpanel" role="tabpanel" id="rk-p-antigravity" aria-labelledby="rk-t-antigravity" hidden><div class="rkbar"><span>Paste into a new <b>Antigravity</b> session, as run for Gemini Carbon and Neon</span><button type="button" class="rkcopy" data-src="rk-pre-antigravity">Copy</button></div><pre id="rk-pre-antigravity">Set up a blinded protein repeat screen in this folder and run it on the FASTA file I attached.
+
+MODE: full
+(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. Reduced mode needs `pip install metapredict`; if that fails, stop and tell me.)
+
+1. Create each file below with exactly the text between its BEGIN and END lines (not the markers).
+2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa file in this folder; if there is none, stop and ask me for one.
+3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced).
+4. Follow .agents/skills/repeat-screen/SKILL.md until the screen is complete, then give me the export summary.
+
+===== BEGIN FILE: .agents/skills/repeat-screen/SKILL.md =====
+---
+name: repeat-screen
+description: &gt;-
+  Run, resume or check the blinded protein repeat screen in this folder.
+---
+
+# Blinded repeat screen (Antigravity)
+
+Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`) reads only predicted disordered regions with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` shows which.
+
+## Rules (do not change)
+1. **The model reads every sequence itself.** Never write or run code (regex, k-mers, alignment, dotplots, periodicity, HMMs, repeat finders) to find, filter or score repeats. `screen.py` only blinds and packs sequences, checks that each quoted copy appears verbatim, maps copies to coordinates, and unblinds at the end.
+2. **Blinding.** Never open `screen_work/.key/`, the input FASTA after `prepare`, or the exported tables while the screen is running. Analysts see only `SEQ_` IDs, lengths and residues.
+3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 3, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the number of chunks per wave (`--chunks`) may change.
+4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
+5. **One folder per run.** Use a new, empty folder for each model or proteome.
+
+## Loop
+1. `python3 screen.py status`
+2. `python3 screen.py next-wave --chunks 8` prints each pending chunk between `=== CHUNK XX ===` lines (it resumes an unfinished wave if there is one). Raise `--chunks` to 16 or 24 if rate limits allow.
+3. Send each chunk&#x27;s text (everything after its `=== CHUNK XX ===` line, up to the next one) to its own analyst, all in parallel. Once per conversation, call `define_subagent` with `Name: &quot;repeat-analyst&quot;`, `EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`, and the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its system prompt. Then invoke one `repeat-analyst` per chunk in parallel with `Model: &#x27;inherit&#x27;` and the chunk text as `Prompt`. Run commands with `BypassSandbox: false`.
+4. Collect the replies into one JSON object keyed by two-digit chunk number, `{&quot;01&quot;: [...], &quot;02&quot;: [...]}`, and write it to `screen_work/waves/wave_NNN/raw_batch.json`. Keep every reply that came back, even if some analysts failed.
+5. `python3 screen.py ingest screen_work/waves/wave_NNN`. Chunks that pass are saved. If a quoted copy is not found verbatim, re-read that chunk&#x27;s `prompt_XX.txt` by eye (no code), correct the copy in a new `raw_batch.json` holding only that chunk, and ingest again. A wave commits when all its chunks pass.
+6. Repeat until `status` reports 100.00%, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+===== END FILE: .agents/skills/repeat-screen/SKILL.md =====
+
+===== BEGIN FILE: prompts/repeat_analyst_v2.txt =====
+You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
+STRICT ISOLATION RULE:
+- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+
+Analysis guidelines:
+- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
+- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong structural repeats never shadow subtle disordered repeats:
+  1. Stage 1 (Long &amp; Structural Repeats): Scan the full sequence for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
+  2. Stage 2 (Independent Disordered-Region Scan): Independently isolate all disordered-like regions (N/C-terminal tails, long linkers, segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) and carefully scan them for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
+- Copy number &amp; minimum length rule:
+  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
+  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
+  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
+- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap), &quot;periodic&quot; (regular linker length), or &quot;dispersed&quot; (variable spacing).
+- Motif quality &amp; low-complexity boundary:
+  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
+  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
+  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
+- Window refinement &amp; non-overlap:
+  - Check whether shifting phase or expanding 1-4 residues left/right yields a longer, higher-information consensus across copies.
+  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a structured repeat domain AND a dispersed 6-10mer motif in flanking disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
+- Proactive structural-bias `flags`:
+  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
+    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
+    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
+    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
+    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
+
+Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
+  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
+  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
+  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
+  ψ     = large aliphatic (V,I,L,M)
+  Ω     = aromatic (F,W,Y)
+  +     = basic / positively charged (K,R)
+  -     = acidic / negatively charged (D,E)
+  o     = polar uncharged (S,T,N,Q)
+  x     = unconstrained single residue
+  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
+
+--- OUTPUT SCHEMA (per sequence) ---
+{
+  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
+  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
+  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
+  &quot;repeats&quot;: [
+    {
+      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
+      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
+      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
+      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
+      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
+      &quot;instances&quot;: [
+        &quot;&lt;exact verbatim uppercase amino acid substring from the input sequence, in N-to-C order&gt;&quot;
+      ],
+      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
+    }
+  ]
+}
+
+CRITICAL RULES:
+1. Every string in `instances` MUST be an exact, contiguous, un-gapped substring copied verbatim from the input sequence.
+2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.
+===== END FILE: prompts/repeat_analyst_v2.txt =====
+
+===== BEGIN FILE: prompts/repeat_analyst_v2_reduced.txt =====
+You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
+STRICT ISOLATION RULE:
+- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+
+Analysis guidelines:
+- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
+- Reduced-sequence &amp; `-{N}-` spacer notation:
+  - Input sequences have been reduced to predicted intrinsically disordered regions padded by 25-aa boundary flanks, with omitted structured/non-IDR intervals replaced by explicit length tokens of the form `-{N}-` (meaning `N` amino acid residues were excised at that position).
+  - Terminal spacers: A leading `-{N}-` means `N` residues were trimmed from the N-terminus (no leading `-{N}-` means the sequence begins at true residue 1); a trailing `-{N}-` means `N` residues were trimmed from the C-terminus (no trailing `-{N}-` means the sequence reaches the true C-terminus).
+  - Never treat `-`, `{`, `}`, or digits as amino acids, and never match or span a repeat instance across a `-{N}-` spacer. The 25-aa flanks are present so repeats near disorder boundaries remain intact.
+- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong longer repeats never shadow subtle short disordered repeats:
+  1. Stage 1 (Long &amp; Boundary Repeats): Scan all retained segments for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
+  2. Stage 2 (Independent Disordered-Region Scan): Independently scan all disordered-like segments and N/C-terminal tails (segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
+- Copy number &amp; minimum length rule:
+  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
+  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
+  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
+- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers (within one segment or across separate retained segments) are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap with NO intervening `-{N}-` spacer), &quot;periodic&quot; (regular true inter-copy linker length), or &quot;dispersed&quot; (variable spacing). Whenever a `-{N}-` spacer lies between two copies, add `N` omitted residues to the true inter-copy linker length (so copies separated by `-{N}-` are never &quot;tandem&quot;).
+- Motif quality &amp; low-complexity boundary:
+  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
+  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
+  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
+- Window refinement &amp; non-overlap:
+  - Check whether shifting phase or expanding 1-4 residues left/right within the retained segment yields a longer, higher-information consensus across copies.
+  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a longer boundary repeat AND a dispersed 6-10mer motif in disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
+- Proactive structural-bias `flags`:
+  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
+    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
+    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
+    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
+    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
+
+Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
+  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
+  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
+  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
+  ψ     = large aliphatic (V,I,L,M)
+  Ω     = aromatic (F,W,Y)
+  +     = basic / positively charged (K,R)
+  -     = acidic / negatively charged (D,E)
+  o     = polar uncharged (S,T,N,Q)
+  x     = unconstrained single residue
+  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
+
+--- OUTPUT SCHEMA (per sequence) ---
+{
+  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
+  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
+  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
+  &quot;repeats&quot;: [
+    {
+      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
+      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
+      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
+      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
+      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
+      &quot;instances&quot;: [
+        &quot;&lt;exact verbatim uppercase amino acid substring from a single retained segment of the input sequence, in N-to-C order&gt;&quot;
+      ],
+      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
+    }
+  ]
+}
+
+CRITICAL RULES:
+1. Every string in `instances` MUST be an exact, contiguous, un-gapped uppercase amino acid substring (`A-Y` letters only) copied verbatim from within a single retained segment of the input sequence -- NEVER include or span across any `-{N}-` spacer token.
+2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.
+===== END FILE: prompts/repeat_analyst_v2_reduced.txt =====
+
+===== BEGIN FILE: screen.py =====
+#!/usr/bin/env python3
+&quot;&quot;&quot;Blinded LLM repeat screen: bookkeeping only.
+
+This script never looks for repeats. It blinds and packs sequences, checks that every
+copy the model quotes is a verbatim substring, maps copies to 1-based coordinates,
+and unblinds at the end. All repeat calls come from the model reading the sequence.
+
+  python3 screen.py prepare INPUT.fasta [--reduce]   # blind (optionally cut to disordered regions)
+  python3 screen.py status
+  python3 screen.py next-wave [--chunks 8]           # print the next prompts (=== CHUNK XX ===)
+  python3 screen.py ingest screen_work/waves/wave_001  # verify raw_batch.json and commit
+  python3 screen.py export                           # unblinded tables, after the screen is done
+&quot;&quot;&quot;
+import argparse, csv, glob, json, os, random, re, sys
+
+W = &quot;screen_work&quot;
+KEY = os.path.join(W, &quot;.key&quot;, &quot;key.tsv&quot;)          # never shown to analysts
+BLIND = os.path.join(W, &quot;blinded.tsv&quot;)
+RESULTS = os.path.join(W, &quot;results.jsonl&quot;)
+MODE = os.path.join(W, &quot;mode.txt&quot;)
+SEG_RE = re.compile(r&quot;-\{(\d+)\}-|([A-Z]+)&quot;)
+UNIT_RE = re.compile(r&quot;-\{\d+\}-|[A-Z]&quot;)
+AA_RE = re.compile(r&quot;^[A-Z]+$&quot;)
+MAX_PER_CHUNK, MAX_AA = 4, 2600
+WINDOW, OVERLAP, WINDOW_ABOVE = 3000, 500, 5000
+
+
+# ---------- input ----------
+def read_fasta(path):
+    recs, hdr, buf = [], None, []
+    with open(path) as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith(&quot;&gt;&quot;):
+                if hdr is not None:
+                    recs.append((hdr, &quot;&quot;.join(buf)))
+                hdr, buf = line[1:], []
+            elif line:
+                buf.append(line)
+    if hdr is not None:
+        recs.append((hdr, &quot;&quot;.join(buf)))
+    out = []
+    for hdr, seq in recs:
+        seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, seq).upper()
+        acc = hdr.split(&quot;|&quot;)[1] if hdr.count(&quot;|&quot;) &gt;= 2 else hdr.split()[0]
+        if seq:
+            out.append((acc, hdr, seq))
+    return out
+
+
+def idr_segments(seq, min_idr=30, flank=25):
+    &quot;&quot;&quot;metapredict V3 disordered regions &gt;= min_idr aa, padded by flank, merged. 1-based inclusive.&quot;&quot;&quot;
+    import metapredict as meta
+    doms = meta.predict_disorder_domains(seq).disordered_domain_boundaries
+    iv = [(max(1, s + 1 - flank), min(len(seq), e + flank)) for s, e in doms if e - s &gt;= min_idr]
+    iv.sort()
+    merged = []
+    for s, e in iv:
+        if merged and s &lt;= merged[-1][1] + 1:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return merged
+
+
+def reduce_record(seq, segs):
+    parts, prev = [], 0
+    if segs[0][0] &gt; 1:
+        parts.append(f&quot;-{{{segs[0][0] - 1}}}-&quot;)
+    for s, e in segs:
+        if prev:
+            parts.append(f&quot;-{{{s - prev - 1}}}-&quot;)
+        parts.append(seq[s - 1:e])
+        prev = e
+    if prev &lt; len(seq):
+        parts.append(f&quot;-{{{len(seq) - prev}}}-&quot;)
+    return &quot;&quot;.join(parts)
+
+
+def cmd_prepare(a):
+    if os.path.exists(BLIND):
+        sys.exit(f&quot;{BLIND} already exists; this folder already holds a screen.&quot;)
+    recs = read_fasta(a.fasta)
+    items, skipped = [], 0
+    for acc, hdr, seq in recs:
+        if a.reduce:
+            segs = idr_segments(seq)
+            if not segs:
+                skipped += 1
+                continue
+            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=reduce_record(seq, segs)))
+        elif len(seq) &gt; WINDOW_ABOVE:
+            start = 0
+            while True:
+                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
+                if start + WINDOW &gt;= len(seq):
+                    break
+                start += WINDOW - OVERLAP
+        else:
+            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
+    random.Random(a.seed).shuffle(items)
+    width = max(5, len(str(len(items))))
+    os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    with open(BLIND, &quot;w&quot;) as b, open(KEY, &quot;w&quot;) as k:
+        b.write(&quot;seq_id\tsequence\n&quot;)
+        k.write(&quot;seq_id\taccession\tfull_length\toffset\theader\n&quot;)
+        for i, it in enumerate(items, 1):
+            sid = f&quot;SEQ_{i:0{width}d}&quot;
+            b.write(f&quot;{sid}\t{it[&#x27;seq&#x27;]}\n&quot;)
+            k.write(f&quot;{sid}\t{it[&#x27;acc&#x27;]}\t{it[&#x27;full_length&#x27;]}\t{it[&#x27;offset&#x27;]}\t{it[&#x27;header&#x27;]}\n&quot;)
+    with open(MODE, &quot;w&quot;) as m:
+        m.write(&quot;reduced\n&quot; if a.reduce else &quot;full\n&quot;)
+    print(f&quot;{len(recs)} proteins read; {len(items)} blinded sequences written&quot;
+          + (f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot; if a.reduce else &quot;&quot;)
+          + f&quot;. Mode: {&#x27;reduced&#x27; if a.reduce else &#x27;full&#x27;}. Analyst prompt: &quot;
+          + (&quot;prompts/repeat_analyst_v2_reduced.txt&quot; if a.reduce else &quot;prompts/repeat_analyst_v2.txt&quot;))
+
+
+# ---------- shared ----------
+def load_blind():
+    with open(BLIND) as fh:
+        return {r[&quot;seq_id&quot;]: r[&quot;sequence&quot;] for r in csv.DictReader(fh, delimiter=&quot;\t&quot;)}
+
+
+def load_results():
+    done = {}
+    if os.path.exists(RESULTS):
+        with open(RESULTS) as fh:
+            for line in fh:
+                if line.strip():
+                    r = json.loads(line)
+                    done[r[&quot;seq_id&quot;]] = r
+    return done
+
+
+def parse_tokens(seq):
+    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
+    full, kept, segs, pos = 1, 0, [], 0
+    for m in SEG_RE.finditer(seq):
+        if m.start() != pos:
+            raise ValueError(f&quot;bad characters at {pos}&quot;)
+        pos = m.end()
+        if m.group(1):
+            full += int(m.group(1))
+        else:
+            segs.append((m.start(), m.end(), full))
+            full += len(m.group(2))
+            kept += len(m.group(2))
+    return kept, full - 1, segs
+
+
+def locate(seq, instances):
+    &quot;&quot;&quot;Find each quoted copy in N-to-C order; 1-based coordinates in the (full) sequence.&quot;&quot;&quot;
+    _, _, segs = parse_tokens(seq)
+    out, cursor = [], 0
+    for sub in instances:
+        pos = seq.find(sub, cursor)
+        note = &quot;in_order&quot;
+        if pos == -1:
+            pos = seq.find(sub)
+            note = &quot;out_of_order_or_duplicate&quot;
+        if pos == -1:
+            out.append(dict(subsequence=sub, verified=False))
+            continue
+        start = next(fs + (pos - rs) for rs, re_, fs in segs if rs &lt;= pos &lt; re_)
+        out.append(dict(subsequence=sub, verified=True, start=start, end=start + len(sub) - 1, status=note))
+        if note == &quot;in_order&quot;:
+            cursor = pos + len(sub)
+    return out
+
+
+def wrap(seq, width=60):
+    lines, cur = [], &quot;&quot;
+    for u in UNIT_RE.findall(seq):
+        if cur and len(cur) + len(u) &gt; width:
+            lines.append(cur)
+            cur = &quot;&quot;
+        cur += u
+    return &quot;\n&quot;.join(lines + [cur] if cur else lines)
+
+
+def waves():
+    return sorted(glob.glob(os.path.join(W, &quot;waves&quot;, &quot;wave_*&quot;)))
+
+
+def open_wave():
+    for d in waves():
+        if not os.path.exists(os.path.join(d, &quot;COMMITTED&quot;)):
+            return d
+    return None
+
+
+def print_pending(d):
+    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
+    n = 0
+    for ch in man[&quot;chunks&quot;]:
+        if not os.path.exists(os.path.join(d, f&quot;output_{ch[&#x27;chunk&#x27;]:02d}.json&quot;)):
+            print(f&quot;=== CHUNK {ch[&#x27;chunk&#x27;]:02d} ===&quot;)
+            print(open(os.path.join(d, f&quot;prompt_{ch[&#x27;chunk&#x27;]:02d}.txt&quot;)).read())
+            n += 1
+    print(f&quot;[{n} pending chunk(s) in {d}; save answers to {d}/raw_batch.json, then run: python3 screen.py ingest {d}]&quot;)
+
+
+# ---------- commands ----------
+def cmd_status(a):
+    seqs, done = load_blind(), load_results()
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    print(f&quot;Mode: {open(MODE).read().strip()} | screened {len(done)}/{len(seqs)} &quot;
+          f&quot;({100 * len(done) / max(1, len(seqs)):.2f}%) | with a repeat array: {pos}&quot;)
+    d = open_wave()
+    if d:
+        print(f&quot;Open wave: {d}&quot;)
+
+
+def cmd_next_wave(a):
+    d = open_wave()
+    if d:
+        print_pending(d)
+        return
+    seqs, done = load_blind(), load_results()
+    pending = [(sid, s) for sid, s in seqs.items() if sid not in done]
+    if not pending:
+        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
+        return
+    chunks, cur, cur_aa = [], [], 0
+    for sid, s in pending:
+        L = parse_tokens(s)[0]
+        cap = 1 if L &gt; 2500 else 2 if L &gt; 1200 else MAX_PER_CHUNK
+        if cur and (len(cur) &gt;= cap or any(x[2] &gt; 2500 for x in cur)
+                    or (any(x[2] &gt; 1200 for x in cur) and len(cur) &gt;= 2) or cur_aa + L &gt; MAX_AA):
+            chunks.append(cur)
+            cur, cur_aa = [], 0
+            if len(chunks) &gt;= a.chunks:
+                break
+        cur.append((sid, s, L))
+        cur_aa += L
+        if len(cur) &gt;= cap:
+            chunks.append(cur)
+            cur, cur_aa = [], 0
+            if len(chunks) &gt;= a.chunks:
+                break
+    if cur and len(chunks) &lt; a.chunks:
+        chunks.append(cur)
+    d = os.path.join(W, &quot;waves&quot;, f&quot;wave_{len(waves()) + 1:03d}&quot;)
+    os.makedirs(d)
+    reduced = open(MODE).read().strip() == &quot;reduced&quot;
+    man = {&quot;chunks&quot;: []}
+    for i, ch in enumerate(chunks, 1):
+        blocks = []
+        for sid, s, L in ch:
+            if reduced:
+                kept, full, _ = parse_tokens(s)
+                blocks.append(f&quot;&gt;{sid} retained_aa={kept} full_length={full}\n{wrap(s)}&quot;)
+            else:
+                blocks.append(f&quot;&gt;{sid} length={len(s)}\n{wrap(s)}&quot;)
+        if len(ch) == 1:
+            head = (&quot;Inspect this anonymized protein sequence strictly following your &quot;
+                    &quot;system instructions and output a single JSON object:\n\n&quot;)
+        else:
+            head = (f&quot;Inspect these {len(ch)} anonymized protein sequences strictly following your &quot;
+                    f&quot;system instructions and output a JSON array of {len(ch)} objects (one per sequence, in order):\n\n&quot;)
+        with open(os.path.join(d, f&quot;prompt_{i:02d}.txt&quot;), &quot;w&quot;) as fh:
+            fh.write(head + &quot;\n\n&quot;.join(blocks) + &quot;\n&quot;)
+        man[&quot;chunks&quot;].append({&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]})
+    json.dump(man, open(os.path.join(d, &quot;manifest.json&quot;), &quot;w&quot;), indent=1)
+    print_pending(d)
+
+
+def min_unit(u):
+    nums = [int(x) for x in re.findall(r&quot;\d+&quot;, str(u))]
+    return min(nums) if nums else 0
+
+
+def cmd_ingest(a):
+    d = a.wave_dir.rstrip(&quot;/&quot;)
+    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
+    cmap = {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in man[&quot;chunks&quot;]}
+    seqs = load_blind()
+    errors = []
+    bp = os.path.join(d, &quot;raw_batch.json&quot;)
+    if os.path.exists(bp):
+        batch = json.load(open(bp))
+        for key, val in batch.items():
+            idx = int(re.findall(r&quot;\d+&quot;, key)[0])
+            if idx not in cmap:
+                errors.append(f&quot;chunk {idx:02d} not in this wave&quot;)
+                continue
+            if isinstance(val, str):
+                v = val.strip()
+                v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, v)
+                try:
+                    val = json.loads(v)
+                except Exception as e:
+                    errors.append(f&quot;chunk {idx:02d}: invalid JSON ({e})&quot;)
+                    continue
+            items = val if isinstance(val, list) else [val]
+            got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
+            if got != cmap[idx]:
+                errors.append(f&quot;chunk {idx:02d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
+                continue
+            bad, clean = [], []
+            for rec in items:
+                seq, kept = seqs[rec[&quot;seq_id&quot;]], []
+                for rep in rec.get(&quot;repeats&quot;, []):
+                    inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
+                    if not inst:
+                        continue
+                    nonaa = [s for s in inst if not AA_RE.match(s)]
+                    if nonaa:
+                        bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
+                        continue
+                    if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
+                        continue  # schema floor: units under 5 aa are dropped
+                    bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in locate(seq, inst) if not m[&quot;verified&quot;]]
+                    kept.append(dict(rep, instances=inst))
+                clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept),
+                                  flags=rec.get(&quot;flags&quot;, []), repeats=kept))
+            if bad:
+                errors.append(f&quot;chunk {idx:02d}: copies not found verbatim in the sequence: {bad}&quot;)
+                continue
+            json.dump(clean, open(os.path.join(d, f&quot;output_{idx:02d}.json&quot;), &quot;w&quot;), indent=1)
+        os.remove(bp)
+    have = {int(re.findall(r&quot;\d+&quot;, os.path.basename(p))[0]) for p in glob.glob(os.path.join(d, &quot;output_*.json&quot;))}
+    missing = sorted(set(cmap) - have)
+    if errors:
+        sys.exit(f&quot;Saved {len(have)}/{len(cmap)} chunks. Fix and re-ingest only these: {errors}&quot;)
+    if missing:
+        print(f&quot;Partial wave: {len(have)}/{len(cmap)} chunks saved. Missing: {missing}&quot;)
+        return
+    done = load_results()
+    n_inst = 0
+    for p in sorted(glob.glob(os.path.join(d, &quot;output_*.json&quot;))):
+        for rec in json.load(open(p)):
+            seq = seqs[rec[&quot;seq_id&quot;]]
+            for rep in rec[&quot;repeats&quot;]:
+                rep[&quot;verified_instances&quot;] = locate(seq, rep[&quot;instances&quot;])
+                n_inst += len(rep[&quot;instances&quot;])
+            rec[&quot;source_wave&quot;] = os.path.basename(d)
+            done[rec[&quot;seq_id&quot;]] = rec
+    with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
+        for sid in sorted(done):
+            out.write(json.dumps(done[sid]) + &quot;\n&quot;)
+    os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
+    open(os.path.join(d, &quot;COMMITTED&quot;), &quot;w&quot;).close()
+    print(f&quot;Committed {os.path.basename(d)}: {sum(len(v) for v in cmap.values())} sequences, &quot;
+          f&quot;{n_inst} copies verified.&quot;)
+    cmd_status(a)
+
+
+def cmd_export(a):
+    key = {r[&quot;seq_id&quot;]: r for r in csv.DictReader(open(KEY), delimiter=&quot;\t&quot;)}
+    done = load_results()
+    if len(done) &lt; len(key):
+        print(f&quot;Warning: only {len(done)}/{len(key)} sequences screened.&quot;)
+    prots, arrays, copies = {}, [], []
+    seen = {}  # accession -&gt; set of copy starts already reported (window overlaps)
+    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], int(key[s][&quot;offset&quot;]))):
+        rec, k = done[sid], key[sid]
+        acc, off = k[&quot;accession&quot;], int(k[&quot;offset&quot;])
+        p = prots.setdefault(acc, dict(accession=acc, full_length=k[&quot;full_length&quot;], n_arrays=0,
+                                       flags=set(), header=k[&quot;header&quot;]))
+        p[&quot;flags&quot;].update(rec.get(&quot;flags&quot;, []))
+        for rep in rec[&quot;repeats&quot;]:
+            vi = [m for m in rep[&quot;verified_instances&quot;] if m[&quot;verified&quot;]]
+            starts = {m[&quot;start&quot;] + off for m in vi}
+            if starts and starts &lt;= seen.setdefault(acc, set()):
+                continue  # same array seen in the overlapping window
+            seen[acc] |= starts
+            p[&quot;n_arrays&quot;] += 1
+            n = p[&quot;n_arrays&quot;]
+            arrays.append([acc, n, rep.get(&quot;consensus&quot;, &quot;&quot;), rep.get(&quot;unit_length&quot;, &quot;&quot;), rep.get(&quot;spacing&quot;, &quot;&quot;),
+                           rep.get(&quot;sequence_context&quot;, &quot;&quot;), rep.get(&quot;confidence&quot;, &quot;&quot;), len(vi),
+                           min(starts), max(m[&quot;end&quot;] + off for m in vi), rep.get(&quot;rationale&quot;, &quot;&quot;)])
+            for j, m in enumerate(vi, 1):
+                copies.append([acc, n, j, m[&quot;start&quot;] + off, m[&quot;end&quot;] + off, m[&quot;subsequence&quot;]])
+    with open(&quot;proteins.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tfull_length\thas_repeat\tn_arrays\tflags\theader\n&quot;)
+        for p in prots.values():
+            fh.write(f&quot;{p[&#x27;accession&#x27;]}\t{p[&#x27;full_length&#x27;]}\t{p[&#x27;n_arrays&#x27;] &gt; 0}\t{p[&#x27;n_arrays&#x27;]}\t&quot;
+                     f&quot;{&#x27;,&#x27;.join(sorted(p[&#x27;flags&#x27;]))}\t{p[&#x27;header&#x27;]}\n&quot;)
+    with open(&quot;repeat_arrays.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tarray\tconsensus\tunit_length\tspacing\tsequence_context\tconfidence\t&quot;
+                 &quot;copies\tfirst_start\tlast_end\trationale\n&quot;)
+        for r in arrays:
+            fh.write(&quot;\t&quot;.join(str(x) for x in r) + &quot;\n&quot;)
+    with open(&quot;repeat_copies.tsv&quot;, &quot;w&quot;) as fh:
+        fh.write(&quot;accession\tarray\tcopy\tstart\tend\tsequence\n&quot;)
+        for r in copies:
+            fh.write(&quot;\t&quot;.join(str(x) for x in r) + &quot;\n&quot;)
+    print(f&quot;{len(prots)} proteins, {sum(1 for p in prots.values() if p[&#x27;n_arrays&#x27;])} with a repeat array, &quot;
+          f&quot;{len(arrays)} arrays, {len(copies)} copies -&gt; proteins.tsv, repeat_arrays.tsv, repeat_copies.tsv&quot;)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest=&quot;cmd&quot;, required=True)
+    p = sp.add_parser(&quot;prepare&quot;); p.add_argument(&quot;fasta&quot;); p.add_argument(&quot;--reduce&quot;, action=&quot;store_true&quot;)
+    p.add_argument(&quot;--seed&quot;, type=int, default=1)
+    sp.add_parser(&quot;status&quot;)
+    p = sp.add_parser(&quot;next-wave&quot;); p.add_argument(&quot;--chunks&quot;, type=int, default=8)
+    p = sp.add_parser(&quot;ingest&quot;); p.add_argument(&quot;wave_dir&quot;)
+    sp.add_parser(&quot;export&quot;)
+    a = ap.parse_args()
+    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;next-wave&quot;: cmd_next_wave,
+     &quot;ingest&quot;: cmd_ingest, &quot;export&quot;: cmd_export}[a.cmd](a)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+===== END FILE: screen.py =====
+</pre></div></div><!--RUNKIT:END-->
   </section>
 
   <section id="catalog">
@@ -1928,6 +3705,24 @@ function boot(){
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawOverview();if(curView)drawTracks(curView,lastUP);if(exViewer){exViewer.resize();exViewer.render()}},150)});
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
+</script>
+<script>
+(function(){
+  var kit=document.getElementById('runkit'); if(!kit) return;
+  var tabs=[].slice.call(kit.querySelectorAll('[role=tab]'));
+  function pick(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){pick(b);});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});
+  });
+  kit.addEventListener('click',function(e){
+    var btn=e.target.closest('.rkcopy'); if(!btn) return;
+    var txt=document.getElementById(btn.dataset.src).textContent;
+    function ok(){btn.textContent='Copied';btn.classList.add('done');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1600);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(_){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fallback);}else{fallback();}
+  });
+})();
 </script>
 </body>
 </html>
