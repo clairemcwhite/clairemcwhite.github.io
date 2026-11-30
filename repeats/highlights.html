@@ -520,6 +520,8 @@ section.coll.open .sec-t .chev{transform:translateY(.15em) rotate(225deg)}
 section.coll.open .sec-t .hint{display:none}
 section.coll.open .sec-t .chev{margin-left:auto}
 section.coll:not(.open){padding-top:1.5em}
+#classes details.xtab>summary,#ptms details.xtab>summary{list-style:none;cursor:default}
+#classes details.xtab>summary::-webkit-details-marker,#ptms details.xtab>summary::-webkit-details-marker{display:none}
 section.coll:not(.open)>p.lead{margin-bottom:0}
 @media (prefers-reduced-motion:reduce){.sec-t .chev{transition:none}}
 </style>
@@ -546,10 +548,10 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
    <a href="#browse" data-s="browse">Browse examples</a>
   </div>
   <div class="ln-g"><span class="ln-lab">Other patterns</span>
-   <a href="#screen" data-s="screen">The screen at a glance</a>
-   <a class="sub" href="#classWrap">Repeat classes</a>
-   <a class="sub" href="#ptmFixWrap">Repeat PTMs</a>
+   <a href="#classes" data-s="classes">Repeat classes</a>
+   <a href="#ptms" data-s="ptms">Repeat PTMs</a>
    <a href="#arch8" data-s="arch8">Structured repeat types</a>
+   <a href="#screen" data-s="screen">The screen at a glance</a>
   </div>
   <div class="ln-g"><span class="ln-lab">Methods</span>
    <a href="#method" data-s="method">Method</a>
@@ -577,7 +579,7 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
       <span class="lab">SLiM analysis</span><span class="grp"><a href="#known">Known</a><a href="#newocc">Known motif, new place</a><a href="#freg">In a functional region</a><a href="#novel">Novel</a><a href="#browse">Browse examples</a></span>
     </nav>
     <nav class="links ql" aria-label="Other patterns">
-      <span class="lab">Other patterns</span><span class="grp"><a href="#ptmFixWrap">Repeat PTMs</a><a href="#arch8">Structured repeat types</a></span>
+      <span class="lab">Other patterns</span><span class="grp"><a href="#classes">Repeat classes</a><a href="#ptms">Repeat PTMs</a><a href="#arch8">Structured repeat types</a><a href="#screen">The screen at a glance</a></span>
     </nav>
     <nav class="links ql" aria-label="Methods">
       <span class="lab">Methods</span><span class="grp"><a href="#method">Method</a><a href="#run">Run it yourself</a><a href="./models.html">Model comparison</a></span>
@@ -692,6 +694,24 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
 </div>
 
 <div class="container">
+
+  <section id="classes">
+    <h2>Repeat classes</h2>
+    <div id="classWrap"></div>
+  </section>
+
+  <section id="ptms">
+    <h2>Repeat PTMs</h2>
+    <div id="ptmFixWrap"></div>
+  </section>
+
+  <section id="arch8">
+    <h2>Types of structured repeat</h2>
+    <p class="lead">Most repeat arrays are folded domains in series (<a class="cite" href="#ref-marcotte1999">Marcotte et al., 1999</a>). One example of each of the most common types.<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>UniProt already annotates these, so all are in the Known group. Their copy number is constrained by structure: a WD40 propeller closes with seven blades and EF-hands work in pairs. Types are ranked by how many repeat arrays they have, counting only types whose longest array has three or more copies. The example is the longest array of each type not already used for another tile; the bar shows its copies along the protein. Olduvai copies are coloured by subtype (copies grouped by sequence similarity).</span></span></p>
+    <div class="arch8" id="arch8Grid"></div>
+    <p class="a8more"><button type="button" class="clmore" id="arch8More" aria-expanded="false" aria-controls="arch8Grid"></button></p>
+  </section>
+
   <section id="screen">
     <h2>The screen at a glance</h2>
     <div class="fig1">
@@ -706,16 +726,6 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
         <div class="chart"><div class="panel-l">C. Copies per repeat array</div><div id="copyChart"></div></div>
       </div>
     </div>
-    <div id="classWrap"></div>
-
-    <div id="ptmFixWrap"></div>
-  </section>
-
-  <section id="arch8">
-    <h2>Types of structured repeat</h2>
-    <p class="lead">Most repeat arrays are folded domains in series (<a class="cite" href="#ref-marcotte1999">Marcotte et al., 1999</a>). One example of each of the most common types.<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>UniProt already annotates these, so all are in the Known group. Their copy number is constrained by structure: a WD40 propeller closes with seven blades and EF-hands work in pairs. Types are ranked by how many repeat arrays they have, counting only types whose longest array has three or more copies. The example is the longest array of each type not already used for another tile; the bar shows its copies along the protein. Olduvai copies are coloured by subtype (copies grouped by sequence similarity).</span></span></p>
-    <div class="arch8" id="arch8Grid"></div>
-    <p class="a8more"><button type="button" class="clmore" id="arch8More" aria-expanded="false" aria-controls="arch8Grid"></button></p>
   </section>
 
   <section id="method">
@@ -3023,7 +3033,7 @@ function renderTierNav(){
   renderGroupBar();
   document.querySelectorAll('.sec-h[data-tier]').forEach(el=>el.style.color=HL_GROUPS[el.dataset.tier].c);
   $('#subnav').innerHTML=['known','newocc','freg','novel'].map(t=>`<a href="#${t}"><i style="background:${HL_GROUPS[t].c}"></i>${esc(HL_GROUPS[t].nav)}</a>`).join('')
-    +`<a href="#browse">Browse examples</a><a href="#ptmFixWrap">Repeat PTMs</a><a href="#screen">The screen</a><a href="#arch8">Architectures</a><a href="#method">Method</a><a href="#catalog">Catalog</a><a href="#top">Top</a>`;
+    +`<a href="#browse">Browse examples</a><a href="#classes">Repeat classes</a><a href="#ptms">Repeat PTMs</a><a href="#arch8">Architectures</a><a href="#screen">The screen</a><a href="#method">Method</a><a href="#catalog">Catalog</a><a href="#top">Top</a>`;
   if(DATA.elm){const v=Object.values(DATA.elm),n=v.length,c=k=>v.filter(x=>x[0]===k).length,pc=k=>Math.round(100*c(k)/n);
     $('#elmNote').innerHTML=`ELM has a curated instance inside the repeat for ${fmt(c(2))} of the ${fmt(n)} repeat arrays compared (${(100*c(2)/n).toFixed(1)}%).${qm(`${fmt(c(1))} repeat arrays (${pc(1)}%) are in a protein ELM has curated elsewhere, and ${fmt(c(0))} (${pc(0)}%) are in proteins ELM has never curated, so for most repeat arrays the absence of an ELM instance says little.`)}`}
 }
@@ -3539,7 +3549,7 @@ function renderHandoff2(){
     const b=e.target.closest('button[data-fid]');if(b)openFid(b.dataset.fid,'Member of a repeat class shared between proteins.')});
   // fixed-position modifications
   const F=X2.fix,nf=new Set(F.map(r=>r[0])).size,cls=[...new Set(F.map(r=>r[2]))];
-  $('#ptmFixWrap').innerHTML=`<details class="xtab" open><summary>Repeat PTMs: repeat arrays with a modification at a fixed unit position${qm(`${fmt(F.length)} repeat array × modification-class pairs in ${fmt(nf)} repeat arrays: at least half of the copies carry the modification at the same unit position (repeat arrays with ≥3 copies). Unit positions count from 1. Click a row to open the repeat array with its structure, logo and modification sites.`)}</summary>
+  $('#ptmFixWrap').innerHTML=`<details class="xtab" open><summary>Repeat arrays with a modification at a fixed unit position${qm(`${fmt(F.length)} repeat array × modification-class pairs in ${fmt(nf)} repeat arrays: at least half of the copies carry the modification at the same unit position (repeat arrays with ≥3 copies). Unit positions count from 1. Click a row to open the repeat array with its structure, logo and modification sites.`)}</summary>
     
     <div class="ctl"><input id="pfQ" type="search" placeholder="Filter by gene or accession"><select id="pfX" aria-label="Sequence context"><option value="1">Disordered</option><option value="2">Mixed</option><option value="0">Structured</option><option value="">Any context</option></select>
     <select id="pfC" aria-label="Modification class"><option value="">Any modification</option>${cls.map(c=>`<option value="${c}">${esc(PTM_CLASS[c]||c)}</option>`).join('')}</select><span id="pfN" style="color:var(--gray)"></span></div>
@@ -3676,6 +3686,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boo
   });
   function openFor(el){var s=el&&el.closest&&el.closest('section.coll');if(s&&!s.classList.contains('open'))setOpen(s,true)}
   window.openSectionFor=openFor;
+  document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#classes details.xtab>summary,#ptms details.xtab>summary');if(sm&&!e.target.closest('a'))e.preventDefault()},true);
   var siv=Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView=function(){openFor(this);return siv.apply(this,arguments)};
   function hashEl(h){if(!h||h.length<2||h.indexOf('=')>=0)return null;try{return document.getElementById(decodeURIComponent(h.slice(1)))}catch(e){return null}}
