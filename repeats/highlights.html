@@ -488,6 +488,42 @@ tr.dk-on td:first-child{box-shadow:inset 3px 0 0 var(--strong)}
 .fcard::after,.a8::after{content:"Show structure ↓";font-size:.78em;font-weight:600;color:var(--link);opacity:0;transition:opacity .15s}
 .fcard:hover::after,.fcard:focus-visible::after,.a8:hover::after,.a8:focus-visible::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.fcard,.a8,.lpanel,.arrt,.tier{transition:none}.fcard:hover,.a8:hover,.lpanel:hover,.tier:hover{transform:none}}
+
+/* ── left nav + collapsible sections ─────────────────────────────────── */
+.shell{display:block}
+.leftnav{display:none}
+@media (min-width:1180px){
+  .shell{display:flex;align-items:flex-start}
+  .shell>main{flex:1 1 auto;min-width:0}
+  .leftnav{display:block;flex:0 0 13.5em;position:sticky;top:0;max-height:100vh;overflow-y:auto;scrollbar-width:thin;border-right:1px solid var(--lighter);font-size:.84em;line-height:1.35}
+  .subnav{display:none}
+  section,[id="top"]{scroll-margin-top:16px}
+}
+.ln-in{padding:1.6em 1.1em 2em 1.4em}
+.ln-g{margin-top:1.15em}
+.ln-lab{display:block;color:var(--gray);font-size:.86em;margin-bottom:.3em}
+.leftnav a{display:block;color:var(--text);padding:.22em 0 .22em .7em;border-left:2px solid transparent;margin-left:-.7em}
+.leftnav a:hover{color:var(--link-hover);text-decoration:none}
+.leftnav a.sub{padding-left:1.6em;color:var(--gray);font-size:.95em}
+.leftnav a.on{color:var(--strong);font-weight:600;border-left-color:var(--strong)}
+.leftnav a i{display:inline-block;width:.55em;height:.55em;margin-right:.45em;vertical-align:.05em}
+.leftnav .ln-top{font-weight:600;color:var(--strong)}
+.ln-x{display:flex;gap:.5em;margin-top:1.4em}
+.ln-x button{font:inherit;font-size:.9em;background:var(--paper);border:1px solid var(--light);border-radius:3px;padding:.2em .6em;color:var(--gray);cursor:pointer}
+.ln-x button:hover{color:var(--strong);border-color:var(--gray)}
+section.coll>h2{padding:0;border-bottom:1px solid var(--lighter)}
+.sec-t{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.6em;width:100%;padding:0 0 .45em;cursor:pointer;color:inherit;font:inherit}
+.sec-t:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.sec-t .chev{margin-left:auto;flex:none;width:.6em;height:.6em;border-right:2px solid var(--gray);border-bottom:2px solid var(--gray);transform:translateY(-.2em) rotate(45deg);transition:transform .15s}
+section.coll.open .sec-t .chev{transform:translateY(.15em) rotate(225deg)}
+.sec-t:hover .chev{border-color:var(--strong)}
+.sec-t .hint{font-size:.62em;font-weight:400;color:var(--gray);margin-left:auto}
+.sec-t .hint+.chev{margin-left:0}
+section.coll.open .sec-t .hint{display:none}
+section.coll.open .sec-t .chev{margin-left:auto}
+section.coll:not(.open){padding-top:1.5em}
+section.coll:not(.open)>p.lead{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.sec-t .chev{transition:none}}
 </style>
 </head>
 <body>
@@ -499,6 +535,39 @@ tr.dk-on td:first-child{box-shadow:inset 3px 0 0 var(--strong)}
   </div>
 </header>
 
+<div class="shell">
+<aside class="leftnav" aria-label="Page sections">
+ <div class="ln-in">
+  <a class="ln-top" href="#top">Overview</a>
+  <div class="ln-g"><span class="ln-lab">SLiM analysis</span>
+   <a href="#known" data-s="known"><i data-tier="known"></i>Known</a>
+   <a href="#newocc" data-s="newocc"><i data-tier="newocc"></i>Known motif, new place</a>
+   <a href="#freg" data-s="freg"><i data-tier="freg"></i>In a functional region</a>
+   <a href="#novel" data-s="novel"><i data-tier="novel"></i>Novel</a>
+   <a href="#browse" data-s="browse">Browse examples</a>
+  </div>
+  <div class="ln-g"><span class="ln-lab">Other patterns</span>
+   <a href="#screen" data-s="screen">The screen at a glance</a>
+   <a class="sub" href="#classWrap">Repeat classes</a>
+   <a class="sub" href="#ptmFixWrap">Repeat PTMs</a>
+   <a href="#arch8" data-s="arch8">Structured repeat types</a>
+  </div>
+  <div class="ln-g"><span class="ln-lab">Methods</span>
+   <a href="#method" data-s="method">Method</a>
+   <a class="sub" href="#run">Run it yourself</a>
+   <a href="./models.html">Model comparison</a>
+  </div>
+  <div class="ln-g"><span class="ln-lab">Data</span>
+   <a href="#catalog" data-s="catalog">Catalog</a>
+   <a href="#refs" data-s="refs">References</a>
+   <a href="#cite" data-s="cite">Citation</a>
+  </div>
+  <div class="ln-g"><span class="ln-lab">Species catalogs</span>
+   <a href="./human.html">Human</a><a href="./yeast.html">Yeast</a><a href="./arabidopsis.html">Arabidopsis</a><a href="./drosophila.html">Drosophila</a><a href="./ecoli.html">E. coli</a><a href="./bsubtilis.html">B. subtilis</a><a href="./haloferax.html">H. volcanii</a><a href="./mjannaschii.html">M. jannaschii</a><a href="./mimivirus.html">Mimivirus</a><a href="./vaccinia.html">Vaccinia</a><a href="./herpesviruses.html">Herpesviruses</a>
+  </div>
+  <div class="ln-x"><button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button></div>
+ </div>
+</aside>
 <main id="top">
 <div class="container">
   <div class="page-head">
@@ -2631,6 +2700,7 @@ if __name__ == &quot;__main__&quot;:
   </section>
 </div>
 </main>
+</div>
 
 <footer>
   <div class="container">
@@ -3722,6 +3792,65 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boo
     function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(_){}document.body.removeChild(ta);}
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fallback);}else{fallback();}
   });
+})();
+</script>
+<script>
+/* left nav + collapsible sections */
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('main section[id]'));
+  function fire(){requestAnimationFrame(function(){dispatchEvent(new Event('resize'))})}
+  function setOpen(s,on,quiet){
+    if(!s.classList.contains('coll')||s.classList.contains('open')===on)return;
+    s.classList.toggle('open',on);
+    var b=s.querySelector('.sec-body'),t=s.querySelector('.sec-t');
+    if(on)b.removeAttribute('hidden');else b.setAttribute('hidden','until-found');
+    t.setAttribute('aria-expanded',on);
+    if(on&&!quiet)fire();
+  }
+  secs.forEach(function(s){
+    var h=s.querySelector(':scope>h2');if(!h)return;
+    var body=document.createElement('div');body.className='sec-body';body.id=s.id+'-body';
+    var n=h.nextElementSibling;
+    if(n&&n.matches('p.lead'))n=n.nextElementSibling;
+    while(n){var nx=n.nextElementSibling;body.appendChild(n);n=nx}
+    s.appendChild(body);
+    var t=document.createElement('button');t.type='button';t.className='sec-t';
+    t.setAttribute('aria-controls',body.id);t.setAttribute('aria-expanded','false');
+    while(h.firstChild)t.appendChild(h.firstChild);
+    t.insertAdjacentHTML('beforeend','<span class="hint">Show</span><span class="chev" aria-hidden="true"></span>');
+    h.appendChild(t);
+    s.classList.add('coll');body.setAttribute('hidden','until-found');
+    t.addEventListener('click',function(){setOpen(s,!s.classList.contains('open'))});
+    body.addEventListener('beforematch',function(){setOpen(s,true)});
+  });
+  function openFor(el){var s=el&&el.closest&&el.closest('section.coll');if(s&&!s.classList.contains('open'))setOpen(s,true)}
+  window.openSectionFor=openFor;
+  var siv=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(){openFor(this);return siv.apply(this,arguments)};
+  function hashEl(h){if(!h||h.length<2||h.indexOf('=')>=0)return null;try{return document.getElementById(decodeURIComponent(h.slice(1)))}catch(e){return null}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var el=hashEl(a.getAttribute('href'));if(!el)return;
+    var s=el.closest('section.coll');
+    if(s&&!s.classList.contains('open')){setOpen(s,true);
+      if(el.closest('.sec-body')){e.preventDefault();history.pushState(null,'',a.getAttribute('href'));requestAnimationFrame(function(){el.scrollIntoView({behavior:'smooth'})})}}
+  },true);
+  addEventListener('hashchange',function(){var el=hashEl(location.hash);if(el)openFor(el)});
+  var el0=hashEl(location.hash);if(el0&&el0.closest('.sec-body')){openFor(el0);setTimeout(function(){el0.scrollIntoView()},60)}
+  /* a viewer opened from the address lands inside a section */
+  setTimeout(function(){var d=document.getElementById('dock');if(d&&d.isConnected)openFor(d)},900);
+  /* nav */
+  var nav=document.querySelector('.leftnav');if(!nav)return;
+  try{nav.querySelectorAll('i[data-tier]').forEach(function(i){i.style.background=HL_GROUPS[i.dataset.tier].c})}catch(e){}
+  nav.addEventListener('click',function(e){var b=e.target.closest('[data-all]');if(!b)return;var on=b.dataset.all==='1';secs.forEach(function(s){setOpen(s,on,true)});if(on)fire()});
+  var links={};nav.querySelectorAll('a[data-s]').forEach(function(a){links[a.dataset.s]=a});
+  var vis={};
+  function mark(){var best=null;secs.forEach(function(s){if(vis[s.id]&&!best)best=s.id});
+    Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===best)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){vis[x.target.id]=x.isIntersecting});mark()},{rootMargin:'-10% 0px -55% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
 })();
 </script>
 </body>
