@@ -353,6 +353,8 @@ section,[id="top"]{scroll-margin-top:56px}
 .gbar{display:flex;height:10px;margin:1.2em 0 .5em;border-radius:2px;overflow:hidden}
 .gbar a{display:block;height:100%}
 .gnote{font-size:.82em;color:var(--gray);max-width:60em;margin:0}
+.otherlist{margin:.3em 0 .9em;padding-left:1.3em;font-size:.92em;max-width:46em}.otherlist li{margin:.15em 0}
+#otherBody p{margin:0 0 .7em;max-width:46em}
 .tier .n .big{font-size:1.5em;color:var(--tc);margin:0 .15em 0 0;display:inline;line-height:1.2}
 .elmnote{font-size:.85em;color:var(--gray);max-width:52em;margin:1.2em 0 0}
 
@@ -419,11 +421,7 @@ section,[id="top"]{scroll-margin-top:56px}
 .lpanel .lh .cn{font-family:var(--mono);color:var(--gray);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lpanel .lh .fd{color:var(--text);display:block}
 .lpanel svg{display:block;max-width:100%;height:auto}
-details.prompt{margin-top:1.4em}
 .msub{font-size:1em;color:var(--strong);margin:1.6em 0 .3em}.mtxt{max-width:46em;font-size:.92em;margin:0}
-details.prompt summary{cursor:pointer;color:var(--strong);font-weight:600;font-size:.92em}
-details.prompt .pl{font-size:.78em;color:var(--gray);margin:1em 0 .3em}
-details.prompt pre{background:var(--code);border:1px solid var(--lighter);padding:.9em 1em;font-family:var(--mono);font-size:.74em;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:28em;overflow:auto;margin:0;color:var(--strong)}
 .msub[id]{scroll-margin-top:1em}
 .runkit{margin-top:.9em;border:1px solid var(--lighter);background:var(--paper)}
 .rktabs{display:flex;border-bottom:1px solid var(--lighter)}
@@ -544,6 +542,7 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
    <a href="#newocc" data-s="newocc"><i data-tier="newocc"></i>Known motif, new place</a>
    <a href="#freg" data-s="freg"><i data-tier="freg"></i>In a functional region</a>
    <a href="#novel" data-s="novel"><i data-tier="novel"></i>Novel</a>
+   <a href="#other" data-s="other"><i data-tier="other"></i>Other</a>
    <a href="#browse" data-s="browse">Browse examples</a>
   </div>
   <div class="ln-g"><span class="ln-lab">Other patterns</span>
@@ -614,7 +613,6 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
       <li><b>Multisite modification:</b> arrays provide many modification sites, as in the <a href="#x=POLR2A">POLR2A</a> CTD heptads that carry the CTD code (<a class="cite" href="#ref-buratowski2003">Buratowski, 2003</a>) and the KSP repeats of <a href="#x=NEFH">NEFH</a>.</li>
     </ul>
     <h2 class="tiers-h">Analysis of known and novel SLiMs</h2>
-    <div class="tiers" id="tierNav"></div>
     <div id="grpBar"></div>
     <p class="elmnote" id="elmNote"></p>
   </div>
@@ -633,7 +631,7 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
 
   <section id="newocc">
     <h2 class="sec-h" data-tier="newocc">Known motif, new place</h2>
-    <p class="lead"><b class="cnt" data-g="newocc"></b><span class="q" tabindex="0" aria-label="More information"><i>?</i><span>The unit matches a specific motif class at the same position in at least 80% of copies. Most are docking motifs (SH2-binding tyrosines, NPF, IQ); the rest are modification sites at the same position in most copies.</span></span></p>
+    <p class="lead"><b class="cnt" data-g="newocc"></b> A known motif, repeated in an array that UniProt and ELM do not record.<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>The unit matches a specific motif class at the same position in at least 80% of copies. Most are docking motifs (SH2-binding tyrosines, NPF, IQ); the rest are modification sites at the same position in most copies.</span></span></p>
     <div class="cards" id="cards-newocc"></div>
     <button class="seeall" data-seeall="newocc"></button>
     <div id="newoccSetWrap"></div>
@@ -652,6 +650,12 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
     <div class="cards" id="cards-novel"></div>
     <button class="seeall" data-seeall="novel"></button>
     <div id="novelSetWrap"></div>
+  </section>
+
+  <section id="other">
+    <h2 class="sec-h" data-tier="other">Other</h2>
+    <p class="lead"><b class="cnt" data-g="other"></b> Disordered or mixed repeat arrays that fit none of the four groups above.</p>
+    <div id="otherBody"></div>
   </section>
 </div>
 
@@ -726,160 +730,6 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
     </div>
     <h3 class="msub">Other species</h3>
     <p class="mtxt">For every species other than human, each proteome is first cut down to its predicted disordered regions, where SLiM-like repeats sit. Removed stretches are replaced by a <code>-{N}-</code> token giving their length, so spacing and full-protein positions are kept.<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>UniProt reference proteomes are collapsed to one entry per gene, preferring the reviewed record, then the longest. metapredict V3 predicts disordered regions; those of at least 30 aa are kept with 25 aa of flank on each side, and overlapping pieces are merged. Proteins with no such region are skipped. Every quoted copy must sit inside a single kept piece and is mapped back to full-protein coordinates. Run on the human proteome, this keeps 39% of residues and recovers 96% of the disordered or mixed repeat arrays found on full sequences (2,460 of 2,563); most of the rest are coiled-coil heptad arrays that the predictor scores as folded. Yeast keeps 32% of residues, Arabidopsis 30% and Drosophila 42%.</span></span></p>
-    <details class="prompt">
-      <summary>The prompt (human, full sequences)</summary>
-      <p class="pl">System instructions</p>
-      <pre>You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
-
-Analysis guidelines:
-- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
-- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong structural repeats never shadow subtle disordered repeats:
-  1. Stage 1 (Long &amp; Structural Repeats): Scan the full sequence for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
-  2. Stage 2 (Independent Disordered-Region Scan): Independently isolate all disordered-like regions (N/C-terminal tails, long linkers, segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) and carefully scan them for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
-- Copy number &amp; minimum length rule:
-  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
-  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
-  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
-- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap), &quot;periodic&quot; (regular linker length), or &quot;dispersed&quot; (variable spacing).
-- Motif quality &amp; low-complexity boundary:
-  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
-  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
-  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
-- Window refinement &amp; non-overlap:
-  - Check whether shifting phase or expanding 1-4 residues left/right yields a longer, higher-information consensus across copies.
-  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a structured repeat domain AND a dispersed 6-10mer motif in flanking disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
-- Proactive structural-bias `flags`:
-  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
-    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
-    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
-    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
-    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
-
-Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
-  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
-  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
-  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
-  ψ     = large aliphatic (V,I,L,M)
-  Ω     = aromatic (F,W,Y)
-  +     = basic / positively charged (K,R)
-  -     = acidic / negatively charged (D,E)
-  o     = polar uncharged (S,T,N,Q)
-  x     = unconstrained single residue
-  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
-
---- OUTPUT SCHEMA (per sequence) ---
-{
-  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
-  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
-  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
-  &quot;repeats&quot;: [
-    {
-      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
-      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
-      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
-      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
-      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
-      &quot;instances&quot;: [
-        &quot;&lt;exact verbatim uppercase amino acid substring from the input sequence, in N-to-C order&gt;&quot;
-      ],
-      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
-    }
-  ]
-}
-
-CRITICAL RULES:
-1. Every string in `instances` MUST be an exact, contiguous, un-gapped substring copied verbatim from the input sequence.
-2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.</pre>
-      <p class="pl">Each request (four sequences)</p>
-      <pre>Inspect these 4 anonymized human UniProt protein sequences strictly following your system instructions and output a JSON array of 4 objects (one per sequence, in order):
-
-&gt;SEQ_XXXXX length=342
-M... (60-aa wrapped uppercase sequence)
-
-&gt;SEQ_YYYYY length=418
-M...</pre>
-    </details>
-    <details class="prompt">
-      <summary>The prompt (other species, disordered regions)</summary>
-      <p class="pl">System instructions</p>
-      <pre>You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
-
-Analysis guidelines:
-- Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
-- Reduced-sequence &amp; `-{N}-` spacer notation:
-  - Input sequences have been reduced to predicted intrinsically disordered regions padded by 25-aa boundary flanks, with omitted structured/non-IDR intervals replaced by explicit length tokens of the form `-{N}-` (meaning `N` amino acid residues were excised at that position).
-  - Terminal spacers: A leading `-{N}-` means `N` residues were trimmed from the N-terminus (no leading `-{N}-` means the sequence begins at true residue 1); a trailing `-{N}-` means `N` residues were trimmed from the C-terminus (no trailing `-{N}-` means the sequence reaches the true C-terminus).
-  - Never treat `-`, `{`, `}`, or digits as amino acids, and never match or span a repeat instance across a `-{N}-` spacer. The 25-aa flanks are present so repeats near disorder boundaries remain intact.
-- Perform an explicit TWO-STAGE VISUAL SCAN on every sequence so strong longer repeats never shadow subtle short disordered repeats:
-  1. Stage 1 (Long &amp; Boundary Repeats): Scan all retained segments for longer repeats (15+ aa), tandem arrays, or high-conservation internal duplications.
-  2. Stage 2 (Independent Disordered-Region Scan): Independently scan all disordered-like segments and N/C-terminal tails (segments enriched in P,S,E,K,Q,G,D,N,R,T and depleted in bulky hydrophobics) for short-to-medium repeats (5-15 aa) occurring &gt;=3 times, whether dispersed or tandem!
-- Copy number &amp; minimum length rule:
-  - Minimum repeat unit length is strictly &gt;=5 aa (never report &lt;=4 aa short repeats).
-  - Require &gt;=3 occurrences by default (especially important for 5-15 aa repeats in disordered regions).
-  - Report a 2-copy repeat ONLY if it is long (typically &gt;=15 aa) and strongly conserved across many positions so chance occurrence is implausible.
-- Spacing: Repeats do NOT need to be tandem or periodic -- dispersed repeats separated by variable linkers (within one segment or across separate retained segments) are equally important. Record whether spacing is &quot;tandem&quot; (head-to-tail or &lt;=2 aa gap with NO intervening `-{N}-` spacer), &quot;periodic&quot; (regular true inter-copy linker length), or &quot;dispersed&quot; (variable spacing). Whenever a `-{N}-` spacer lies between two copies, add `N` omitted residues to the true inter-copy linker length (so copies separated by `-{N}-` are never &quot;tandem&quot;).
-- Motif quality &amp; low-complexity boundary:
-  - Look for convincing multi-position architecture: fixed anchor residues (especially P, G, W, Y, F, C, H, D, E, K, R, L), constrained 2-3 residue choices, and physicochemically conserved positions.
-  - Disregard pure unanchored low-complexity / compositional-bias tracts (bare homopolymers like QQQQQQ, PPPPPP, EEEEE, or simple 2-3 letter repeats like GSGSGS, RGG, SRSR with no multi-position consensus).
-  - IMPORTANT EXCEPTION: Do NOT dismiss a motif merely because it contains a short proline or polar run (such as PPP or PPPP) IF it is anchored by conserved flanking or internal non-bias positions across &gt;=3 copies (for example, `PPPPGφx[PG]L` or `[ST]Px+xΩ` where specific flanking residues align cleanly by eye).
-- Window refinement &amp; non-overlap:
-  - Check whether shifting phase or expanding 1-4 residues left/right within the retained segment yields a longer, higher-information consensus across copies.
-  - If a protein contains multiple distinct, non-overlapping repeat families (e.g., a longer boundary repeat AND a dispersed 6-10mer motif in disorder, or two different IDR motifs), report ALL of them, ordered strongest first. Never report overlapping instances.
-- Proactive structural-bias `flags`:
-  - Conventional tools easily detect collagen, coiled-coils, and charged helical rods. Whenever a sequence contains a noticeable tract of:
-    * `&quot;collagen_gxy&quot;` (repetitive G-x-y triplets),
-    * `&quot;coiled_coil_heptad&quot;` (amphipathic alpha-helical heptads with hydrophobic `a,d` register and polar/charged `e,g`), or
-    * `&quot;charged_helical_rod&quot;` (extended E/K/R-rich single alpha-helical / charged alternating tracts like EEEKKRREEE...),
-    add the corresponding label(s) to `flags`. Do NOT list those generic tracts in `repeats`, and continue scanning the rest of the protein for genuine motif/domain repeats.
-
-Symbol key for `consensus` (1 token = 1 residue position, concatenated with NO separator):
-  A..Y  = fixed standard amino acid (note: P is NOT part of φ; treat P as its own fixed anchor or inside [...])
-  [XY]  = constrained choice of 2-3 specific amino acids (e.g., [ST], [GP], [KRH])
-  φ     = hydrophobic, excluding proline (A,V,I,L,M,F,W,Y)
-  ψ     = large aliphatic (V,I,L,M)
-  Ω     = aromatic (F,W,Y)
-  +     = basic / positively charged (K,R)
-  -     = acidic / negatively charged (D,E)
-  o     = polar uncharged (S,T,N,Q)
-  x     = unconstrained single residue
-  (For repeats &gt;=20 aa with minor internal length variation across copies, use `(x){n,m}` only where a variable loop occurs.)
-
---- OUTPUT SCHEMA (per sequence) ---
-{
-  &quot;seq_id&quot;: &quot;&lt;string: blinded sequence ID provided&gt;&quot;,
-  &quot;has_repeat&quot;: &lt;boolean: true if `repeats` is non-empty, else false&gt;,
-  &quot;flags&quot;: [&quot;collagen_gxy&quot; | &quot;coiled_coil_heptad&quot; | &quot;charged_helical_rod&quot;],
-  &quot;repeats&quot;: [
-    {
-      &quot;consensus&quot;: &quot;&lt;string using symbol key above&gt;&quot;,
-      &quot;unit_length&quot;: &lt;integer or &quot;&lt;min&gt;-&lt;max&gt;&quot; if variable-length &gt;=20 aa repeat&gt;,
-      &quot;spacing&quot;: &quot;tandem&quot; | &quot;periodic&quot; | &quot;dispersed&quot;,
-      &quot;sequence_context&quot;: &quot;disordered_like&quot; | &quot;structured_like&quot; | &quot;mixed&quot;,
-      &quot;confidence&quot;: &quot;high&quot; | &quot;medium&quot;,
-      &quot;instances&quot;: [
-        &quot;&lt;exact verbatim uppercase amino acid substring from a single retained segment of the input sequence, in N-to-C order&gt;&quot;
-      ],
-      &quot;rationale&quot;: &quot;&lt;concise 1-2 sentence explanation of conserved anchors, physicochemical positions, and spacing/context&gt;&quot;
-    }
-  ]
-}
-
-CRITICAL RULES:
-1. Every string in `instances` MUST be an exact, contiguous, un-gapped uppercase amino acid substring (`A-Y` letters only) copied verbatim from within a single retained segment of the input sequence -- NEVER include or span across any `-{N}-` spacer token.
-2. Output ONLY valid JSON (a single object if 1 sequence is given, or a JSON array of objects if multiple sequences are given) -- no markdown fences, no prose.</pre>
-      <p class="pl">Each request (up to four sequences)</p>
-      <pre>Inspect these 4 anonymized protein sequences strictly following your system instructions and output a JSON array of 4 objects (one per sequence, in order):
-
-&gt;SEQ_XXXXX retained_aa=212 full_length=640
--{118}-SPKRQ... (60-character lines; a -{N}- token is never split)...-{75}-
-
-&gt;SEQ_YYYYY retained_aa=388 full_length=388
-M...</pre>
-    </details>
     <div class="symbols">
       <p style="margin-bottom:.4em"><b>Consensus notation.</b> One symbol per residue position; unit positions in the highlights count these symbols from 1.</p>
       <div class="grid">
@@ -3162,11 +3012,12 @@ function miniTrack(it){
 const nIn=t=>ITEMS.filter(i=>i.tier===t).length;
 function renderGroupBar(){
   const C=DATA.grpCountsDM||DATA.grpCounts;if(!C||!$('#grpBar'))return;const tot=C.total[0],ks=['known','newocc','freg','novel','other'];
-  $('#grpBar').innerHTML=`<div class="gbar">${ks.map(k=>`<a href="${k==='other'?'#browse':'#'+k}" style="width:${100*C[k][0]/tot}%;background:${HL_GROUPS[k].c}" title="${esc(HL_GROUPS[k].label)}: ${fmt(C[k][0])} repeat arrays"></a>`).join('')}</div>
-    <p class="gnote">The remaining ${fmt(C.other[0])} repeat arrays are <b style="color:${HL_GROUPS.other.c}">Other</b>.${qm('Reasons a repeat array is Other: compositional bias, low complexity, a generic motif only, a motif below the fixed-offset threshold, too few copies to call, or a structured context. A protein with several arrays can fall in more than one group.')} 102 of them are weaker hits: medium-confidence or two-to-three-copy dispersed arrays not found in non-primate vertebrate orthologs.${qm('Vertebrate check: each disordered or mixed repeat array was matched in Ensembl Compara orthologs from 16 vertebrates (3 primates, 7 other placental mammals, 6 deeper vertebrates) and compared with shuffles of the same disordered segment. Arrays found outside primates pass. High-confidence tandem or many-copy arrays restricted to primates or humans pass as lineage expansions. The rest are quarantined. Long, many-position consensus patterns can miss divergent orthologs, so a quarantine marks a weaker hit, not a false one.')}</p>`;
+  $('#grpBar').innerHTML=`<div class="gbar">${ks.map(k=>`<a href="#${k}" style="width:${100*C[k][0]/tot}%;background:${HL_GROUPS[k].c}" title="${esc(HL_GROUPS[k].label)}: ${fmt(C[k][0])} repeat arrays"></a>`).join('')}</div>`;
+  if($('#otherBody'))$('#otherBody').innerHTML=`<p class="mtxt">A repeat array is Other when one of these applies:</p><ul class="otherlist"><li>compositional bias or low complexity rather than a motif with fixed positions</li><li>a generic motif only, too unspecific to name</li><li>a motif that sits at the same position in too few copies (below the 80% threshold)</li><li>too few copies to call</li><li>a structured context</li></ul><p class="mtxt">102 of them are weaker hits: medium-confidence or two-to-three-copy dispersed arrays not found in non-primate vertebrate orthologs.${qm('Vertebrate check: each disordered or mixed repeat array was matched in Ensembl Compara orthologs from 16 vertebrates (3 primates, 7 other placental mammals, 6 deeper vertebrates) and compared with shuffles of the same disordered segment. Arrays found outside primates pass. High-confidence tandem or many-copy arrays restricted to primates or humans pass as lineage expansions. The rest are quarantined. Long, many-position consensus patterns can miss divergent orthologs, so a quarantine marks a weaker hit, not a false one.')}</p><p class="mtxt">A protein with several repeat arrays can fall in more than one group. <a href="#catalog" id="otherCat">Show the Other repeat arrays in the Catalog</a>.</p>`;
+  {const oc=$('#otherCat');if(oc)oc.addEventListener('click',()=>{const f=$('#fGrp');if(f){f.value='3';f.dispatchEvent(new Event('change'))}})}
 }
 function renderTierNav(){
-  $('#tierNav').innerHTML=['known','newocc','freg','novel'].map(t=>{const g=HL_GROUPS[t];
+  if($('#tierNav'))$('#tierNav').innerHTML=['known','newocc','freg','novel'].map(t=>{const g=HL_GROUPS[t];
     const extra='',bl=t==='known'||t==='novel'?'':`. ${esc(g.blurb)}`;
     return `<a class="tier" href="#${t}" style="--tc:${g.c}"><span class="tl">${esc(g.label)}</span><span class="n">${(()=>{const c=(DATA.grpCountsDM||DATA.grpCounts||{})[t],fs=t==='freg'&&DATA.grpCountsDM&&DATA.grpCountsDM.fregStruct;return c?(fs?`<b class="big">${fmt(c[0])}</b> disordered/mixed repeat arrays in ${fmt(c[1])} proteins${bl}<br><b class="big">${fmt(fs[0])}</b> structured repeat arrays in ${fmt(fs[1])} proteins`:`<b class="big">${fmt(c[0])}</b> repeat arrays in ${fmt(c[1])} proteins${bl}`):`${nIn(t)} examples`})()}</span></a>`}).join('');
   renderGroupBar();
@@ -3710,7 +3561,7 @@ const FREG_KIND=['Interaction or binding','Required for a function','Other named
 function fregBadge(fid){const r=FREGALL[fid];return citeBadge(fid)+(r?`<span class="famelm" style="background:var(--teal-3)" title="UniProt Region: ${esc(r[8])}">In a functional region: ${esc(r[8].length>46?r[8].slice(0,44)+'…':r[8])} (${r[5]} of ${r[4]} copies)</span>`:'')}
 function renderFreg(){
   const F=X2.freg,CK=['structured_like','disordered_like','mixed'],FC=['known','newocc','novel','other'],nCited=F.filter(r=>r[10]).length;   // all arrays in a functional region, cited (Known) ones included
-  $('#fregN').textContent=`${fmt(F.length)} repeat arrays in ${fmt(new Set(F.map(r=>r[1])).size)} proteins.`;
+  {const D=DATA.grpCountsDM,fd=D&&D.freg,fs=D&&D.fregStruct;$('#fregN').textContent=fd&&fs?`${fmt(fd[0])} disordered/mixed repeat arrays in ${fmt(fd[1])} proteins, plus ${fmt(fs[0])} structured repeat arrays in ${fmt(fs[1])} proteins.`:`${fmt(F.length)} repeat arrays in ${fmt(new Set(F.map(r=>r[1])).size)} proteins.`}
   if($('#fregSplit'))$('#fregSplit').textContent=`${fmt(nCited)} of them have a paper describing the repeat itself; they are counted as Known and marked Known in the table below. The other ${fmt(F.length-nCited)} make up this group.`;
   const its=ITEMS.filter(i=>i.hl&&FREGALL[i.key]);
   $('#cards-freg').innerHTML=its.slice(0,6).map(it=>cardHTML(it).replace('<div class="fc-chips">',`<div class="fc-chips"><span style="color:var(--teal-3)">${esc(FREGALL[it.key][8])}</span>`)).join('');
