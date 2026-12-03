@@ -524,6 +524,7 @@ section.coll:not(.open){padding-top:1.5em}
 #classes details.xtab>summary::-webkit-details-marker,#ptms details.xtab>summary::-webkit-details-marker{display:none}
 section.coll:not(.open)>p.lead{margin-bottom:0}
 @media (prefers-reduced-motion:reduce){.sec-t .chev{transition:none}}
+.ctl .csvbtn{margin-left:auto;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2945,7 +2946,7 @@ if __name__ == &quot;__main__&quot;:
       <select id="fCtx"><option value="">Any context</option><option value="disordered_like">Disordered</option><option value="structured_like">Structured</option><option value="mixed">Mixed</option></select>
       <select id="fCopies"><option value="0">Any copies</option><option value="3">≥3 copies</option><option value="5">≥5 copies</option><option value="10">≥10 copies</option></select>
       <select id="fSort"><option value="copies">Most copies</option><option value="fams">Most repeat arrays</option><option value="len">Longest</option><option value="gene">Gene A to Z</option></select>
-      <span class="count" id="catCount"></span>
+      <span class="count" id="catCount"></span><button type="button" class="btn csvbtn" id="catCsv" title="Download every repeat array in the proteins that match the current filters as a CSV file">Download CSV</button>
     </div>
     <table class="cat"><thead><tr><th>Gene</th><th class="hide-sm">Protein</th><th class="hide-sm">Length</th><th>Repeat arrays (consensus, copies)</th></tr></thead><tbody id="catBody"><tr><td colspan="4" class="empty">Loading catalog…</td></tr></tbody></table>
     <div class="more" id="moreWrap" style="display:none"><button class="btn" id="moreBtn">Show more</button></div>
@@ -3623,14 +3624,16 @@ let noSort={k:4,d:-1};
 function renderNewoccSet(){
   if(!$('#newoccSetWrap'))return;const K=NEWOCCSET;
   $('#newoccSetWrap').innerHTML=`<details class="novelset newoccset" open><summary>All ${fmt(K.length)} repeat arrays with a known motif in a new place</summary>
-  <div class="ctl"><input id="noQ" type="search" placeholder="Filter by gene, accession or consensus"><select id="noX" aria-label="Sequence context"><option value="">Any context</option><option value="d">Disordered</option><option value="m">Mixed</option></select>${qm('Disordered and mixed context only, as in the counts above.')}<span id="noN" style="color:var(--gray)"></span></div>
+  <div class="ctl"><input id="noQ" type="search" placeholder="Filter by gene, accession or consensus"><select id="noX" aria-label="Sequence context"><option value="">Any context</option><option value="d">Disordered</option><option value="m">Mixed</option></select>${qm('Disordered and mixed context only, as in the counts above.')}<span id="noN" style="color:var(--gray)"></span>${csvBtn('noCsv')}</div>
   <div class="wrap"><table><thead><tr><th data-k="2">Gene</th><th data-k="3">Consensus</th><th data-k="4">Copies</th><th data-k="5">Unit<br>(aa)</th><th data-k="6">Context</th><th data-k="7">Spacing</th><th data-k="8">Vertebrate check</th></tr></thead><tbody id="noBody"></tbody></table></div></details>`;
-  K.forEach(r=>r[8]=orthOrd(r[0]));
+  K.forEach(r=>r[8]=orthOrd(r[0]));let noRows=K;
   const draw=()=>{const q=$('#noQ').value.toLowerCase(),x=$('#noX').value;
     let rows=K.filter(r=>(x===''||r[6]===x)&&(!q||(r[1]+' '+r[2]+' '+r[3]).toLowerCase().includes(q)));
     rows=rows.slice().sort((a,c)=>{const u=a[noSort.k],v=c[noSort.k],nu=parseFloat(u),nv=parseFloat(v);return (typeof u==='number'||(!isNaN(nu)&&!isNaN(nv))?(isNaN(nu)?0:nu)-(isNaN(nv)?0:nv):String(u).localeCompare(String(v)))*noSort.d});
-    $('#noN').textContent=`${fmt(rows.length)} of ${fmt(K.length)} repeat arrays`;
+    noRows=rows;$('#noN').textContent=`${fmt(rows.length)} of ${fmt(K.length)} repeat arrays`;
     $('#noBody').innerHTML=rows.map(r=>`<tr class="row" data-fid="${esc(r[0])}"><td><span class="gn" style="font-family:var(--mono);color:var(--link)">${esc(r[2])}</span><br><span style="color:var(--gray);font-family:var(--mono);font-size:.9em">${esc(r[1])}</span></td><td class="c" title="${esc(r[3])}">${esc(r[3])}</td><td>${r[4]}</td><td>${esc(r[5]).replace(/[-–]/,'–<br>')}</td><td>${r[6]==='d'?'Disordered':'Mixed'}</td><td>${esc(r[7])}</td><td>${orthCell(r[0])}</td></tr>`).join('')};
+  $('#noCsv').onclick=()=>dlCSV('repeats_known_motif_new_place.csv',['Array ID','Gene','UniProt','Consensus','Copies','Unit (aa)','Context','Spacing','Vertebrate check'],
+    noRows.map(r=>[r[0],r[2],r[1],r[3],r[4],r[5],r[6]==='d'?'Disordered':'Mixed',r[7],orthTxt(r[0])]));
   $('#noQ').addEventListener('input',draw);$('#noX').addEventListener('change',draw);
   document.querySelectorAll('.newoccset th').forEach(th=>th.onclick=()=>{const k=+th.dataset.k;noSort=noSort.k===k?{k,d:-noSort.d}:{k,d:k===4||k===5||k===8?-1:1};draw()});
   $('#noBody').addEventListener('click',e=>{const tr=e.target.closest('tr.row');if(!tr)return;const fid=tr.dataset.fid;
@@ -3641,15 +3644,17 @@ let ksSort={k:4,d:-1};
 function renderKnownSet(){
   if(!$('#knownSetWrap'))return;const K=KNOWNSET,BL=['UniProt','ELM','Paper'];
   $('#knownSetWrap').innerHTML=`<details class="novelset knownset" open><summary>All ${fmt(K.length)} known repeat arrays</summary>
-  <div class="ctl"><input id="ksQ" type="search" placeholder="Filter by gene, accession, consensus or motif"><select id="ksB" aria-label="Basis"><option value="">Any basis</option><option value="0">UniProt annotation</option><option value="1">ELM curated</option><option value="2">Paper</option></select><select id="ksX" aria-label="Sequence context"><option value="">Any context</option><option value="d">Disordered</option><option value="m">Mixed</option></select>${qm('Disordered and mixed context only, as in the counts above. Basis is the first that applies: a paper describing the repeat, a curated ELM instance in the array, or a UniProt annotation covering at least half of the copies.')}<span id="ksN" style="color:var(--gray)"></span></div>
+  <div class="ctl"><input id="ksQ" type="search" placeholder="Filter by gene, accession, consensus or motif"><select id="ksB" aria-label="Basis"><option value="">Any basis</option><option value="0">UniProt annotation</option><option value="1">ELM curated</option><option value="2">Paper</option></select><select id="ksX" aria-label="Sequence context"><option value="">Any context</option><option value="d">Disordered</option><option value="m">Mixed</option></select>${qm('Disordered and mixed context only, as in the counts above. Basis is the first that applies: a paper describing the repeat, a curated ELM instance in the array, or a UniProt annotation covering at least half of the copies.')}<span id="ksN" style="color:var(--gray)"></span>${csvBtn('ksCsv')}</div>
   <div class="wrap"><table><thead><tr><th data-k="2">Gene</th><th data-k="3">Consensus</th><th data-k="4">Copies</th><th data-k="5">Unit<br>(aa)</th><th data-k="6">Context</th><th data-k="7">Spacing</th><th data-k="8">Basis</th><th data-k="10">Vertebrate check</th></tr></thead><tbody id="ksBody"></tbody></table></div></details>`;
-  K.forEach(r=>r[10]=orthOrd(r[0]));
+  K.forEach(r=>r[10]=orthOrd(r[0]));let ksRows=K;
   const basis=r=>r[8]===2&&X2.cites[r[9]]?`Paper<br><a href="${esc(X2.cites[r[9]].u)}" target="_blank" rel="noopener" style="font-size:.85em">${esc(X2.cites[r[9]].c)}</a>`:r[8]===1?`ELM<br><span style="font-family:var(--mono);font-size:.85em;color:var(--gray)">${esc(r[9]).replace(/;/g,'; ')}</span>`:BL[r[8]];
   const draw=()=>{const q=$('#ksQ').value.toLowerCase(),b=$('#ksB').value,x=$('#ksX').value;
     let rows=K.filter(r=>(b===''||r[8]===+b)&&(x===''||r[6]===x)&&(!q||(r[1]+' '+r[2]+' '+r[3]+' '+r[9]).toLowerCase().includes(q)));
     rows=rows.slice().sort((a,c)=>{const u=a[ksSort.k],v=c[ksSort.k],nu=parseFloat(u),nv=parseFloat(v);return (typeof u==='number'||(!isNaN(nu)&&!isNaN(nv))?(isNaN(nu)?0:nu)-(isNaN(nv)?0:nv):String(u).localeCompare(String(v)))*ksSort.d});
-    $('#ksN').textContent=`${fmt(rows.length)} of ${fmt(K.length)} repeat arrays`;
+    ksRows=rows;$('#ksN').textContent=`${fmt(rows.length)} of ${fmt(K.length)} repeat arrays`;
     $('#ksBody').innerHTML=rows.map(r=>`<tr class="row" data-fid="${esc(r[0])}"><td><span class="gn" style="font-family:var(--mono);color:var(--link)">${esc(r[2])}</span><br><span style="color:var(--gray);font-family:var(--mono);font-size:.9em">${esc(r[1])}</span></td><td class="c" title="${esc(r[3])}">${esc(r[3])}</td><td>${r[4]}</td><td>${esc(r[5]).replace(/[-–]/,'–<br>')}</td><td>${r[6]==='d'?'Disordered':'Mixed'}</td><td>${esc(r[7])}</td><td>${basis(r)}</td><td>${orthCell(r[0])}</td></tr>`).join('')};
+  $('#ksCsv').onclick=()=>dlCSV('repeats_known_arrays.csv',['Array ID','Gene','UniProt','Consensus','Copies','Unit (aa)','Context','Spacing','Basis','Reference or ELM class','Reference link','Vertebrate check'],
+    ksRows.map(r=>{const c=r[8]===2&&X2.cites[r[9]];return [r[0],r[2],r[1],r[3],r[4],r[5],r[6]==='d'?'Disordered':'Mixed',r[7],BL[r[8]],c?c.c:r[8]===1?String(r[9]).replace(/;/g,'; '):'',c?c.u:'',orthTxt(r[0])]}));
   $('#ksQ').addEventListener('input',draw);['#ksB','#ksX'].forEach(id=>$(id).addEventListener('change',draw));
   document.querySelectorAll('.knownset th').forEach(th=>th.onclick=()=>{const k=+th.dataset.k;ksSort=ksSort.k===k?{k,d:-ksSort.d}:{k,d:k===4||k===5||k===10?-1:1};draw()});
   $('#ksBody').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.row');if(!tr)return;const fid=tr.dataset.fid;
@@ -3661,16 +3666,18 @@ function novelSetHTML(){
   const A=DATA.novelset.filter(r=>r[11]).length;
   return `<details class="novelset" open><summary>All ${DATA.novelset.length} novel repeat arrays</summary>
   
-  <div class="ctl"><input id="nsQ" type="search" placeholder="Filter by gene, accession or consensus"><label style="white-space:nowrap"><input type="checkbox" id="nsA"> Anchored only</label>${qm(`The ${A} anchored repeat arrays sit outside compositional-bias regions and have at least three invariant consensus positions.`)}<span id="nsN" style="color:var(--gray)"></span></div>
+  <div class="ctl"><input id="nsQ" type="search" placeholder="Filter by gene, accession or consensus"><label style="white-space:nowrap"><input type="checkbox" id="nsA"> Anchored only</label>${qm(`The ${A} anchored repeat arrays sit outside compositional-bias regions and have at least three invariant consensus positions.`)}<span id="nsN" style="color:var(--gray)"></span>${csvBtn('nsCsv')}</div>
   <div class="wrap"><table><thead><tr><th data-k="2">Gene</th><th data-k="3">Consensus</th><th data-k="4">Copies</th><th data-k="5">Unit<br>(aa)</th><th data-k="7">Context</th><th data-k="8">Spacing</th><th data-k="9">Invariant positions</th><th data-k="13">Vertebrate check</th></tr></thead><tbody id="nsBody"></tbody></table></div></details>`;
 }
 function initNovelSet(){
-  DATA.novelset.forEach(r=>r[13]=orthOrd(r[0]));
+  DATA.novelset.forEach(r=>r[13]=orthOrd(r[0]));let nsRows=DATA.novelset;
   const draw=()=>{const q=($('#nsQ').value||'').toLowerCase();
     const ao=$('#nsA')&&$('#nsA').checked;let rows=DATA.novelset.filter(r=>(!ao||r[11])&&(!q||(r[1]+' '+r[2]+' '+r[3]).toLowerCase().includes(q)));
     rows=rows.slice().sort((a,b)=>{const x=a[nsSort.k],y=b[nsSort.k];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*nsSort.d});
-    $('#nsN').textContent=`${rows.length} of ${DATA.novelset.length} repeat arrays`;
+    nsRows=rows;$('#nsN').textContent=`${rows.length} of ${DATA.novelset.length} repeat arrays`;
     $('#nsBody').innerHTML=rows.map(r=>`<tr class="row" data-fid="${esc(r[0])}"><td><span class="gn" style="font-family:var(--mono);color:var(--link)">${esc(r[2])}</span><br><span style="color:var(--gray);font-family:var(--mono);font-size:.9em">${esc(r[1])}</span></td><td class="c" title="${esc(r[3])}">${esc(r[3])}</td><td>${r[4]}</td><td>${r[5]===r[6]?r[5]:r[5]+'–<br>'+r[6]}</td><td>${esc((CTX[r[7]]||{l:r[7]}).l)}</td><td>${esc(r[8])}</td><td>${r[9]}</td><td>${orthCell(r[0])}</td></tr>`).join('')};
+  $('#nsCsv').onclick=()=>dlCSV('repeats_novel_arrays.csv',['Array ID','Gene','UniProt','Consensus','Copies','Unit (aa)','Context','Spacing','Invariant positions','Anchored','Vertebrate check'],
+    nsRows.map(r=>[r[0],r[2],r[1],r[3],r[4],r[5]===r[6]?r[5]:r[5]+'-'+r[6],ctxTxt(r[7]),r[8],r[9],r[11]?'yes':'no',orthTxt(r[0])]));
   $('#nsQ').addEventListener('input',draw);$('#nsA').addEventListener('change',draw);
   document.querySelectorAll('.novelset th').forEach(th=>th.onclick=()=>{const k=+th.dataset.k;nsSort=nsSort.k===k?{k,d:-nsSort.d}:{k,d:k>=4&&k!==7&&k!==8&&k!==13?-1:1};draw()});
   $('#nsBody').addEventListener('click',async e=>{const tr=e.target.closest('tr.row');if(!tr)return;const fid=tr.dataset.fid,sid=fid.replace(/_F\d+$/,''),f=+fid.split('_F').pop();
@@ -3912,6 +3919,9 @@ function initCatalog(){
   let t;$('#q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>renderCatalog(true),160)});
   ['#fGrp','#fCtx','#fCopies','#fSort'].forEach(s=>$(s).addEventListener('change',()=>renderCatalog(true)));
   $('#moreBtn').onclick=()=>renderCatalog(false);
+  $('#catCsv').onclick=async()=>{const cat=await getCatalog().catch(()=>null);if(!cat)return;const P=filterCatalog(cat),R=[];
+    P.forEach(p=>p.m.forEach(m=>{const k=`${p.id}_F${m.f}`;R.push([k,p.g||'',p.a||'',p.d||'',p.L,m.c,m.i.length,m.u,m.sp||'',ctxTxt(m.x),m.cf||'',grpTxt(k),ORTH[k]?ORTH_L[ORTH[k][0]]:'',m.i.map(x=>x[0]+'-'+x[1]).join('; ')])}));
+    dlCSV('repeats_catalog.csv',['Array ID','Gene','UniProt','Protein','Length','Consensus','Copies','Unit (aa)','Spacing','Context','Confidence','Group','Vertebrate check','Copy positions'],R)};
   $('#catBody').addEventListener('click',e=>{const tr=e.target.closest('tr.row');if(tr)openFromCatalog(catRows[+tr.dataset.i])});
   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){renderCatalog(true);io.disconnect()}},{rootMargin:'400px'});
   io.observe($('#catalog'));
@@ -3930,6 +3940,15 @@ function drawIlls(){
 }
 
 
+/* ── CSV download for each table ── */
+const csvQ=v=>{v=v==null?'':String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function dlCSV(name,head,rows){const t='﻿'+[head,...rows].map(r=>r.map(csvQ).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const csvBtn=id=>`<button type="button" class="btn csvbtn" id="${id}" title="Download every row that matches the current filters as a CSV file">Download CSV</button>`;
+const orthTxt=fid=>{const o=ORTH[fid];return o?ORTH_L[o[0]]:'Not checked (structured context)'};
+const ctxTxt=x=>(CTX[x]||{l:x}).l;
+const grpTxt=fid=>{const g=DATA.grp&&DATA.grp[fid],k=FREG[fid]?'freg':g?['known','newocc','novel','other'][g[0]]:null;return k?HL_GROUPS[k].label:''};
+const ensureAcc=()=>getCatalog().then(c=>{if(!accOK){c.forEach(p=>{if(p.a)SEQACC[p.id]=p.a});accOK=true}}).catch(()=>{});
 const qm=t=>`<span class="q" tabindex="0" aria-label="More information"><i>?</i><span>${t}</span></span>`;
 // keep "?" notes inside the viewport
 document.addEventListener('mouseover',e=>{const q=e.target.closest&&e.target.closest('.q');if(!q)return;const b=q.lastElementChild;b.style.left='0';
@@ -3959,13 +3978,15 @@ function renderHandoff2(){
   const nx=X2.classes.filter(c=>c[1]).length;
   $('#classWrap').innerHTML=`<details class="xtab" open><summary>The ${X2.classes.length} repeat classes found in two or more proteins${qm(`A class is a set of repeat arrays, each in a different protein, with matching profiles. ${nx} classes span two or more gene families; the rest are shared among paralogues. SC0001, the proline-rich PxxP class, should be read with care: a proline-rich tract recurring in 53 unrelated gene families reflects composition as much as a motif. Click a gene to open that repeat array.`)}</summary>
     
-    <div class="ctl"><input id="clQ" type="search" placeholder="Filter by gene, accession or consensus"><label style="white-space:nowrap"><input type="checkbox" id="clX" checked> Spanning two or more gene families only</label><span id="clN" style="color:var(--gray)"></span></div>
+    <div class="ctl"><input id="clQ" type="search" placeholder="Filter by gene, accession or consensus"><label style="white-space:nowrap"><input type="checkbox" id="clX" checked> Spanning two or more gene families only</label><span id="clN" style="color:var(--gray)"></span>${csvBtn('clCsv')}</div>
     <div class="wrap"><table><thead><tr><th>Class</th><th>Representative consensus</th><th>Proteins</th><th>Gene families</th><th>Repeat arrays</th><th>Copies</th><th>Members</th></tr></thead><tbody id="clBody"></tbody></table></div></details>`;
-  const clOpen=new Set();
+  const clOpen=new Set();let clRows=X2.classes;
   const drawC=()=>{const q=$('#clQ').value.toLowerCase(),xo=$('#clX').checked;if(q)loadAcc(drawC);
     const rows=X2.classes.filter(c=>(!xo||c[1])&&(!q||(c[6]+' '+c[7].map(m=>m[0]+' '+accFor(m[1])).join(' ')).toLowerCase().includes(q)));
-    $('#clN').textContent=`${rows.length} of ${X2.classes.length} classes`;
+    clRows=rows;$('#clN').textContent=`${rows.length} of ${X2.classes.length} classes`;
     $('#clBody').innerHTML=rows.map(c=>`<tr><td class="c">${c[0]}</td><td class="c" title="${esc(c[6])}">${esc(c[6])}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[2]}</td><td>${c[5]}</td><td class="mem">${(clOpen.has(c[0])?c[7]:c[7].slice(0,14)).map(m=>`<button class="gl" data-fid="${esc(m[1])}">${esc(m[0])}</button>`).join('')}${c[7].length>14?`<button type="button" class="clmore" data-cl="${esc(c[0])}" aria-expanded="${clOpen.has(c[0])}">${clOpen.has(c[0])?'Show fewer':`and ${c[7].length-14} more`}</button>`:''}</td></tr>`).join('')};
+  $('#clCsv').onclick=async()=>{await ensureAcc();dlCSV('repeats_shared_classes.csv',['Class','Representative consensus','Proteins','Gene families','Repeat arrays','Copies','Spans two or more gene families','Member genes','Member UniProt','Member array IDs'],
+    clRows.map(c=>[c[0],c[6],c[3],c[4],c[2],c[5],c[1]?'yes':'no',c[7].map(m=>m[0]).join('; '),c[7].map(m=>accFor(m[1])).join('; '),c[7].map(m=>m[1]).join('; ')]))};
   $('#clQ').addEventListener('input',drawC);$('#clX').addEventListener('change',drawC);drawC();
   $('#clBody').addEventListener('click',e=>{const mo=e.target.closest('button.clmore');if(mo){const k=mo.dataset.cl,wr=mo.closest('.wrap'),st=wr.scrollTop;clOpen.has(k)?clOpen.delete(k):clOpen.add(k);drawC();wr.scrollTop=st;const nb=$('#clBody').querySelector(`button.clmore[data-cl="${k}"]`);if(nb)nb.focus({preventScroll:true});return}
     const b=e.target.closest('button[data-fid]');if(b)openFid(b.dataset.fid,'Member of a repeat class shared between proteins.')});
@@ -3974,13 +3995,15 @@ function renderHandoff2(){
   $('#ptmFixWrap').innerHTML=`<details class="xtab" open><summary>Repeat arrays with a modification at a fixed unit position${qm(`${fmt(F.length)} repeat array × modification-class pairs in ${fmt(nf)} repeat arrays: at least half of the copies carry the modification at the same unit position (repeat arrays with ≥3 copies). Unit positions count from 1. Click a row to open the repeat array with its structure, logo and modification sites.`)}</summary>
     
     <div class="ctl"><input id="pfQ" type="search" placeholder="Filter by gene or accession"><select id="pfX" aria-label="Sequence context"><option value="1">Disordered</option><option value="2">Mixed</option><option value="0">Structured</option><option value="">Any context</option></select>
-    <select id="pfC" aria-label="Modification class"><option value="">Any modification</option>${cls.map(c=>`<option value="${c}">${esc(PTM_CLASS[c]||c)}</option>`).join('')}</select><span id="pfN" style="color:var(--gray)"></span></div>
+    <select id="pfC" aria-label="Modification class"><option value="">Any modification</option>${cls.map(c=>`<option value="${c}">${esc(PTM_CLASS[c]||c)}</option>`).join('')}</select><span id="pfN" style="color:var(--gray)"></span>${csvBtn('pfCsv')}</div>
     <div class="wrap"><table><thead><tr><th>Gene</th><th>Modification</th><th>Unit (aa)</th><th>Unit position</th><th>Copies modified there</th><th>Context</th><th>Group</th><th>Vertebrate check</th></tr></thead><tbody id="pfBody"></tbody></table></div></details>`;
-  const drawF=()=>{const q=$('#pfQ').value.toLowerCase(),x=$('#pfX').value,c=$('#pfC').value;if(q)loadAcc(drawF);
+  let pfRows=F;const drawF=()=>{const q=$('#pfQ').value.toLowerCase(),x=$('#pfX').value,c=$('#pfC').value;if(q)loadAcc(drawF);
     const rows=F.filter(r=>(x===''||r[8]===+x)&&(!c||r[2]===c)&&(!q||(r[1]+' '+accFor(r[0])).toLowerCase().includes(q))).sort((a,b)=>b[7]/b[5]-a[7]/a[5]||b[5]-a[5]);
-    $('#pfN').textContent=`${fmt(rows.length)} of ${fmt(F.length)} pairs`;
+    pfRows=rows;$('#pfN').textContent=`${fmt(rows.length)} of ${fmt(F.length)} pairs`;
     $('#pfBody').innerHTML=rows.slice(0,400).map(r=>{const g=HL_GROUPS[FREG[r[0]]?'freg':GK[r[9]]];return `<tr class="row" data-fid="${esc(r[0])}"><td class="c" style="color:var(--link)">${esc(r[1])}</td><td>${esc(PTM_CLASS[r[2]]||r[2])}${r[3]?`<br><span style="color:var(--gray)">${esc(r[3])}</span>`:''}</td><td>${esc(r[4])}</td><td>${r[6]}</td><td>${r[7]} of ${r[5]} (${Math.round(100*r[7]/r[5])}%)</td><td>${esc(CTX[CK[r[8]]].l)}</td><td><b style="color:${g.c};font-weight:600">${esc(g.label)}</b></td><td>${orthCell(r[0])}</td></tr>`}).join('')
       +(rows.length>400?`<tr><td colspan="8" style="color:var(--gray)">Showing the first 400; filter to narrow.</td></tr>`:'')};
+  $('#pfCsv').onclick=async()=>{await ensureAcc();dlCSV('repeats_fixed_position_modifications.csv',['Array ID','Gene','UniProt','Modification','Modification detail','Unit (aa)','Unit position','Copies modified there','Copies','Percent of copies','Context','Group','Vertebrate check'],
+    pfRows.map(r=>{const g=HL_GROUPS[FREG[r[0]]?'freg':GK[r[9]]];return [r[0],r[1],accFor(r[0]),PTM_CLASS[r[2]]||r[2],r[3],r[4],r[6],r[7],r[5],Math.round(100*r[7]/r[5]),ctxTxt(CK[r[8]]),g.label,orthTxt(r[0])]}))};
   ['#pfQ','#pfX','#pfC'].forEach(k=>$(k).addEventListener(k==='#pfQ'?'input':'change',drawF));drawF();
   $('#pfBody').addEventListener('click',e=>{const tr=e.target.closest('tr.row');if(tr)openFid(tr.dataset.fid,'Modification at a fixed unit position.')});
 }
@@ -4001,12 +4024,14 @@ function renderFreg(){
   $('#fregWrap').innerHTML=`<details class="xtab" open><summary>All ${fmt(F.length)} repeat arrays in a functional region</summary>
     <div class="ctl"><input id="frQ" type="search" placeholder="Filter by gene, accession, consensus or region"><select id="frK" aria-label="Kind of region"><option value="">Any region</option>${FREG_KIND.map((k,i)=>`<option value="${i}">${k}</option>`).join('')}</select>
     <select id="frX" aria-label="Sequence context"><option value="">Any context</option><option value="1">Disordered</option><option value="2">Mixed</option><option value="0">Structured</option></select>
-    <select id="frC" aria-label="Class"><option value="">Any class</option><option value="k">Known (cited)</option><option value="2">Novel</option><option value="1">Known motif, new place</option><option value="3">Other</option></select><span id="frN" style="color:var(--gray)"></span></div>
+    <select id="frC" aria-label="Class"><option value="">Any class</option><option value="k">Known (cited)</option><option value="2">Novel</option><option value="1">Known motif, new place</option><option value="3">Other</option></select><span id="frN" style="color:var(--gray)"></span>${csvBtn('frCsv')}</div>
     <div class="wrap"><table><thead><tr><th>Gene</th><th>Consensus</th><th>Copies in the region</th><th>UniProt region</th><th>Context</th><th>Class</th><th>Vertebrate check</th></tr></thead><tbody id="frBody"></tbody></table></div></details>`;
-  const draw=()=>{const q=$('#frQ').value.toLowerCase(),k=$('#frK').value,x=$('#frX').value,c=$('#frC').value;
+  let frRows=F;const draw=()=>{const q=$('#frQ').value.toLowerCase(),k=$('#frK').value,x=$('#frX').value,c=$('#frC').value;
     const rows=F.filter(r=>(k===''||r[9]===+k)&&(x===''||r[7]===+x)&&(c===''||(c==='k'?!!r[10]:!r[10]&&r[11]===+c))&&(!q||(r[1]+' '+r[2]+' '+r[3]+' '+r[8]).toLowerCase().includes(q))).sort((a,b)=>b[5]-a[5]);
-    $('#frN').textContent=`${fmt(rows.length)} of ${fmt(F.length)} repeat arrays`;
+    frRows=rows;$('#frN').textContent=`${fmt(rows.length)} of ${fmt(F.length)} repeat arrays`;
     $('#frBody').innerHTML=rows.map(r=>`<tr class="row" data-fid="${esc(r[0])}"><td class="c" style="color:var(--link)">${esc(r[2])}</td><td class="c" title="${esc(r[3])}">${esc(r[3])}</td><td>${r[5]} of ${r[4]}</td><td>${esc(r[8])}</td><td>${esc(CTX[CK[r[7]]].l)}</td><td>${r[10]&&X2.cites[r[10]]?`<b style="color:${HL_GROUPS.known.c};font-weight:600">${esc(HL_GROUPS.known.label)}</b><br><a href="${esc(X2.cites[r[10]].u)}" target="_blank" rel="noopener" style="font-size:.85em">${esc(X2.cites[r[10]].c)}</a>`:r[11]===4?'':`<b style="color:${HL_GROUPS[FC[r[11]]].c};font-weight:600">${esc(HL_GROUPS[FC[r[11]]].label)}</b>`}</td><td>${orthCell(r[0])}</td></tr>`).join('')};
+  $('#frCsv').onclick=()=>dlCSV('repeats_functional_regions.csv',['Array ID','Gene','UniProt','Consensus','Copies in the region','Copies','UniProt region','Kind of region','Context','Class','Reference','Reference link','Vertebrate check'],
+    frRows.map(r=>{const c=r[10]&&X2.cites[r[10]];return [r[0],r[2],r[1],r[3],r[5],r[4],r[8],FREG_KIND[r[9]]||'',ctxTxt(CK[r[7]]),c?HL_GROUPS.known.label:r[11]===4?'':HL_GROUPS[FC[r[11]]].label,c?c.c:'',c?c.u:'',orthTxt(r[0])]}));
   ['#frQ','#frK','#frX','#frC'].forEach(id=>$(id).addEventListener(id==='#frQ'?'input':'change',draw));draw();
   $('#frBody').addEventListener('click',e=>{const tr=e.target.closest('tr.row');if(tr)openFid(tr.dataset.fid,'Most copies lie in the UniProt region: '+FREGALL[tr.dataset.fid][8]+'.')});
 }
