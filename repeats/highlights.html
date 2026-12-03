@@ -753,32 +753,35 @@ section.coll:not(.open)>p.lead{margin-bottom:0}
     <!--RUNKIT:BEGIN--><div class="runkit" id="runkit"><div class="rktabs" role="tablist" aria-label="Setup by app"><button type="button" role="tab" id="rk-t-claude" aria-controls="rk-p-claude" aria-selected="true">Claude</button><button type="button" role="tab" id="rk-t-codex" aria-controls="rk-p-codex" aria-selected="false" tabindex="-1">ChatGPT</button><button type="button" role="tab" id="rk-t-antigravity" aria-controls="rk-p-antigravity" aria-selected="false" tabindex="-1">Gemini</button></div><div class="rkpanel" role="tabpanel" id="rk-p-claude" aria-labelledby="rk-t-claude"><div class="rkbar"><span>Paste into a new <b>Claude Code</b> session, as run for Claude Fable 5.2</span><button type="button" class="rkcopy" data-src="rk-pre-claude">Copy</button></div><pre id="rk-pre-claude">Set up a blinded protein repeat screen in this folder and run it on the FASTA file I attached.
 
 MODE: full
-(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. Reduced mode needs `pip install metapredict`; if that fails, stop and tell me.)
+(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. If the input FASTA is already IDR-reduced, `prepare` switches to reduced mode automatically without needing `metapredict`; cutting an unreduced FASTA needs `pip install metapredict` — if that fails, stop and tell me.)
 
 1. Create each file below with exactly the text between its BEGIN and END lines (not the markers).
-2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa file in this folder; if there is none, stop and ask me for one.
-3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced).
+2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa/.fasta.gz file in this folder; if there is none, stop and ask me for one.
+3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced), and print the active mode (`screen_work/mode.txt`) and estimated number of waves before starting the loop.
 4. Follow CLAUDE.md until the screen is complete, then give me the export summary.
 
 ===== BEGIN FILE: CLAUDE.md =====
 # Blinded repeat screen (Claude Code)
 
-Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`) reads only predicted disordered regions with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` shows which.
+Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`, or automatic when the input FASTA is already IDR-reduced) reads disordered-region sequences (`-{N}-` spacers) with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` (and `screen.py status`) shows which.
 
 ## Rules (do not change)
 1. **The model reads every sequence itself.** Never write or run code (regex, k-mers, alignment, dotplots, periodicity, HMMs, repeat finders) to find, filter or score repeats. `screen.py` only blinds and packs sequences, checks that each quoted copy appears verbatim, maps copies to coordinates, and unblinds at the end.
 2. **Blinding.** Never open `screen_work/.key/`, the input FASTA after `prepare`, or the exported tables while the screen is running. Analysts see only `SEQ_` IDs, lengths and residues.
-3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 3, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the number of chunks per wave (`--chunks`) may change.
+3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 2, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the active concurrency pool size (`--slots`) may change.
 4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
 5. **One folder per run.** Use a new, empty folder for each model or proteome.
 
-## Loop
-1. `python3 screen.py status`
-2. `python3 screen.py next-wave --chunks 8` prints each pending chunk between `=== CHUNK XX ===` lines (it resumes an unfinished wave if there is one). Raise `--chunks` to 16 or 24 if rate limits allow.
-3. Send each chunk&#x27;s text (everything after its `=== CHUNK XX ===` line, up to the next one) to its own analyst, all in parallel. Use the Task tool with `subagent_type: repeat-analyst` for full mode or `repeat-analyst-reduced` for reduced mode, and pass the chunk text as the whole prompt. The analyst&#x27;s reply is the JSON.
-4. Collect the replies into one JSON object keyed by two-digit chunk number, `{&quot;01&quot;: [...], &quot;02&quot;: [...]}`, and write it to `screen_work/waves/wave_NNN/raw_batch.json`. Keep every reply that came back, even if some analysts failed.
-5. `python3 screen.py ingest screen_work/waves/wave_NNN`. Chunks that pass are saved. If a quoted copy is not found verbatim, re-read that chunk&#x27;s `prompt_XX.txt` by eye (no code), correct the copy in a new `raw_batch.json` holding only that chunk, and ingest again. A wave commits when all its chunks pass.
-6. Repeat until `status` reports 100.00%, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+## Rolling Pool Loop (continuous concurrency — never drain down to stragglers)
+1. Choose a target concurrency `K` (`--slots 8` default; raise to `16` or `24` if rate limits allow). Run `python3 screen.py status` and print a single startup line in chat with the active mode (`screen_work/mode.txt`), total sequences/chunks, and estimated number of waves for `--slots K`.
+2. Run `python3 screen.py step --slots K` to fill all `K` slots (pass `--reset-inflight` only when resuming a fresh session with no live analysts). Send each newly printed chunk (everything after its `=== CHUNK XXX ===` line, up to the next marker) to its own isolated analyst immediately. Use the Task tool (`subagent_type: repeat-analyst` for full mode or `repeat-analyst-reduced` for reduced mode) with `run_in_background: true` and pass the chunk text as the whole prompt so analysts run asynchronously and each completion immediately triggers step 3 top-up (if `run_in_background` is unavailable, launch all newly issued chunks in parallel).
+3. **Continuous top-up as analysts finish:** Whenever one or more analysts return, do **NOT** wait for all `K` in-flight analysts to finish:
+   - Write ONLY the newly returned replies into `screen_work/inbox.json` keyed by chunk number (`{&quot;001&quot;: [...], &quot;004&quot;: [...]}`), keeping every valid reply even if another analyst failed.
+   - Immediately run `python3 screen.py step --slots K`, which commits those chunks and prints replacement chunks to bring active analysts right back up to `K`, and spawn one new analyst per newly printed chunk in the same turn.
+   - If `step` reports a verbatim-substring error on a chunk, re-read that chunk&#x27;s `screen_work/prompts/prompt_XXX.txt` by eye (no code), write ONLY that corrected chunk to `screen_work/inbox.json`, and re-run `python3 screen.py step --slots K`.
+   - If you hit a rate limit (`429`), save completed replies and release unfinished slots via `python3 screen.py step --slots 0 --reset-inflight`, wait for quota reset, then resume with `python3 screen.py step --slots K`.
+4. **Quiet chat progress:** Never print per-chunk return updates (such as `Wave 001: 6/24 chunks returned`). Only print a progress line in the main chat when `screen.py step` emits a `CHAT_UPDATE:` line (strictly at **half-complete** and **full-complete** wave milestones); stay silent in chat on all other turns.
+5. Repeat until `step` prints `Screen complete (100.00%)`, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
 
 ## Settings
 Run at medium effort (`.claude/settings.json`). Subagents inherit the session model.
@@ -948,30 +951,36 @@ This script never looks for repeats. It blinds and packs sequences, checks that 
 copy the model quotes is a verbatim substring, maps copies to 1-based coordinates,
 and unblinds at the end. All repeat calls come from the model reading the sequence.
 
-  python3 screen.py prepare INPUT.fasta [--reduce]   # blind (optionally cut to disordered regions)
-  python3 screen.py status
-  python3 screen.py next-wave [--chunks 8]           # print the next prompts (=== CHUNK XX ===)
-  python3 screen.py ingest screen_work/waves/wave_001  # verify raw_batch.json and commit
-  python3 screen.py export                           # unblinded tables, after the screen is done
+  python3 screen.py prepare INPUT.fasta [--reduce]        # blind &amp; pack chunks (auto-detects pre-reduced FASTA)
+  python3 screen.py status                                # progress &amp; remaining wave estimate
+  python3 screen.py step [--slots 8] [--reset-inflight]   # commit screen_work/inbox.json &amp; top up free slots
+  python3 screen.py export                                # unblinded tables, after the screen is done
 &quot;&quot;&quot;
-import argparse, csv, glob, json, os, random, re, sys
+import argparse, csv, gzip, json, os, random, re, sys
 
 W = &quot;screen_work&quot;
 KEY = os.path.join(W, &quot;.key&quot;, &quot;key.tsv&quot;)          # never shown to analysts
 BLIND = os.path.join(W, &quot;blinded.tsv&quot;)
+CHUNKS = os.path.join(W, &quot;chunks.json&quot;)
+STATE = os.path.join(W, &quot;state.json&quot;)
+INBOX = os.path.join(W, &quot;inbox.json&quot;)
+PROMPTS = os.path.join(W, &quot;prompts&quot;)
 RESULTS = os.path.join(W, &quot;results.jsonl&quot;)
 MODE = os.path.join(W, &quot;mode.txt&quot;)
 SEG_RE = re.compile(r&quot;-\{(\d+)\}-|([A-Z]+)&quot;)
 UNIT_RE = re.compile(r&quot;-\{\d+\}-|[A-Z]&quot;)
 AA_RE = re.compile(r&quot;^[A-Z]+$&quot;)
+SPACER_RE = re.compile(r&quot;-\{\d+\}-&quot;)
+RED_HDR_RE = re.compile(r&quot;\|\s*reduced\b|\bspacer=(token|xrun)\b&quot;)
 MAX_PER_CHUNK, MAX_AA = 4, 2600
 WINDOW, OVERLAP, WINDOW_ABOVE = 3000, 500, 5000
 
 
 # ---------- input ----------
 def read_fasta(path):
+    opener = gzip.open if path.endswith(&quot;.gz&quot;) else open
     recs, hdr, buf = [], None, []
-    with open(path) as fh:
+    with opener(path, &quot;rt&quot;) as fh:
         for line in fh:
             line = line.strip()
             if line.startswith(&quot;&gt;&quot;):
@@ -982,13 +991,30 @@ def read_fasta(path):
                 buf.append(line)
     if hdr is not None:
         recs.append((hdr, &quot;&quot;.join(buf)))
-    out = []
-    for hdr, seq in recs:
-        seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, seq).upper()
-        acc = hdr.split(&quot;|&quot;)[1] if hdr.count(&quot;|&quot;) &gt;= 2 else hdr.split()[0]
-        if seq:
-            out.append((acc, hdr, seq))
-    return out
+    return recs
+
+
+def accession_of(hdr):
+    core = hdr.split(&quot; | &quot;)[0]
+    return core.split(&quot;|&quot;)[1] if core.count(&quot;|&quot;) &gt;= 2 else core.split()[0]
+
+
+def parse_tokens(seq):
+    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
+    full, kept, segs, pos = 1, 0, [], 0
+    for m in SEG_RE.finditer(seq):
+        if m.start() != pos:
+            raise ValueError(f&quot;bad characters at {pos}&quot;)
+        pos = m.end()
+        if m.group(1):
+            full += int(m.group(1))
+        else:
+            segs.append((m.start(), m.end(), full))
+            full += len(m.group(2))
+            kept += len(m.group(2))
+    if pos != len(seq):
+        raise ValueError(f&quot;bad characters at {pos}&quot;)
+    return kept, full - 1, segs
 
 
 def idr_segments(seq, min_idr=30, flank=25):
@@ -1006,63 +1032,166 @@ def idr_segments(seq, min_idr=30, flank=25):
     return merged
 
 
-def reduce_record(seq, segs):
+def encode_segments(frags, full_len):
     parts, prev = [], 0
-    if segs[0][0] &gt; 1:
-        parts.append(f&quot;-{{{segs[0][0] - 1}}}-&quot;)
-    for s, e in segs:
+    if frags[0][0] &gt; 1:
+        parts.append(f&quot;-{{{frags[0][0] - 1}}}-&quot;)
+    for s, frag in frags:
         if prev:
             parts.append(f&quot;-{{{s - prev - 1}}}-&quot;)
-        parts.append(seq[s - 1:e])
-        prev = e
-    if prev &lt; len(seq):
-        parts.append(f&quot;-{{{len(seq) - prev}}}-&quot;)
+        parts.append(frag)
+        prev = s + len(frag) - 1
+    if prev &lt; full_len:
+        parts.append(f&quot;-{{{full_len - prev}}}-&quot;)
     return &quot;&quot;.join(parts)
+
+
+def reduce_record(seq, segs):
+    return encode_segments([(s, seq[s - 1:e]) for s, e in segs], len(seq))
+
+
+def window_reduced(seq):
+    kept, full_len, segs = parse_tokens(seq)
+    if kept &lt;= WINDOW_ABOVE:
+        return [seq]
+    out, start = [], 0
+    while True:
+        end = min(kept, start + WINDOW)
+        frags, cur = [], 0
+        for rs, re_, fs in segs:
+            L = re_ - rs
+            a, b = max(cur, start), min(cur + L, end)
+            if a &lt; b:
+                frags.append((fs + (a - cur), seq[rs + (a - cur):rs + (b - cur)]))
+            cur += L
+        out.append(encode_segments(frags, full_len))
+        if start + WINDOW &gt;= kept:
+            break
+        start += WINDOW - OVERLAP
+    return out
+
+
+def normalize_pre_reduced(acc, hdr, raw_seq):
+    seq = re.sub(r&quot;\s+&quot;, &quot;&quot;, raw_seq).upper().rstrip(&quot;*&quot;)
+    if not seq:
+        return None, 0
+    fl_m = re.search(r&quot;\bfull_length=(\d+)&quot;, hdr)
+    sg_m = re.search(r&quot;\bsegs=([0-9,-]+)&quot;, hdr)
+    if sg_m and not seq.startswith(&quot;-{&quot;):
+        s1 = int(sg_m.group(1).split(&quot;,&quot;)[0].split(&quot;-&quot;)[0])
+        if s1 &gt; 1:
+            seq = f&quot;-{{{s1 - 1}}}-&quot; + seq
+    kept, full_len, segs = parse_tokens(seq)
+    if fl_m and full_len &lt; int(fl_m.group(1)) and not seq.endswith(&quot;}-&quot;):
+        seq = seq + f&quot;-{{{int(fl_m.group(1)) - full_len}}}-&quot;
+        kept, full_len, segs = parse_tokens(seq)
+    if kept == 0:
+        return None, full_len
+    if fl_m and full_len != int(fl_m.group(1)):
+        sys.exit(f&quot;{acc}: token full_length {full_len} != header full_length {fl_m.group(1)}&quot;)
+    if sg_m:
+        tok_segs = &quot;,&quot;.join(f&quot;{fs}-{fs + (re_ - rs) - 1}&quot; for rs, re_, fs in segs)
+        if tok_segs != sg_m.group(1):
+            sys.exit(f&quot;{acc}: token segs {tok_segs} != header segs {sg_m.group(1)}&quot;)
+    return seq, full_len
 
 
 def cmd_prepare(a):
     if os.path.exists(BLIND):
         sys.exit(f&quot;{BLIND} already exists; this folder already holds a screen.&quot;)
-    recs = read_fasta(a.fasta)
-    items, skipped = [], 0
-    for acc, hdr, seq in recs:
-        if a.reduce:
-            segs = idr_segments(seq)
-            if not segs:
+    raw = read_fasta(a.fasta)
+    if not raw:
+        sys.exit(f&quot;No FASTA records found in {a.fasta}.&quot;)
+    if any(re.search(r&quot;\bspacer=xrun\b&quot;, h) for h, _ in raw):
+        sys.exit(&quot;Input FASTA uses spacer=xrun; rebuild with --spacer token so -{N}- gap lengths are preserved.&quot;)
+    pre_reduced = any(SPACER_RE.search(s) or RED_HDR_RE.search(h) for h, s in raw)
+    reduced = a.reduce or pre_reduced
+    items, n_in, skipped = [], 0, 0
+    for hdr, raw_seq in raw:
+        if not raw_seq.strip():
+            continue
+        acc = accession_of(hdr)
+        if pre_reduced:
+            n_in += 1
+            try:
+                rseq, fl = normalize_pre_reduced(acc, hdr, raw_seq)
+            except ValueError as e:
+                sys.exit(f&quot;{acc}: invalid pre-reduced sequence ({e})&quot;)
+            if rseq is None:
                 skipped += 1
                 continue
-            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=reduce_record(seq, segs)))
-        elif len(seq) &gt; WINDOW_ABOVE:
-            start = 0
-            while True:
-                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
-                if start + WINDOW &gt;= len(seq):
-                    break
-                start += WINDOW - OVERLAP
+            for wseq in window_reduced(rseq):
+                items.append(dict(acc=acc, header=hdr, full_length=fl, offset=0, seq=wseq))
         else:
-            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
+            seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, raw_seq).upper()
+            if not seq:
+                continue
+            n_in += 1
+            if a.reduce:
+                segs = idr_segments(seq)
+                if not segs:
+                    skipped += 1
+                    continue
+                for wseq in window_reduced(reduce_record(seq, segs)):
+                    items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=wseq))
+            elif len(seq) &gt; WINDOW_ABOVE:
+                start = 0
+                while True:
+                    items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
+                    if start + WINDOW &gt;= len(seq):
+                        break
+                    start += WINDOW - OVERLAP
+            else:
+                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
     random.Random(a.seed).shuffle(items)
     width = max(5, len(str(len(items))))
     os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    sids_seqs = []
     with open(BLIND, &quot;w&quot;) as b, open(KEY, &quot;w&quot;) as k:
         b.write(&quot;seq_id\tsequence\n&quot;)
         k.write(&quot;seq_id\taccession\tfull_length\toffset\theader\n&quot;)
         for i, it in enumerate(items, 1):
             sid = f&quot;SEQ_{i:0{width}d}&quot;
+            sids_seqs.append((sid, it[&quot;seq&quot;]))
             b.write(f&quot;{sid}\t{it[&#x27;seq&#x27;]}\n&quot;)
             k.write(f&quot;{sid}\t{it[&#x27;acc&#x27;]}\t{it[&#x27;full_length&#x27;]}\t{it[&#x27;offset&#x27;]}\t{it[&#x27;header&#x27;]}\n&quot;)
+    packed = pack_chunks(sids_seqs)
+    json.dump([{&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]} for i, ch in enumerate(packed, 1)],
+              open(CHUNKS, &quot;w&quot;), indent=1)
+    save_state({&quot;done_chunks&quot;: [], &quot;in_flight&quot;: [], &quot;last_reported_done&quot;: 0})
     with open(MODE, &quot;w&quot;) as m:
-        m.write(&quot;reduced\n&quot; if a.reduce else &quot;full\n&quot;)
-    print(f&quot;{len(recs)} proteins read; {len(items)} blinded sequences written&quot;
-          + (f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot; if a.reduce else &quot;&quot;)
-          + f&quot;. Mode: {&#x27;reduced&#x27; if a.reduce else &#x27;full&#x27;}. Analyst prompt: &quot;
-          + (&quot;prompts/repeat_analyst_v2_reduced.txt&quot; if a.reduce else &quot;prompts/repeat_analyst_v2.txt&quot;))
+        m.write(&quot;reduced\n&quot; if reduced else &quot;full\n&quot;)
+    note = &quot;&quot;
+    if pre_reduced:
+        note = &quot; (pre-reduced FASTA detected; running in reduced mode)&quot; + (f&quot;; {skipped} empty skipped&quot; if skipped else &quot;&quot;)
+    elif a.reduce:
+        note = f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot;
+    prompt = &quot;prompts/repeat_analyst_v2_reduced.txt&quot; if reduced else &quot;prompts/repeat_analyst_v2.txt&quot;
+    n_chunks = len(packed)
+    w8, w16, w24 = (n_chunks + 7) // 8, (n_chunks + 15) // 16, (n_chunks + 23) // 24
+    print(f&quot;{n_in} proteins read; {len(items)} blinded sequences written{note}. &quot;
+          f&quot;Mode: {&#x27;reduced&#x27; if reduced else &#x27;full&#x27;}. Analyst prompt: {prompt}\n&quot;
+          f&quot;Total chunks: {n_chunks} | Estimated waves: {w8} (--slots 8), {w16} (--slots 16), {w24} (--slots 24)&quot;)
 
 
 # ---------- shared ----------
 def load_blind():
     with open(BLIND) as fh:
         return {r[&quot;seq_id&quot;]: r[&quot;sequence&quot;] for r in csv.DictReader(fh, delimiter=&quot;\t&quot;)}
+
+
+def load_chunks():
+    return {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in json.load(open(CHUNKS))}
+
+
+def load_state():
+    return json.load(open(STATE))
+
+
+def save_state(st):
+    with open(STATE + &quot;.tmp&quot;, &quot;w&quot;) as fh:
+        json.dump(st, fh, indent=1)
+    os.replace(STATE + &quot;.tmp&quot;, STATE)
 
 
 def load_results():
@@ -1074,22 +1203,6 @@ def load_results():
                     r = json.loads(line)
                     done[r[&quot;seq_id&quot;]] = r
     return done
-
-
-def parse_tokens(seq):
-    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
-    full, kept, segs, pos = 1, 0, [], 0
-    for m in SEG_RE.finditer(seq):
-        if m.start() != pos:
-            raise ValueError(f&quot;bad characters at {pos}&quot;)
-        pos = m.end()
-        if m.group(1):
-            full += int(m.group(1))
-        else:
-            segs.append((m.start(), m.end(), full))
-            full += len(m.group(2))
-            kept += len(m.group(2))
-    return kept, full - 1, segs
 
 
 def locate(seq, instances):
@@ -1122,49 +1235,7 @@ def wrap(seq, width=60):
     return &quot;\n&quot;.join(lines + [cur] if cur else lines)
 
 
-def waves():
-    return sorted(glob.glob(os.path.join(W, &quot;waves&quot;, &quot;wave_*&quot;)))
-
-
-def open_wave():
-    for d in waves():
-        if not os.path.exists(os.path.join(d, &quot;COMMITTED&quot;)):
-            return d
-    return None
-
-
-def print_pending(d):
-    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
-    n = 0
-    for ch in man[&quot;chunks&quot;]:
-        if not os.path.exists(os.path.join(d, f&quot;output_{ch[&#x27;chunk&#x27;]:02d}.json&quot;)):
-            print(f&quot;=== CHUNK {ch[&#x27;chunk&#x27;]:02d} ===&quot;)
-            print(open(os.path.join(d, f&quot;prompt_{ch[&#x27;chunk&#x27;]:02d}.txt&quot;)).read())
-            n += 1
-    print(f&quot;[{n} pending chunk(s) in {d}; save answers to {d}/raw_batch.json, then run: python3 screen.py ingest {d}]&quot;)
-
-
-# ---------- commands ----------
-def cmd_status(a):
-    seqs, done = load_blind(), load_results()
-    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
-    print(f&quot;Mode: {open(MODE).read().strip()} | screened {len(done)}/{len(seqs)} &quot;
-          f&quot;({100 * len(done) / max(1, len(seqs)):.2f}%) | with a repeat array: {pos}&quot;)
-    d = open_wave()
-    if d:
-        print(f&quot;Open wave: {d}&quot;)
-
-
-def cmd_next_wave(a):
-    d = open_wave()
-    if d:
-        print_pending(d)
-        return
-    seqs, done = load_blind(), load_results()
-    pending = [(sid, s) for sid, s in seqs.items() if sid not in done]
-    if not pending:
-        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
-        return
+def pack_chunks(pending, limit=None):
     chunks, cur, cur_aa = [], [], 0
     for sid, s in pending:
         L = parse_tokens(s)[0]
@@ -1173,40 +1244,41 @@ def cmd_next_wave(a):
                     or (any(x[2] &gt; 1200 for x in cur) and len(cur) &gt;= 2) or cur_aa + L &gt; MAX_AA):
             chunks.append(cur)
             cur, cur_aa = [], 0
-            if len(chunks) &gt;= a.chunks:
-                break
+            if limit and len(chunks) &gt;= limit:
+                return chunks
         cur.append((sid, s, L))
         cur_aa += L
         if len(cur) &gt;= cap:
             chunks.append(cur)
             cur, cur_aa = [], 0
-            if len(chunks) &gt;= a.chunks:
-                break
-    if cur and len(chunks) &lt; a.chunks:
+            if limit and len(chunks) &gt;= limit:
+                return chunks
+    if cur and (not limit or len(chunks) &lt; limit):
         chunks.append(cur)
-    d = os.path.join(W, &quot;waves&quot;, f&quot;wave_{len(waves()) + 1:03d}&quot;)
-    os.makedirs(d)
-    reduced = open(MODE).read().strip() == &quot;reduced&quot;
-    man = {&quot;chunks&quot;: []}
-    for i, ch in enumerate(chunks, 1):
+    return chunks
+
+
+def render_prompt(cid, sids, seqs, reduced, cw):
+    os.makedirs(PROMPTS, exist_ok=True)
+    pfile = os.path.join(PROMPTS, f&quot;prompt_{cid:0{cw}d}.txt&quot;)
+    if not os.path.exists(pfile):
         blocks = []
-        for sid, s, L in ch:
+        for sid in sids:
+            s = seqs[sid]
             if reduced:
                 kept, full, _ = parse_tokens(s)
                 blocks.append(f&quot;&gt;{sid} retained_aa={kept} full_length={full}\n{wrap(s)}&quot;)
             else:
                 blocks.append(f&quot;&gt;{sid} length={len(s)}\n{wrap(s)}&quot;)
-        if len(ch) == 1:
+        if len(sids) == 1:
             head = (&quot;Inspect this anonymized protein sequence strictly following your &quot;
                     &quot;system instructions and output a single JSON object:\n\n&quot;)
         else:
-            head = (f&quot;Inspect these {len(ch)} anonymized protein sequences strictly following your &quot;
-                    f&quot;system instructions and output a JSON array of {len(ch)} objects (one per sequence, in order):\n\n&quot;)
-        with open(os.path.join(d, f&quot;prompt_{i:02d}.txt&quot;), &quot;w&quot;) as fh:
+            head = (f&quot;Inspect these {len(sids)} anonymized protein sequences strictly following your &quot;
+                    f&quot;system instructions and output a JSON array of {len(sids)} objects (one per sequence, in order):\n\n&quot;)
+        with open(pfile, &quot;w&quot;) as fh:
             fh.write(head + &quot;\n\n&quot;.join(blocks) + &quot;\n&quot;)
-        man[&quot;chunks&quot;].append({&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]})
-    json.dump(man, open(os.path.join(d, &quot;manifest.json&quot;), &quot;w&quot;), indent=1)
-    print_pending(d)
+    return open(pfile).read()
 
 
 def min_unit(u):
@@ -1214,90 +1286,159 @@ def min_unit(u):
     return min(nums) if nums else 0
 
 
-def cmd_ingest(a):
-    d = a.wave_dir.rstrip(&quot;/&quot;)
-    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
-    cmap = {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in man[&quot;chunks&quot;]}
-    seqs = load_blind()
-    errors = []
-    bp = os.path.join(d, &quot;raw_batch.json&quot;)
-    if os.path.exists(bp):
-        batch = json.load(open(bp))
-        for key, val in batch.items():
-            idx = int(re.findall(r&quot;\d+&quot;, key)[0])
-            if idx not in cmap:
-                errors.append(f&quot;chunk {idx:02d} not in this wave&quot;)
+def ingest_inbox(path, cmap, seqs, done, done_set, inflight_set, cw):
+    batch = json.load(open(path))
+    saved_chunks, saved_copies, errors = 0, 0, []
+    for key, val in batch.items():
+        nums = re.findall(r&quot;\d+&quot;, str(key))
+        if not nums:
+            errors.append(f&quot;bad chunk key {key!r}&quot;)
+            continue
+        idx = int(nums[0])
+        if idx not in cmap:
+            errors.append(f&quot;chunk {idx:0{cw}d} does not exist&quot;)
+            continue
+        if isinstance(val, str):
+            v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, val.strip())
+            try:
+                val = json.loads(v)
+            except Exception as e:
+                errors.append(f&quot;chunk {idx:0{cw}d}: invalid JSON ({e})&quot;)
                 continue
-            if isinstance(val, str):
-                v = val.strip()
-                v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, v)
-                try:
-                    val = json.loads(v)
-                except Exception as e:
-                    errors.append(f&quot;chunk {idx:02d}: invalid JSON ({e})&quot;)
+        items = val if isinstance(val, list) else [val]
+        got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
+        if got != cmap[idx]:
+            errors.append(f&quot;chunk {idx:0{cw}d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
+            continue
+        bad, clean = [], []
+        for rec in items:
+            seq, kept = seqs[rec[&quot;seq_id&quot;]], []
+            for rep in rec.get(&quot;repeats&quot;, []):
+                inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
+                if not inst:
                     continue
-            items = val if isinstance(val, list) else [val]
-            got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
-            if got != cmap[idx]:
-                errors.append(f&quot;chunk {idx:02d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
-                continue
-            bad, clean = [], []
-            for rec in items:
-                seq, kept = seqs[rec[&quot;seq_id&quot;]], []
-                for rep in rec.get(&quot;repeats&quot;, []):
-                    inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
-                    if not inst:
-                        continue
-                    nonaa = [s for s in inst if not AA_RE.match(s)]
-                    if nonaa:
-                        bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
-                        continue
-                    if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
-                        continue  # schema floor: units under 5 aa are dropped
-                    bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in locate(seq, inst) if not m[&quot;verified&quot;]]
-                    kept.append(dict(rep, instances=inst))
-                clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept),
-                                  flags=rec.get(&quot;flags&quot;, []), repeats=kept))
-            if bad:
-                errors.append(f&quot;chunk {idx:02d}: copies not found verbatim in the sequence: {bad}&quot;)
-                continue
-            json.dump(clean, open(os.path.join(d, f&quot;output_{idx:02d}.json&quot;), &quot;w&quot;), indent=1)
-        os.remove(bp)
-    have = {int(re.findall(r&quot;\d+&quot;, os.path.basename(p))[0]) for p in glob.glob(os.path.join(d, &quot;output_*.json&quot;))}
-    missing = sorted(set(cmap) - have)
-    if errors:
-        sys.exit(f&quot;Saved {len(have)}/{len(cmap)} chunks. Fix and re-ingest only these: {errors}&quot;)
-    if missing:
-        print(f&quot;Partial wave: {len(have)}/{len(cmap)} chunks saved. Missing: {missing}&quot;)
-        return
-    done = load_results()
-    n_inst = 0
-    for p in sorted(glob.glob(os.path.join(d, &quot;output_*.json&quot;))):
-        for rec in json.load(open(p)):
-            seq = seqs[rec[&quot;seq_id&quot;]]
-            for rep in rec[&quot;repeats&quot;]:
-                rep[&quot;verified_instances&quot;] = locate(seq, rep[&quot;instances&quot;])
-                n_inst += len(rep[&quot;instances&quot;])
-            rec[&quot;source_wave&quot;] = os.path.basename(d)
+                nonaa = [s for s in inst if not AA_RE.match(s)]
+                if nonaa:
+                    bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
+                    continue
+                if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
+                    continue  # schema floor: units under 5 aa are dropped
+                loc = locate(seq, inst)
+                bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in loc if not m[&quot;verified&quot;]]
+                kept.append(dict(rep, instances=inst, verified_instances=loc))
+            clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept), flags=rec.get(&quot;flags&quot;, []),
+                              repeats=kept, source_chunk=f&quot;chunk_{idx:0{cw}d}&quot;))
+        if bad:
+            errors.append(f&quot;chunk {idx:0{cw}d}: copies not found verbatim in sequence {bad} &quot;
+                          f&quot;(re-read {PROMPTS}/prompt_{idx:0{cw}d}.txt)&quot;)
+            continue
+        for rec in clean:
+            saved_copies += sum(len(rep[&quot;instances&quot;]) for rep in rec[&quot;repeats&quot;])
             done[rec[&quot;seq_id&quot;]] = rec
-    with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
-        for sid in sorted(done):
-            out.write(json.dumps(done[sid]) + &quot;\n&quot;)
-    os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
-    open(os.path.join(d, &quot;COMMITTED&quot;), &quot;w&quot;).close()
-    print(f&quot;Committed {os.path.basename(d)}: {sum(len(v) for v in cmap.values())} sequences, &quot;
-          f&quot;{n_inst} copies verified.&quot;)
-    cmd_status(a)
+        done_set.add(idx)
+        inflight_set.discard(idx)
+        saved_chunks += 1
+    if saved_chunks:
+        with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
+            for sid in sorted(done):
+                out.write(json.dumps(done[sid]) + &quot;\n&quot;)
+        os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
+    os.remove(path)
+    return saved_chunks, saved_copies, errors
+
+
+# ---------- commands ----------
+def cmd_status(a):
+    seqs, done, cmap, st = load_blind(), load_results(), load_chunks(), load_state()
+    mode = open(MODE).read().strip()
+    prompt = &quot;prompts/repeat_analyst_v2_reduced.txt&quot; if mode == &quot;reduced&quot; else &quot;prompts/repeat_analyst_v2.txt&quot;
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    dc, inf = len(st[&quot;done_chunks&quot;]), len(st[&quot;in_flight&quot;])
+    rem = len(cmap) - dc
+    est = (f&quot; | remaining: {rem} chunks (~{(rem + 7) // 8} waves at --slots 8, &quot;
+           f&quot;~{(rem + 15) // 16} at 16, ~{(rem + 23) // 24} at 24)&quot;) if rem else &quot;&quot;
+    print(f&quot;Mode: {mode} ({prompt}) | chunks: {dc}/{len(cmap)} done ({100 * dc / max(1, len(cmap)):.2f}%), &quot;
+          f&quot;{inf} in flight | sequences: {len(done)}/{len(seqs)}, with a repeat array: {pos}{est}&quot;)
+
+
+def cmd_step(a):
+    cmap = load_chunks()
+    total = len(cmap)
+    cw = max(3, len(str(total)))
+    seqs, done, st = load_blind(), load_results(), load_state()
+    done_set = set(st[&quot;done_chunks&quot;])
+    inflight_set = set(st[&quot;in_flight&quot;]) - done_set
+    prev_rep = st.get(&quot;last_reported_done&quot;, 0)
+    saved_chunks, saved_copies, errors = 0, 0, []
+    if os.path.exists(INBOX):
+        saved_chunks, saved_copies, errors = ingest_inbox(
+            INBOX, cmap, seqs, done, done_set, inflight_set, cw)
+    if a.reset_inflight:
+        inflight_set.clear()
+    now_done = len(done_set)
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    wsz = min(total, a.slots if a.slots &gt; 0 else 8)
+    total_waves = max(1, (total + wsz - 1) // wsz)
+    milestones = []
+    for w in range(1, total_waves + 1):
+        s_w, e_w = (w - 1) * wsz, min(total, w * wsz)
+        h_w = s_w + max(1, (e_w - s_w) // 2)
+        if h_w &lt; e_w:
+            milestones.append((h_w, &quot;half&quot;, w))
+        milestones.append((e_w, &quot;full&quot;, w))
+    crossed = [m for m in milestones if prev_rep &lt; m[0] &lt;= now_done]
+    if crossed:
+        _, kind, w = crossed[-1]
+        if kind == &quot;half&quot;:
+            print(f&quot;CHAT_UPDATE: Wave {w}/{total_waves} half complete — &quot;
+                  f&quot;{now_done}/{total} chunks ({100 * now_done / total:.1f}%)&quot;)
+        else:
+            print(f&quot;CHAT_UPDATE: Wave {w}/{total_waves} complete — &quot;
+                  f&quot;{now_done}/{total} chunks ({100 * now_done / total:.1f}%) | &quot;
+                  f&quot;{len(done)}/{len(seqs)} sequences, {pos} with a repeat array&quot;)
+        st[&quot;last_reported_done&quot;] = now_done
+    st[&quot;done_chunks&quot;] = sorted(done_set)
+    st[&quot;in_flight&quot;] = sorted(inflight_set)
+    save_state(st)
+    if errors:
+        sys.exit(f&quot;Committed {saved_chunks} valid chunk(s); fix and write ONLY failed chunk(s) to {INBOX}, &quot;
+                 f&quot;then re-run step: {errors}&quot;)
+    if now_done == total:
+        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
+        return
+    free = max(0, a.slots - len(inflight_set))
+    queued = [cid for cid in sorted(cmap) if cid not in done_set and cid not in inflight_set]
+    to_issue = queued[:free]
+    reduced = open(MODE).read().strip() == &quot;reduced&quot;
+    for cid in to_issue:
+        print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
+        print(render_prompt(cid, cmap[cid], seqs, reduced, cw))
+        inflight_set.add(cid)
+    st[&quot;in_flight&quot;] = sorted(inflight_set)
+    save_state(st)
+    rem_queued = len(queued) - len(to_issue)
+    if to_issue:
+        ids = &quot;, &quot;.join(f&quot;{c:0{cw}d}&quot; for c in to_issue)
+        print(f&quot;[Committed {saved_chunks} chunk(s) ({saved_copies} copies); issued {len(to_issue)} new chunk(s) ({ids}) | &quot;
+              f&quot;done: {now_done}/{total}, active in flight: {len(inflight_set)}/{a.slots}, queued: {rem_queued}. &quot;
+              f&quot;Spawn 1 analyst per newly issued chunk now; as replies arrive, write them to {INBOX} and run: &quot;
+              f&quot;python3 screen.py step --slots {a.slots}]&quot;)
+    else:
+        ids = &quot;, &quot;.join(f&quot;{c:0{cw}d}&quot; for c in sorted(inflight_set))
+        print(f&quot;[Committed {saved_chunks} chunk(s) ({saved_copies} copies); 0 queued chunks left | &quot;
+              f&quot;done: {now_done}/{total}, waiting on {len(inflight_set)} in-flight chunk(s) ({ids})]&quot;)
 
 
 def cmd_export(a):
     key = {r[&quot;seq_id&quot;]: r for r in csv.DictReader(open(KEY), delimiter=&quot;\t&quot;)}
+    seqs = load_blind()
     done = load_results()
     if len(done) &lt; len(key):
         print(f&quot;Warning: only {len(done)}/{len(key)} sequences screened.&quot;)
     prots, arrays, copies = {}, [], []
     seen = {}  # accession -&gt; set of copy starts already reported (window overlaps)
-    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], int(key[s][&quot;offset&quot;]))):
+    first_pos = lambda s: int(key[s][&quot;offset&quot;]) + parse_tokens(seqs[s])[2][0][2]
+    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], first_pos(s))):
         rec, k = done[sid], key[sid]
         acc, off = k[&quot;accession&quot;], int(k[&quot;offset&quot;])
         p = prots.setdefault(acc, dict(accession=acc, full_length=k[&quot;full_length&quot;], n_arrays=0,
@@ -1340,12 +1481,11 @@ def main():
     p = sp.add_parser(&quot;prepare&quot;); p.add_argument(&quot;fasta&quot;); p.add_argument(&quot;--reduce&quot;, action=&quot;store_true&quot;)
     p.add_argument(&quot;--seed&quot;, type=int, default=1)
     sp.add_parser(&quot;status&quot;)
-    p = sp.add_parser(&quot;next-wave&quot;); p.add_argument(&quot;--chunks&quot;, type=int, default=8)
-    p = sp.add_parser(&quot;ingest&quot;); p.add_argument(&quot;wave_dir&quot;)
+    p = sp.add_parser(&quot;step&quot;); p.add_argument(&quot;--slots&quot;, type=int, default=8)
+    p.add_argument(&quot;--reset-inflight&quot;, action=&quot;store_true&quot;)
     sp.add_parser(&quot;export&quot;)
     a = ap.parse_args()
-    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;next-wave&quot;: cmd_next_wave,
-     &quot;ingest&quot;: cmd_ingest, &quot;export&quot;: cmd_export}[a.cmd](a)
+    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;step&quot;: cmd_step, &quot;export&quot;: cmd_export}[a.cmd](a)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -1354,32 +1494,35 @@ if __name__ == &quot;__main__&quot;:
 </pre></div><div class="rkpanel" role="tabpanel" id="rk-p-codex" aria-labelledby="rk-t-codex" hidden><div class="rkbar"><span>Paste into a new <b>Codex</b> session, as run for ChatGPT Sol 6.1 and 6 Astra</span><button type="button" class="rkcopy" data-src="rk-pre-codex">Copy</button></div><pre id="rk-pre-codex">Set up a blinded protein repeat screen in this folder and run it on the FASTA file I attached.
 
 MODE: full
-(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. Reduced mode needs `pip install metapredict`; if that fails, stop and tell me.)
+(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. If the input FASTA is already IDR-reduced, `prepare` switches to reduced mode automatically without needing `metapredict`; cutting an unreduced FASTA needs `pip install metapredict` — if that fails, stop and tell me.)
 
 1. Create each file below with exactly the text between its BEGIN and END lines (not the markers).
-2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa file in this folder; if there is none, stop and ask me for one.
-3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced).
+2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa/.fasta.gz file in this folder; if there is none, stop and ask me for one.
+3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced), and print the active mode (`screen_work/mode.txt`) and estimated number of waves before starting the loop.
 4. Follow AGENTS.md until the screen is complete, then give me the export summary.
 
 ===== BEGIN FILE: AGENTS.md =====
 # Blinded repeat screen (Codex)
 
-Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`) reads only predicted disordered regions with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` shows which.
+Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`, or automatic when the input FASTA is already IDR-reduced) reads disordered-region sequences (`-{N}-` spacers) with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` (and `screen.py status`) shows which.
 
 ## Rules (do not change)
 1. **The model reads every sequence itself.** Never write or run code (regex, k-mers, alignment, dotplots, periodicity, HMMs, repeat finders) to find, filter or score repeats. `screen.py` only blinds and packs sequences, checks that each quoted copy appears verbatim, maps copies to coordinates, and unblinds at the end.
 2. **Blinding.** Never open `screen_work/.key/`, the input FASTA after `prepare`, or the exported tables while the screen is running. Analysts see only `SEQ_` IDs, lengths and residues.
-3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 3, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the number of chunks per wave (`--chunks`) may change.
+3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 2, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the active concurrency pool size (`--slots`) may change.
 4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
 5. **One folder per run.** Use a new, empty folder for each model or proteome.
 
-## Loop
-1. `python3 screen.py status`
-2. `python3 screen.py next-wave --chunks 8` prints each pending chunk between `=== CHUNK XX ===` lines (it resumes an unfinished wave if there is one). Raise `--chunks` to 16 or 24 if rate limits allow.
-3. Send each chunk&#x27;s text (everything after its `=== CHUNK XX ===` line, up to the next one) to its own analyst, all in parallel. Start one sub-agent per chunk with no tools. Give it the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its instructions and the chunk text as its only input. Its reply is the JSON.
-4. Collect the replies into one JSON object keyed by two-digit chunk number, `{&quot;01&quot;: [...], &quot;02&quot;: [...]}`, and write it to `screen_work/waves/wave_NNN/raw_batch.json`. Keep every reply that came back, even if some analysts failed.
-5. `python3 screen.py ingest screen_work/waves/wave_NNN`. Chunks that pass are saved. If a quoted copy is not found verbatim, re-read that chunk&#x27;s `prompt_XX.txt` by eye (no code), correct the copy in a new `raw_batch.json` holding only that chunk, and ingest again. A wave commits when all its chunks pass.
-6. Repeat until `status` reports 100.00%, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+## Rolling Pool Loop (continuous concurrency — never drain down to stragglers)
+1. Choose a target concurrency `K` (`--slots 8` default; raise to `16` or `24` if rate limits allow). Run `python3 screen.py status` and print a single startup line in chat with the active mode (`screen_work/mode.txt`), total sequences/chunks, and estimated number of waves for `--slots K`.
+2. Run `python3 screen.py step --slots K` to fill all `K` slots (pass `--reset-inflight` only when resuming a fresh session with no live analysts). Send each newly printed chunk (everything after its `=== CHUNK XXX ===` line, up to the next marker) to its own isolated analyst immediately. Start one asynchronous sub-agent per newly issued chunk with no tools, giving it the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its instructions and the chunk text as its only input; as soon as any sub-agent finishes, run step 3 to commit it and spawn its replacement.
+3. **Continuous top-up as analysts finish:** Whenever one or more analysts return, do **NOT** wait for all `K` in-flight analysts to finish:
+   - Write ONLY the newly returned replies into `screen_work/inbox.json` keyed by chunk number (`{&quot;001&quot;: [...], &quot;004&quot;: [...]}`), keeping every valid reply even if another analyst failed.
+   - Immediately run `python3 screen.py step --slots K`, which commits those chunks and prints replacement chunks to bring active analysts right back up to `K`, and spawn one new analyst per newly printed chunk in the same turn.
+   - If `step` reports a verbatim-substring error on a chunk, re-read that chunk&#x27;s `screen_work/prompts/prompt_XXX.txt` by eye (no code), write ONLY that corrected chunk to `screen_work/inbox.json`, and re-run `python3 screen.py step --slots K`.
+   - If you hit a rate limit (`429`), save completed replies and release unfinished slots via `python3 screen.py step --slots 0 --reset-inflight`, wait for quota reset, then resume with `python3 screen.py step --slots K`.
+4. **Quiet chat progress:** Never print per-chunk return updates (such as `Wave 001: 6/24 chunks returned`). Only print a progress line in the main chat when `screen.py step` emits a `CHAT_UPDATE:` line (strictly at **half-complete** and **full-complete** wave milestones); stay silent in chat on all other turns.
+5. Repeat until `step` prints `Screen complete (100.00%)`, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
 ===== END FILE: AGENTS.md =====
 
 ===== BEGIN FILE: prompts/repeat_analyst_v2.txt =====
@@ -1526,30 +1669,36 @@ This script never looks for repeats. It blinds and packs sequences, checks that 
 copy the model quotes is a verbatim substring, maps copies to 1-based coordinates,
 and unblinds at the end. All repeat calls come from the model reading the sequence.
 
-  python3 screen.py prepare INPUT.fasta [--reduce]   # blind (optionally cut to disordered regions)
-  python3 screen.py status
-  python3 screen.py next-wave [--chunks 8]           # print the next prompts (=== CHUNK XX ===)
-  python3 screen.py ingest screen_work/waves/wave_001  # verify raw_batch.json and commit
-  python3 screen.py export                           # unblinded tables, after the screen is done
+  python3 screen.py prepare INPUT.fasta [--reduce]        # blind &amp; pack chunks (auto-detects pre-reduced FASTA)
+  python3 screen.py status                                # progress &amp; remaining wave estimate
+  python3 screen.py step [--slots 8] [--reset-inflight]   # commit screen_work/inbox.json &amp; top up free slots
+  python3 screen.py export                                # unblinded tables, after the screen is done
 &quot;&quot;&quot;
-import argparse, csv, glob, json, os, random, re, sys
+import argparse, csv, gzip, json, os, random, re, sys
 
 W = &quot;screen_work&quot;
 KEY = os.path.join(W, &quot;.key&quot;, &quot;key.tsv&quot;)          # never shown to analysts
 BLIND = os.path.join(W, &quot;blinded.tsv&quot;)
+CHUNKS = os.path.join(W, &quot;chunks.json&quot;)
+STATE = os.path.join(W, &quot;state.json&quot;)
+INBOX = os.path.join(W, &quot;inbox.json&quot;)
+PROMPTS = os.path.join(W, &quot;prompts&quot;)
 RESULTS = os.path.join(W, &quot;results.jsonl&quot;)
 MODE = os.path.join(W, &quot;mode.txt&quot;)
 SEG_RE = re.compile(r&quot;-\{(\d+)\}-|([A-Z]+)&quot;)
 UNIT_RE = re.compile(r&quot;-\{\d+\}-|[A-Z]&quot;)
 AA_RE = re.compile(r&quot;^[A-Z]+$&quot;)
+SPACER_RE = re.compile(r&quot;-\{\d+\}-&quot;)
+RED_HDR_RE = re.compile(r&quot;\|\s*reduced\b|\bspacer=(token|xrun)\b&quot;)
 MAX_PER_CHUNK, MAX_AA = 4, 2600
 WINDOW, OVERLAP, WINDOW_ABOVE = 3000, 500, 5000
 
 
 # ---------- input ----------
 def read_fasta(path):
+    opener = gzip.open if path.endswith(&quot;.gz&quot;) else open
     recs, hdr, buf = [], None, []
-    with open(path) as fh:
+    with opener(path, &quot;rt&quot;) as fh:
         for line in fh:
             line = line.strip()
             if line.startswith(&quot;&gt;&quot;):
@@ -1560,13 +1709,30 @@ def read_fasta(path):
                 buf.append(line)
     if hdr is not None:
         recs.append((hdr, &quot;&quot;.join(buf)))
-    out = []
-    for hdr, seq in recs:
-        seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, seq).upper()
-        acc = hdr.split(&quot;|&quot;)[1] if hdr.count(&quot;|&quot;) &gt;= 2 else hdr.split()[0]
-        if seq:
-            out.append((acc, hdr, seq))
-    return out
+    return recs
+
+
+def accession_of(hdr):
+    core = hdr.split(&quot; | &quot;)[0]
+    return core.split(&quot;|&quot;)[1] if core.count(&quot;|&quot;) &gt;= 2 else core.split()[0]
+
+
+def parse_tokens(seq):
+    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
+    full, kept, segs, pos = 1, 0, [], 0
+    for m in SEG_RE.finditer(seq):
+        if m.start() != pos:
+            raise ValueError(f&quot;bad characters at {pos}&quot;)
+        pos = m.end()
+        if m.group(1):
+            full += int(m.group(1))
+        else:
+            segs.append((m.start(), m.end(), full))
+            full += len(m.group(2))
+            kept += len(m.group(2))
+    if pos != len(seq):
+        raise ValueError(f&quot;bad characters at {pos}&quot;)
+    return kept, full - 1, segs
 
 
 def idr_segments(seq, min_idr=30, flank=25):
@@ -1584,63 +1750,166 @@ def idr_segments(seq, min_idr=30, flank=25):
     return merged
 
 
-def reduce_record(seq, segs):
+def encode_segments(frags, full_len):
     parts, prev = [], 0
-    if segs[0][0] &gt; 1:
-        parts.append(f&quot;-{{{segs[0][0] - 1}}}-&quot;)
-    for s, e in segs:
+    if frags[0][0] &gt; 1:
+        parts.append(f&quot;-{{{frags[0][0] - 1}}}-&quot;)
+    for s, frag in frags:
         if prev:
             parts.append(f&quot;-{{{s - prev - 1}}}-&quot;)
-        parts.append(seq[s - 1:e])
-        prev = e
-    if prev &lt; len(seq):
-        parts.append(f&quot;-{{{len(seq) - prev}}}-&quot;)
+        parts.append(frag)
+        prev = s + len(frag) - 1
+    if prev &lt; full_len:
+        parts.append(f&quot;-{{{full_len - prev}}}-&quot;)
     return &quot;&quot;.join(parts)
+
+
+def reduce_record(seq, segs):
+    return encode_segments([(s, seq[s - 1:e]) for s, e in segs], len(seq))
+
+
+def window_reduced(seq):
+    kept, full_len, segs = parse_tokens(seq)
+    if kept &lt;= WINDOW_ABOVE:
+        return [seq]
+    out, start = [], 0
+    while True:
+        end = min(kept, start + WINDOW)
+        frags, cur = [], 0
+        for rs, re_, fs in segs:
+            L = re_ - rs
+            a, b = max(cur, start), min(cur + L, end)
+            if a &lt; b:
+                frags.append((fs + (a - cur), seq[rs + (a - cur):rs + (b - cur)]))
+            cur += L
+        out.append(encode_segments(frags, full_len))
+        if start + WINDOW &gt;= kept:
+            break
+        start += WINDOW - OVERLAP
+    return out
+
+
+def normalize_pre_reduced(acc, hdr, raw_seq):
+    seq = re.sub(r&quot;\s+&quot;, &quot;&quot;, raw_seq).upper().rstrip(&quot;*&quot;)
+    if not seq:
+        return None, 0
+    fl_m = re.search(r&quot;\bfull_length=(\d+)&quot;, hdr)
+    sg_m = re.search(r&quot;\bsegs=([0-9,-]+)&quot;, hdr)
+    if sg_m and not seq.startswith(&quot;-{&quot;):
+        s1 = int(sg_m.group(1).split(&quot;,&quot;)[0].split(&quot;-&quot;)[0])
+        if s1 &gt; 1:
+            seq = f&quot;-{{{s1 - 1}}}-&quot; + seq
+    kept, full_len, segs = parse_tokens(seq)
+    if fl_m and full_len &lt; int(fl_m.group(1)) and not seq.endswith(&quot;}-&quot;):
+        seq = seq + f&quot;-{{{int(fl_m.group(1)) - full_len}}}-&quot;
+        kept, full_len, segs = parse_tokens(seq)
+    if kept == 0:
+        return None, full_len
+    if fl_m and full_len != int(fl_m.group(1)):
+        sys.exit(f&quot;{acc}: token full_length {full_len} != header full_length {fl_m.group(1)}&quot;)
+    if sg_m:
+        tok_segs = &quot;,&quot;.join(f&quot;{fs}-{fs + (re_ - rs) - 1}&quot; for rs, re_, fs in segs)
+        if tok_segs != sg_m.group(1):
+            sys.exit(f&quot;{acc}: token segs {tok_segs} != header segs {sg_m.group(1)}&quot;)
+    return seq, full_len
 
 
 def cmd_prepare(a):
     if os.path.exists(BLIND):
         sys.exit(f&quot;{BLIND} already exists; this folder already holds a screen.&quot;)
-    recs = read_fasta(a.fasta)
-    items, skipped = [], 0
-    for acc, hdr, seq in recs:
-        if a.reduce:
-            segs = idr_segments(seq)
-            if not segs:
+    raw = read_fasta(a.fasta)
+    if not raw:
+        sys.exit(f&quot;No FASTA records found in {a.fasta}.&quot;)
+    if any(re.search(r&quot;\bspacer=xrun\b&quot;, h) for h, _ in raw):
+        sys.exit(&quot;Input FASTA uses spacer=xrun; rebuild with --spacer token so -{N}- gap lengths are preserved.&quot;)
+    pre_reduced = any(SPACER_RE.search(s) or RED_HDR_RE.search(h) for h, s in raw)
+    reduced = a.reduce or pre_reduced
+    items, n_in, skipped = [], 0, 0
+    for hdr, raw_seq in raw:
+        if not raw_seq.strip():
+            continue
+        acc = accession_of(hdr)
+        if pre_reduced:
+            n_in += 1
+            try:
+                rseq, fl = normalize_pre_reduced(acc, hdr, raw_seq)
+            except ValueError as e:
+                sys.exit(f&quot;{acc}: invalid pre-reduced sequence ({e})&quot;)
+            if rseq is None:
                 skipped += 1
                 continue
-            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=reduce_record(seq, segs)))
-        elif len(seq) &gt; WINDOW_ABOVE:
-            start = 0
-            while True:
-                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
-                if start + WINDOW &gt;= len(seq):
-                    break
-                start += WINDOW - OVERLAP
+            for wseq in window_reduced(rseq):
+                items.append(dict(acc=acc, header=hdr, full_length=fl, offset=0, seq=wseq))
         else:
-            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
+            seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, raw_seq).upper()
+            if not seq:
+                continue
+            n_in += 1
+            if a.reduce:
+                segs = idr_segments(seq)
+                if not segs:
+                    skipped += 1
+                    continue
+                for wseq in window_reduced(reduce_record(seq, segs)):
+                    items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=wseq))
+            elif len(seq) &gt; WINDOW_ABOVE:
+                start = 0
+                while True:
+                    items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
+                    if start + WINDOW &gt;= len(seq):
+                        break
+                    start += WINDOW - OVERLAP
+            else:
+                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
     random.Random(a.seed).shuffle(items)
     width = max(5, len(str(len(items))))
     os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    sids_seqs = []
     with open(BLIND, &quot;w&quot;) as b, open(KEY, &quot;w&quot;) as k:
         b.write(&quot;seq_id\tsequence\n&quot;)
         k.write(&quot;seq_id\taccession\tfull_length\toffset\theader\n&quot;)
         for i, it in enumerate(items, 1):
             sid = f&quot;SEQ_{i:0{width}d}&quot;
+            sids_seqs.append((sid, it[&quot;seq&quot;]))
             b.write(f&quot;{sid}\t{it[&#x27;seq&#x27;]}\n&quot;)
             k.write(f&quot;{sid}\t{it[&#x27;acc&#x27;]}\t{it[&#x27;full_length&#x27;]}\t{it[&#x27;offset&#x27;]}\t{it[&#x27;header&#x27;]}\n&quot;)
+    packed = pack_chunks(sids_seqs)
+    json.dump([{&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]} for i, ch in enumerate(packed, 1)],
+              open(CHUNKS, &quot;w&quot;), indent=1)
+    save_state({&quot;done_chunks&quot;: [], &quot;in_flight&quot;: [], &quot;last_reported_done&quot;: 0})
     with open(MODE, &quot;w&quot;) as m:
-        m.write(&quot;reduced\n&quot; if a.reduce else &quot;full\n&quot;)
-    print(f&quot;{len(recs)} proteins read; {len(items)} blinded sequences written&quot;
-          + (f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot; if a.reduce else &quot;&quot;)
-          + f&quot;. Mode: {&#x27;reduced&#x27; if a.reduce else &#x27;full&#x27;}. Analyst prompt: &quot;
-          + (&quot;prompts/repeat_analyst_v2_reduced.txt&quot; if a.reduce else &quot;prompts/repeat_analyst_v2.txt&quot;))
+        m.write(&quot;reduced\n&quot; if reduced else &quot;full\n&quot;)
+    note = &quot;&quot;
+    if pre_reduced:
+        note = &quot; (pre-reduced FASTA detected; running in reduced mode)&quot; + (f&quot;; {skipped} empty skipped&quot; if skipped else &quot;&quot;)
+    elif a.reduce:
+        note = f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot;
+    prompt = &quot;prompts/repeat_analyst_v2_reduced.txt&quot; if reduced else &quot;prompts/repeat_analyst_v2.txt&quot;
+    n_chunks = len(packed)
+    w8, w16, w24 = (n_chunks + 7) // 8, (n_chunks + 15) // 16, (n_chunks + 23) // 24
+    print(f&quot;{n_in} proteins read; {len(items)} blinded sequences written{note}. &quot;
+          f&quot;Mode: {&#x27;reduced&#x27; if reduced else &#x27;full&#x27;}. Analyst prompt: {prompt}\n&quot;
+          f&quot;Total chunks: {n_chunks} | Estimated waves: {w8} (--slots 8), {w16} (--slots 16), {w24} (--slots 24)&quot;)
 
 
 # ---------- shared ----------
 def load_blind():
     with open(BLIND) as fh:
         return {r[&quot;seq_id&quot;]: r[&quot;sequence&quot;] for r in csv.DictReader(fh, delimiter=&quot;\t&quot;)}
+
+
+def load_chunks():
+    return {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in json.load(open(CHUNKS))}
+
+
+def load_state():
+    return json.load(open(STATE))
+
+
+def save_state(st):
+    with open(STATE + &quot;.tmp&quot;, &quot;w&quot;) as fh:
+        json.dump(st, fh, indent=1)
+    os.replace(STATE + &quot;.tmp&quot;, STATE)
 
 
 def load_results():
@@ -1652,22 +1921,6 @@ def load_results():
                     r = json.loads(line)
                     done[r[&quot;seq_id&quot;]] = r
     return done
-
-
-def parse_tokens(seq):
-    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
-    full, kept, segs, pos = 1, 0, [], 0
-    for m in SEG_RE.finditer(seq):
-        if m.start() != pos:
-            raise ValueError(f&quot;bad characters at {pos}&quot;)
-        pos = m.end()
-        if m.group(1):
-            full += int(m.group(1))
-        else:
-            segs.append((m.start(), m.end(), full))
-            full += len(m.group(2))
-            kept += len(m.group(2))
-    return kept, full - 1, segs
 
 
 def locate(seq, instances):
@@ -1700,49 +1953,7 @@ def wrap(seq, width=60):
     return &quot;\n&quot;.join(lines + [cur] if cur else lines)
 
 
-def waves():
-    return sorted(glob.glob(os.path.join(W, &quot;waves&quot;, &quot;wave_*&quot;)))
-
-
-def open_wave():
-    for d in waves():
-        if not os.path.exists(os.path.join(d, &quot;COMMITTED&quot;)):
-            return d
-    return None
-
-
-def print_pending(d):
-    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
-    n = 0
-    for ch in man[&quot;chunks&quot;]:
-        if not os.path.exists(os.path.join(d, f&quot;output_{ch[&#x27;chunk&#x27;]:02d}.json&quot;)):
-            print(f&quot;=== CHUNK {ch[&#x27;chunk&#x27;]:02d} ===&quot;)
-            print(open(os.path.join(d, f&quot;prompt_{ch[&#x27;chunk&#x27;]:02d}.txt&quot;)).read())
-            n += 1
-    print(f&quot;[{n} pending chunk(s) in {d}; save answers to {d}/raw_batch.json, then run: python3 screen.py ingest {d}]&quot;)
-
-
-# ---------- commands ----------
-def cmd_status(a):
-    seqs, done = load_blind(), load_results()
-    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
-    print(f&quot;Mode: {open(MODE).read().strip()} | screened {len(done)}/{len(seqs)} &quot;
-          f&quot;({100 * len(done) / max(1, len(seqs)):.2f}%) | with a repeat array: {pos}&quot;)
-    d = open_wave()
-    if d:
-        print(f&quot;Open wave: {d}&quot;)
-
-
-def cmd_next_wave(a):
-    d = open_wave()
-    if d:
-        print_pending(d)
-        return
-    seqs, done = load_blind(), load_results()
-    pending = [(sid, s) for sid, s in seqs.items() if sid not in done]
-    if not pending:
-        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
-        return
+def pack_chunks(pending, limit=None):
     chunks, cur, cur_aa = [], [], 0
     for sid, s in pending:
         L = parse_tokens(s)[0]
@@ -1751,40 +1962,41 @@ def cmd_next_wave(a):
                     or (any(x[2] &gt; 1200 for x in cur) and len(cur) &gt;= 2) or cur_aa + L &gt; MAX_AA):
             chunks.append(cur)
             cur, cur_aa = [], 0
-            if len(chunks) &gt;= a.chunks:
-                break
+            if limit and len(chunks) &gt;= limit:
+                return chunks
         cur.append((sid, s, L))
         cur_aa += L
         if len(cur) &gt;= cap:
             chunks.append(cur)
             cur, cur_aa = [], 0
-            if len(chunks) &gt;= a.chunks:
-                break
-    if cur and len(chunks) &lt; a.chunks:
+            if limit and len(chunks) &gt;= limit:
+                return chunks
+    if cur and (not limit or len(chunks) &lt; limit):
         chunks.append(cur)
-    d = os.path.join(W, &quot;waves&quot;, f&quot;wave_{len(waves()) + 1:03d}&quot;)
-    os.makedirs(d)
-    reduced = open(MODE).read().strip() == &quot;reduced&quot;
-    man = {&quot;chunks&quot;: []}
-    for i, ch in enumerate(chunks, 1):
+    return chunks
+
+
+def render_prompt(cid, sids, seqs, reduced, cw):
+    os.makedirs(PROMPTS, exist_ok=True)
+    pfile = os.path.join(PROMPTS, f&quot;prompt_{cid:0{cw}d}.txt&quot;)
+    if not os.path.exists(pfile):
         blocks = []
-        for sid, s, L in ch:
+        for sid in sids:
+            s = seqs[sid]
             if reduced:
                 kept, full, _ = parse_tokens(s)
                 blocks.append(f&quot;&gt;{sid} retained_aa={kept} full_length={full}\n{wrap(s)}&quot;)
             else:
                 blocks.append(f&quot;&gt;{sid} length={len(s)}\n{wrap(s)}&quot;)
-        if len(ch) == 1:
+        if len(sids) == 1:
             head = (&quot;Inspect this anonymized protein sequence strictly following your &quot;
                     &quot;system instructions and output a single JSON object:\n\n&quot;)
         else:
-            head = (f&quot;Inspect these {len(ch)} anonymized protein sequences strictly following your &quot;
-                    f&quot;system instructions and output a JSON array of {len(ch)} objects (one per sequence, in order):\n\n&quot;)
-        with open(os.path.join(d, f&quot;prompt_{i:02d}.txt&quot;), &quot;w&quot;) as fh:
+            head = (f&quot;Inspect these {len(sids)} anonymized protein sequences strictly following your &quot;
+                    f&quot;system instructions and output a JSON array of {len(sids)} objects (one per sequence, in order):\n\n&quot;)
+        with open(pfile, &quot;w&quot;) as fh:
             fh.write(head + &quot;\n\n&quot;.join(blocks) + &quot;\n&quot;)
-        man[&quot;chunks&quot;].append({&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]})
-    json.dump(man, open(os.path.join(d, &quot;manifest.json&quot;), &quot;w&quot;), indent=1)
-    print_pending(d)
+    return open(pfile).read()
 
 
 def min_unit(u):
@@ -1792,90 +2004,159 @@ def min_unit(u):
     return min(nums) if nums else 0
 
 
-def cmd_ingest(a):
-    d = a.wave_dir.rstrip(&quot;/&quot;)
-    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
-    cmap = {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in man[&quot;chunks&quot;]}
-    seqs = load_blind()
-    errors = []
-    bp = os.path.join(d, &quot;raw_batch.json&quot;)
-    if os.path.exists(bp):
-        batch = json.load(open(bp))
-        for key, val in batch.items():
-            idx = int(re.findall(r&quot;\d+&quot;, key)[0])
-            if idx not in cmap:
-                errors.append(f&quot;chunk {idx:02d} not in this wave&quot;)
+def ingest_inbox(path, cmap, seqs, done, done_set, inflight_set, cw):
+    batch = json.load(open(path))
+    saved_chunks, saved_copies, errors = 0, 0, []
+    for key, val in batch.items():
+        nums = re.findall(r&quot;\d+&quot;, str(key))
+        if not nums:
+            errors.append(f&quot;bad chunk key {key!r}&quot;)
+            continue
+        idx = int(nums[0])
+        if idx not in cmap:
+            errors.append(f&quot;chunk {idx:0{cw}d} does not exist&quot;)
+            continue
+        if isinstance(val, str):
+            v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, val.strip())
+            try:
+                val = json.loads(v)
+            except Exception as e:
+                errors.append(f&quot;chunk {idx:0{cw}d}: invalid JSON ({e})&quot;)
                 continue
-            if isinstance(val, str):
-                v = val.strip()
-                v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, v)
-                try:
-                    val = json.loads(v)
-                except Exception as e:
-                    errors.append(f&quot;chunk {idx:02d}: invalid JSON ({e})&quot;)
+        items = val if isinstance(val, list) else [val]
+        got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
+        if got != cmap[idx]:
+            errors.append(f&quot;chunk {idx:0{cw}d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
+            continue
+        bad, clean = [], []
+        for rec in items:
+            seq, kept = seqs[rec[&quot;seq_id&quot;]], []
+            for rep in rec.get(&quot;repeats&quot;, []):
+                inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
+                if not inst:
                     continue
-            items = val if isinstance(val, list) else [val]
-            got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
-            if got != cmap[idx]:
-                errors.append(f&quot;chunk {idx:02d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
-                continue
-            bad, clean = [], []
-            for rec in items:
-                seq, kept = seqs[rec[&quot;seq_id&quot;]], []
-                for rep in rec.get(&quot;repeats&quot;, []):
-                    inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
-                    if not inst:
-                        continue
-                    nonaa = [s for s in inst if not AA_RE.match(s)]
-                    if nonaa:
-                        bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
-                        continue
-                    if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
-                        continue  # schema floor: units under 5 aa are dropped
-                    bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in locate(seq, inst) if not m[&quot;verified&quot;]]
-                    kept.append(dict(rep, instances=inst))
-                clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept),
-                                  flags=rec.get(&quot;flags&quot;, []), repeats=kept))
-            if bad:
-                errors.append(f&quot;chunk {idx:02d}: copies not found verbatim in the sequence: {bad}&quot;)
-                continue
-            json.dump(clean, open(os.path.join(d, f&quot;output_{idx:02d}.json&quot;), &quot;w&quot;), indent=1)
-        os.remove(bp)
-    have = {int(re.findall(r&quot;\d+&quot;, os.path.basename(p))[0]) for p in glob.glob(os.path.join(d, &quot;output_*.json&quot;))}
-    missing = sorted(set(cmap) - have)
-    if errors:
-        sys.exit(f&quot;Saved {len(have)}/{len(cmap)} chunks. Fix and re-ingest only these: {errors}&quot;)
-    if missing:
-        print(f&quot;Partial wave: {len(have)}/{len(cmap)} chunks saved. Missing: {missing}&quot;)
-        return
-    done = load_results()
-    n_inst = 0
-    for p in sorted(glob.glob(os.path.join(d, &quot;output_*.json&quot;))):
-        for rec in json.load(open(p)):
-            seq = seqs[rec[&quot;seq_id&quot;]]
-            for rep in rec[&quot;repeats&quot;]:
-                rep[&quot;verified_instances&quot;] = locate(seq, rep[&quot;instances&quot;])
-                n_inst += len(rep[&quot;instances&quot;])
-            rec[&quot;source_wave&quot;] = os.path.basename(d)
+                nonaa = [s for s in inst if not AA_RE.match(s)]
+                if nonaa:
+                    bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
+                    continue
+                if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
+                    continue  # schema floor: units under 5 aa are dropped
+                loc = locate(seq, inst)
+                bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in loc if not m[&quot;verified&quot;]]
+                kept.append(dict(rep, instances=inst, verified_instances=loc))
+            clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept), flags=rec.get(&quot;flags&quot;, []),
+                              repeats=kept, source_chunk=f&quot;chunk_{idx:0{cw}d}&quot;))
+        if bad:
+            errors.append(f&quot;chunk {idx:0{cw}d}: copies not found verbatim in sequence {bad} &quot;
+                          f&quot;(re-read {PROMPTS}/prompt_{idx:0{cw}d}.txt)&quot;)
+            continue
+        for rec in clean:
+            saved_copies += sum(len(rep[&quot;instances&quot;]) for rep in rec[&quot;repeats&quot;])
             done[rec[&quot;seq_id&quot;]] = rec
-    with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
-        for sid in sorted(done):
-            out.write(json.dumps(done[sid]) + &quot;\n&quot;)
-    os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
-    open(os.path.join(d, &quot;COMMITTED&quot;), &quot;w&quot;).close()
-    print(f&quot;Committed {os.path.basename(d)}: {sum(len(v) for v in cmap.values())} sequences, &quot;
-          f&quot;{n_inst} copies verified.&quot;)
-    cmd_status(a)
+        done_set.add(idx)
+        inflight_set.discard(idx)
+        saved_chunks += 1
+    if saved_chunks:
+        with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
+            for sid in sorted(done):
+                out.write(json.dumps(done[sid]) + &quot;\n&quot;)
+        os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
+    os.remove(path)
+    return saved_chunks, saved_copies, errors
+
+
+# ---------- commands ----------
+def cmd_status(a):
+    seqs, done, cmap, st = load_blind(), load_results(), load_chunks(), load_state()
+    mode = open(MODE).read().strip()
+    prompt = &quot;prompts/repeat_analyst_v2_reduced.txt&quot; if mode == &quot;reduced&quot; else &quot;prompts/repeat_analyst_v2.txt&quot;
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    dc, inf = len(st[&quot;done_chunks&quot;]), len(st[&quot;in_flight&quot;])
+    rem = len(cmap) - dc
+    est = (f&quot; | remaining: {rem} chunks (~{(rem + 7) // 8} waves at --slots 8, &quot;
+           f&quot;~{(rem + 15) // 16} at 16, ~{(rem + 23) // 24} at 24)&quot;) if rem else &quot;&quot;
+    print(f&quot;Mode: {mode} ({prompt}) | chunks: {dc}/{len(cmap)} done ({100 * dc / max(1, len(cmap)):.2f}%), &quot;
+          f&quot;{inf} in flight | sequences: {len(done)}/{len(seqs)}, with a repeat array: {pos}{est}&quot;)
+
+
+def cmd_step(a):
+    cmap = load_chunks()
+    total = len(cmap)
+    cw = max(3, len(str(total)))
+    seqs, done, st = load_blind(), load_results(), load_state()
+    done_set = set(st[&quot;done_chunks&quot;])
+    inflight_set = set(st[&quot;in_flight&quot;]) - done_set
+    prev_rep = st.get(&quot;last_reported_done&quot;, 0)
+    saved_chunks, saved_copies, errors = 0, 0, []
+    if os.path.exists(INBOX):
+        saved_chunks, saved_copies, errors = ingest_inbox(
+            INBOX, cmap, seqs, done, done_set, inflight_set, cw)
+    if a.reset_inflight:
+        inflight_set.clear()
+    now_done = len(done_set)
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    wsz = min(total, a.slots if a.slots &gt; 0 else 8)
+    total_waves = max(1, (total + wsz - 1) // wsz)
+    milestones = []
+    for w in range(1, total_waves + 1):
+        s_w, e_w = (w - 1) * wsz, min(total, w * wsz)
+        h_w = s_w + max(1, (e_w - s_w) // 2)
+        if h_w &lt; e_w:
+            milestones.append((h_w, &quot;half&quot;, w))
+        milestones.append((e_w, &quot;full&quot;, w))
+    crossed = [m for m in milestones if prev_rep &lt; m[0] &lt;= now_done]
+    if crossed:
+        _, kind, w = crossed[-1]
+        if kind == &quot;half&quot;:
+            print(f&quot;CHAT_UPDATE: Wave {w}/{total_waves} half complete — &quot;
+                  f&quot;{now_done}/{total} chunks ({100 * now_done / total:.1f}%)&quot;)
+        else:
+            print(f&quot;CHAT_UPDATE: Wave {w}/{total_waves} complete — &quot;
+                  f&quot;{now_done}/{total} chunks ({100 * now_done / total:.1f}%) | &quot;
+                  f&quot;{len(done)}/{len(seqs)} sequences, {pos} with a repeat array&quot;)
+        st[&quot;last_reported_done&quot;] = now_done
+    st[&quot;done_chunks&quot;] = sorted(done_set)
+    st[&quot;in_flight&quot;] = sorted(inflight_set)
+    save_state(st)
+    if errors:
+        sys.exit(f&quot;Committed {saved_chunks} valid chunk(s); fix and write ONLY failed chunk(s) to {INBOX}, &quot;
+                 f&quot;then re-run step: {errors}&quot;)
+    if now_done == total:
+        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
+        return
+    free = max(0, a.slots - len(inflight_set))
+    queued = [cid for cid in sorted(cmap) if cid not in done_set and cid not in inflight_set]
+    to_issue = queued[:free]
+    reduced = open(MODE).read().strip() == &quot;reduced&quot;
+    for cid in to_issue:
+        print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
+        print(render_prompt(cid, cmap[cid], seqs, reduced, cw))
+        inflight_set.add(cid)
+    st[&quot;in_flight&quot;] = sorted(inflight_set)
+    save_state(st)
+    rem_queued = len(queued) - len(to_issue)
+    if to_issue:
+        ids = &quot;, &quot;.join(f&quot;{c:0{cw}d}&quot; for c in to_issue)
+        print(f&quot;[Committed {saved_chunks} chunk(s) ({saved_copies} copies); issued {len(to_issue)} new chunk(s) ({ids}) | &quot;
+              f&quot;done: {now_done}/{total}, active in flight: {len(inflight_set)}/{a.slots}, queued: {rem_queued}. &quot;
+              f&quot;Spawn 1 analyst per newly issued chunk now; as replies arrive, write them to {INBOX} and run: &quot;
+              f&quot;python3 screen.py step --slots {a.slots}]&quot;)
+    else:
+        ids = &quot;, &quot;.join(f&quot;{c:0{cw}d}&quot; for c in sorted(inflight_set))
+        print(f&quot;[Committed {saved_chunks} chunk(s) ({saved_copies} copies); 0 queued chunks left | &quot;
+              f&quot;done: {now_done}/{total}, waiting on {len(inflight_set)} in-flight chunk(s) ({ids})]&quot;)
 
 
 def cmd_export(a):
     key = {r[&quot;seq_id&quot;]: r for r in csv.DictReader(open(KEY), delimiter=&quot;\t&quot;)}
+    seqs = load_blind()
     done = load_results()
     if len(done) &lt; len(key):
         print(f&quot;Warning: only {len(done)}/{len(key)} sequences screened.&quot;)
     prots, arrays, copies = {}, [], []
     seen = {}  # accession -&gt; set of copy starts already reported (window overlaps)
-    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], int(key[s][&quot;offset&quot;]))):
+    first_pos = lambda s: int(key[s][&quot;offset&quot;]) + parse_tokens(seqs[s])[2][0][2]
+    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], first_pos(s))):
         rec, k = done[sid], key[sid]
         acc, off = k[&quot;accession&quot;], int(k[&quot;offset&quot;])
         p = prots.setdefault(acc, dict(accession=acc, full_length=k[&quot;full_length&quot;], n_arrays=0,
@@ -1918,12 +2199,11 @@ def main():
     p = sp.add_parser(&quot;prepare&quot;); p.add_argument(&quot;fasta&quot;); p.add_argument(&quot;--reduce&quot;, action=&quot;store_true&quot;)
     p.add_argument(&quot;--seed&quot;, type=int, default=1)
     sp.add_parser(&quot;status&quot;)
-    p = sp.add_parser(&quot;next-wave&quot;); p.add_argument(&quot;--chunks&quot;, type=int, default=8)
-    p = sp.add_parser(&quot;ingest&quot;); p.add_argument(&quot;wave_dir&quot;)
+    p = sp.add_parser(&quot;step&quot;); p.add_argument(&quot;--slots&quot;, type=int, default=8)
+    p.add_argument(&quot;--reset-inflight&quot;, action=&quot;store_true&quot;)
     sp.add_parser(&quot;export&quot;)
     a = ap.parse_args()
-    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;next-wave&quot;: cmd_next_wave,
-     &quot;ingest&quot;: cmd_ingest, &quot;export&quot;: cmd_export}[a.cmd](a)
+    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;step&quot;: cmd_step, &quot;export&quot;: cmd_export}[a.cmd](a)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -1932,11 +2212,11 @@ if __name__ == &quot;__main__&quot;:
 </pre></div><div class="rkpanel" role="tabpanel" id="rk-p-antigravity" aria-labelledby="rk-t-antigravity" hidden><div class="rkbar"><span>Paste into a new <b>Antigravity</b> session, as run for Gemini Carbon and Neon</span><button type="button" class="rkcopy" data-src="rk-pre-antigravity">Copy</button></div><pre id="rk-pre-antigravity">Set up a blinded protein repeat screen in this folder and run it on the FASTA file I attached.
 
 MODE: full
-(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. Reduced mode needs `pip install metapredict`; if that fails, stop and tell me.)
+(Change to &quot;reduced&quot; to cut each protein to its predicted disordered regions first, as for every species except human on the page. If the input FASTA is already IDR-reduced, `prepare` switches to reduced mode automatically without needing `metapredict`; cutting an unreduced FASTA needs `pip install metapredict` — if that fails, stop and tell me.)
 
 1. Create each file below with exactly the text between its BEGIN and END lines (not the markers).
-2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa file in this folder; if there is none, stop and ask me for one.
-3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced).
+2. Save the attached FASTA here as `input.fasta`. If nothing is attached, use the only .fasta/.fa/.fasta.gz file in this folder; if there is none, stop and ask me for one.
+3. Run `python3 screen.py prepare input.fasta` (add `--reduce` if MODE is reduced), and print the active mode (`screen_work/mode.txt`) and estimated number of waves before starting the loop.
 4. Follow .agents/skills/repeat-screen/SKILL.md until the screen is complete, then give me the export summary.
 
 ===== BEGIN FILE: .agents/skills/repeat-screen/SKILL.md =====
@@ -1948,22 +2228,25 @@ description: &gt;-
 
 # Blinded repeat screen (Antigravity)
 
-Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`) reads only predicted disordered regions with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` shows which.
+Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies within one protein) by reading the sequence, with no tools. Mode is set at `prepare`: `full` reads whole sequences with `prompts/repeat_analyst_v2.txt`; `reduced` (`--reduce`, or automatic when the input FASTA is already IDR-reduced) reads disordered-region sequences (`-{N}-` spacers) with `prompts/repeat_analyst_v2_reduced.txt`. `cat screen_work/mode.txt` (and `screen.py status`) shows which.
 
 ## Rules (do not change)
 1. **The model reads every sequence itself.** Never write or run code (regex, k-mers, alignment, dotplots, periodicity, HMMs, repeat finders) to find, filter or score repeats. `screen.py` only blinds and packs sequences, checks that each quoted copy appears verbatim, maps copies to coordinates, and unblinds at the end.
 2. **Blinding.** Never open `screen_work/.key/`, the input FASTA after `prepare`, or the exported tables while the screen is running. Analysts see only `SEQ_` IDs, lengths and residues.
-3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 3, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the number of chunks per wave (`--chunks`) may change.
+3. **Fixed prompt and chunk size.** Every chunk is read with the analyst prompt named in Loop step 2, unedited. Chunks hold at most 4 sequences and 2,600 aa; `screen.py` sets this. Only the active concurrency pool size (`--slots`) may change.
 4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
 5. **One folder per run.** Use a new, empty folder for each model or proteome.
 
-## Loop
-1. `python3 screen.py status`
-2. `python3 screen.py next-wave --chunks 8` prints each pending chunk between `=== CHUNK XX ===` lines (it resumes an unfinished wave if there is one). Raise `--chunks` to 16 or 24 if rate limits allow.
-3. Send each chunk&#x27;s text (everything after its `=== CHUNK XX ===` line, up to the next one) to its own analyst, all in parallel. Once per conversation, call `define_subagent` with `Name: &quot;repeat-analyst&quot;`, `EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`, and the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its system prompt. Then invoke one `repeat-analyst` per chunk in parallel with `Model: &#x27;inherit&#x27;` and the chunk text as `Prompt`. Run commands with `BypassSandbox: false`.
-4. Collect the replies into one JSON object keyed by two-digit chunk number, `{&quot;01&quot;: [...], &quot;02&quot;: [...]}`, and write it to `screen_work/waves/wave_NNN/raw_batch.json`. Keep every reply that came back, even if some analysts failed.
-5. `python3 screen.py ingest screen_work/waves/wave_NNN`. Chunks that pass are saved. If a quoted copy is not found verbatim, re-read that chunk&#x27;s `prompt_XX.txt` by eye (no code), correct the copy in a new `raw_batch.json` holding only that chunk, and ingest again. A wave commits when all its chunks pass.
-6. Repeat until `status` reports 100.00%, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+## Rolling Pool Loop (continuous concurrency — never drain down to stragglers)
+1. Choose a target concurrency `K` (`--slots 8` default; raise to `16` or `24` if rate limits allow). Run `python3 screen.py status` and print a single startup line in chat with the active mode (`screen_work/mode.txt`), total sequences/chunks, and estimated number of waves for `--slots K`.
+2. Run `python3 screen.py step --slots K` to fill all `K` slots (pass `--reset-inflight` only when resuming a fresh session with no live analysts). Send each newly printed chunk (everything after its `=== CHUNK XXX ===` line, up to the next marker) to its own isolated analyst immediately. Once per conversation, call `define_subagent` with `Name: &quot;repeat-analyst&quot;`, `EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`, and the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its system prompt. Invoke one `repeat-analyst` per newly issued chunk in parallel (`Model: &#x27;inherit&#x27;`, chunk text as `Prompt`). Whenever analysts return, clean up ONLY those finished subagents via `manage_subagents(Action=&#x27;kill&#x27;, ConversationIds=[...])` (never `kill_all` while others are still running), flush to `screen_work/inbox.json`, run `step --slots K` (`BypassSandbox: false`), and immediately invoke replacements.
+3. **Continuous top-up as analysts finish:** Whenever one or more analysts return, do **NOT** wait for all `K` in-flight analysts to finish:
+   - Write ONLY the newly returned replies into `screen_work/inbox.json` keyed by chunk number (`{&quot;001&quot;: [...], &quot;004&quot;: [...]}`), keeping every valid reply even if another analyst failed.
+   - Immediately run `python3 screen.py step --slots K`, which commits those chunks and prints replacement chunks to bring active analysts right back up to `K`, and spawn one new analyst per newly printed chunk in the same turn.
+   - If `step` reports a verbatim-substring error on a chunk, re-read that chunk&#x27;s `screen_work/prompts/prompt_XXX.txt` by eye (no code), write ONLY that corrected chunk to `screen_work/inbox.json`, and re-run `python3 screen.py step --slots K`.
+   - If you hit a rate limit (`429`), save completed replies and release unfinished slots via `python3 screen.py step --slots 0 --reset-inflight`, wait for quota reset, then resume with `python3 screen.py step --slots K`.
+4. **Quiet chat progress:** Never print per-chunk return updates (such as `Wave 001: 6/24 chunks returned`). Only print a progress line in the main chat when `screen.py step` emits a `CHAT_UPDATE:` line (strictly at **half-complete** and **full-complete** wave milestones); stay silent in chat on all other turns.
+5. Repeat until `step` prints `Screen complete (100.00%)`, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
 ===== END FILE: .agents/skills/repeat-screen/SKILL.md =====
 
 ===== BEGIN FILE: prompts/repeat_analyst_v2.txt =====
@@ -2110,30 +2393,36 @@ This script never looks for repeats. It blinds and packs sequences, checks that 
 copy the model quotes is a verbatim substring, maps copies to 1-based coordinates,
 and unblinds at the end. All repeat calls come from the model reading the sequence.
 
-  python3 screen.py prepare INPUT.fasta [--reduce]   # blind (optionally cut to disordered regions)
-  python3 screen.py status
-  python3 screen.py next-wave [--chunks 8]           # print the next prompts (=== CHUNK XX ===)
-  python3 screen.py ingest screen_work/waves/wave_001  # verify raw_batch.json and commit
-  python3 screen.py export                           # unblinded tables, after the screen is done
+  python3 screen.py prepare INPUT.fasta [--reduce]        # blind &amp; pack chunks (auto-detects pre-reduced FASTA)
+  python3 screen.py status                                # progress &amp; remaining wave estimate
+  python3 screen.py step [--slots 8] [--reset-inflight]   # commit screen_work/inbox.json &amp; top up free slots
+  python3 screen.py export                                # unblinded tables, after the screen is done
 &quot;&quot;&quot;
-import argparse, csv, glob, json, os, random, re, sys
+import argparse, csv, gzip, json, os, random, re, sys
 
 W = &quot;screen_work&quot;
 KEY = os.path.join(W, &quot;.key&quot;, &quot;key.tsv&quot;)          # never shown to analysts
 BLIND = os.path.join(W, &quot;blinded.tsv&quot;)
+CHUNKS = os.path.join(W, &quot;chunks.json&quot;)
+STATE = os.path.join(W, &quot;state.json&quot;)
+INBOX = os.path.join(W, &quot;inbox.json&quot;)
+PROMPTS = os.path.join(W, &quot;prompts&quot;)
 RESULTS = os.path.join(W, &quot;results.jsonl&quot;)
 MODE = os.path.join(W, &quot;mode.txt&quot;)
 SEG_RE = re.compile(r&quot;-\{(\d+)\}-|([A-Z]+)&quot;)
 UNIT_RE = re.compile(r&quot;-\{\d+\}-|[A-Z]&quot;)
 AA_RE = re.compile(r&quot;^[A-Z]+$&quot;)
+SPACER_RE = re.compile(r&quot;-\{\d+\}-&quot;)
+RED_HDR_RE = re.compile(r&quot;\|\s*reduced\b|\bspacer=(token|xrun)\b&quot;)
 MAX_PER_CHUNK, MAX_AA = 4, 2600
 WINDOW, OVERLAP, WINDOW_ABOVE = 3000, 500, 5000
 
 
 # ---------- input ----------
 def read_fasta(path):
+    opener = gzip.open if path.endswith(&quot;.gz&quot;) else open
     recs, hdr, buf = [], None, []
-    with open(path) as fh:
+    with opener(path, &quot;rt&quot;) as fh:
         for line in fh:
             line = line.strip()
             if line.startswith(&quot;&gt;&quot;):
@@ -2144,13 +2433,30 @@ def read_fasta(path):
                 buf.append(line)
     if hdr is not None:
         recs.append((hdr, &quot;&quot;.join(buf)))
-    out = []
-    for hdr, seq in recs:
-        seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, seq).upper()
-        acc = hdr.split(&quot;|&quot;)[1] if hdr.count(&quot;|&quot;) &gt;= 2 else hdr.split()[0]
-        if seq:
-            out.append((acc, hdr, seq))
-    return out
+    return recs
+
+
+def accession_of(hdr):
+    core = hdr.split(&quot; | &quot;)[0]
+    return core.split(&quot;|&quot;)[1] if core.count(&quot;|&quot;) &gt;= 2 else core.split()[0]
+
+
+def parse_tokens(seq):
+    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
+    full, kept, segs, pos = 1, 0, [], 0
+    for m in SEG_RE.finditer(seq):
+        if m.start() != pos:
+            raise ValueError(f&quot;bad characters at {pos}&quot;)
+        pos = m.end()
+        if m.group(1):
+            full += int(m.group(1))
+        else:
+            segs.append((m.start(), m.end(), full))
+            full += len(m.group(2))
+            kept += len(m.group(2))
+    if pos != len(seq):
+        raise ValueError(f&quot;bad characters at {pos}&quot;)
+    return kept, full - 1, segs
 
 
 def idr_segments(seq, min_idr=30, flank=25):
@@ -2168,63 +2474,166 @@ def idr_segments(seq, min_idr=30, flank=25):
     return merged
 
 
-def reduce_record(seq, segs):
+def encode_segments(frags, full_len):
     parts, prev = [], 0
-    if segs[0][0] &gt; 1:
-        parts.append(f&quot;-{{{segs[0][0] - 1}}}-&quot;)
-    for s, e in segs:
+    if frags[0][0] &gt; 1:
+        parts.append(f&quot;-{{{frags[0][0] - 1}}}-&quot;)
+    for s, frag in frags:
         if prev:
             parts.append(f&quot;-{{{s - prev - 1}}}-&quot;)
-        parts.append(seq[s - 1:e])
-        prev = e
-    if prev &lt; len(seq):
-        parts.append(f&quot;-{{{len(seq) - prev}}}-&quot;)
+        parts.append(frag)
+        prev = s + len(frag) - 1
+    if prev &lt; full_len:
+        parts.append(f&quot;-{{{full_len - prev}}}-&quot;)
     return &quot;&quot;.join(parts)
+
+
+def reduce_record(seq, segs):
+    return encode_segments([(s, seq[s - 1:e]) for s, e in segs], len(seq))
+
+
+def window_reduced(seq):
+    kept, full_len, segs = parse_tokens(seq)
+    if kept &lt;= WINDOW_ABOVE:
+        return [seq]
+    out, start = [], 0
+    while True:
+        end = min(kept, start + WINDOW)
+        frags, cur = [], 0
+        for rs, re_, fs in segs:
+            L = re_ - rs
+            a, b = max(cur, start), min(cur + L, end)
+            if a &lt; b:
+                frags.append((fs + (a - cur), seq[rs + (a - cur):rs + (b - cur)]))
+            cur += L
+        out.append(encode_segments(frags, full_len))
+        if start + WINDOW &gt;= kept:
+            break
+        start += WINDOW - OVERLAP
+    return out
+
+
+def normalize_pre_reduced(acc, hdr, raw_seq):
+    seq = re.sub(r&quot;\s+&quot;, &quot;&quot;, raw_seq).upper().rstrip(&quot;*&quot;)
+    if not seq:
+        return None, 0
+    fl_m = re.search(r&quot;\bfull_length=(\d+)&quot;, hdr)
+    sg_m = re.search(r&quot;\bsegs=([0-9,-]+)&quot;, hdr)
+    if sg_m and not seq.startswith(&quot;-{&quot;):
+        s1 = int(sg_m.group(1).split(&quot;,&quot;)[0].split(&quot;-&quot;)[0])
+        if s1 &gt; 1:
+            seq = f&quot;-{{{s1 - 1}}}-&quot; + seq
+    kept, full_len, segs = parse_tokens(seq)
+    if fl_m and full_len &lt; int(fl_m.group(1)) and not seq.endswith(&quot;}-&quot;):
+        seq = seq + f&quot;-{{{int(fl_m.group(1)) - full_len}}}-&quot;
+        kept, full_len, segs = parse_tokens(seq)
+    if kept == 0:
+        return None, full_len
+    if fl_m and full_len != int(fl_m.group(1)):
+        sys.exit(f&quot;{acc}: token full_length {full_len} != header full_length {fl_m.group(1)}&quot;)
+    if sg_m:
+        tok_segs = &quot;,&quot;.join(f&quot;{fs}-{fs + (re_ - rs) - 1}&quot; for rs, re_, fs in segs)
+        if tok_segs != sg_m.group(1):
+            sys.exit(f&quot;{acc}: token segs {tok_segs} != header segs {sg_m.group(1)}&quot;)
+    return seq, full_len
 
 
 def cmd_prepare(a):
     if os.path.exists(BLIND):
         sys.exit(f&quot;{BLIND} already exists; this folder already holds a screen.&quot;)
-    recs = read_fasta(a.fasta)
-    items, skipped = [], 0
-    for acc, hdr, seq in recs:
-        if a.reduce:
-            segs = idr_segments(seq)
-            if not segs:
+    raw = read_fasta(a.fasta)
+    if not raw:
+        sys.exit(f&quot;No FASTA records found in {a.fasta}.&quot;)
+    if any(re.search(r&quot;\bspacer=xrun\b&quot;, h) for h, _ in raw):
+        sys.exit(&quot;Input FASTA uses spacer=xrun; rebuild with --spacer token so -{N}- gap lengths are preserved.&quot;)
+    pre_reduced = any(SPACER_RE.search(s) or RED_HDR_RE.search(h) for h, s in raw)
+    reduced = a.reduce or pre_reduced
+    items, n_in, skipped = [], 0, 0
+    for hdr, raw_seq in raw:
+        if not raw_seq.strip():
+            continue
+        acc = accession_of(hdr)
+        if pre_reduced:
+            n_in += 1
+            try:
+                rseq, fl = normalize_pre_reduced(acc, hdr, raw_seq)
+            except ValueError as e:
+                sys.exit(f&quot;{acc}: invalid pre-reduced sequence ({e})&quot;)
+            if rseq is None:
                 skipped += 1
                 continue
-            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=reduce_record(seq, segs)))
-        elif len(seq) &gt; WINDOW_ABOVE:
-            start = 0
-            while True:
-                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
-                if start + WINDOW &gt;= len(seq):
-                    break
-                start += WINDOW - OVERLAP
+            for wseq in window_reduced(rseq):
+                items.append(dict(acc=acc, header=hdr, full_length=fl, offset=0, seq=wseq))
         else:
-            items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
+            seq = re.sub(r&quot;[^A-Za-z]&quot;, &quot;&quot;, raw_seq).upper()
+            if not seq:
+                continue
+            n_in += 1
+            if a.reduce:
+                segs = idr_segments(seq)
+                if not segs:
+                    skipped += 1
+                    continue
+                for wseq in window_reduced(reduce_record(seq, segs)):
+                    items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=wseq))
+            elif len(seq) &gt; WINDOW_ABOVE:
+                start = 0
+                while True:
+                    items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=start, seq=seq[start:start + WINDOW]))
+                    if start + WINDOW &gt;= len(seq):
+                        break
+                    start += WINDOW - OVERLAP
+            else:
+                items.append(dict(acc=acc, header=hdr, full_length=len(seq), offset=0, seq=seq))
     random.Random(a.seed).shuffle(items)
     width = max(5, len(str(len(items))))
     os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    sids_seqs = []
     with open(BLIND, &quot;w&quot;) as b, open(KEY, &quot;w&quot;) as k:
         b.write(&quot;seq_id\tsequence\n&quot;)
         k.write(&quot;seq_id\taccession\tfull_length\toffset\theader\n&quot;)
         for i, it in enumerate(items, 1):
             sid = f&quot;SEQ_{i:0{width}d}&quot;
+            sids_seqs.append((sid, it[&quot;seq&quot;]))
             b.write(f&quot;{sid}\t{it[&#x27;seq&#x27;]}\n&quot;)
             k.write(f&quot;{sid}\t{it[&#x27;acc&#x27;]}\t{it[&#x27;full_length&#x27;]}\t{it[&#x27;offset&#x27;]}\t{it[&#x27;header&#x27;]}\n&quot;)
+    packed = pack_chunks(sids_seqs)
+    json.dump([{&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]} for i, ch in enumerate(packed, 1)],
+              open(CHUNKS, &quot;w&quot;), indent=1)
+    save_state({&quot;done_chunks&quot;: [], &quot;in_flight&quot;: [], &quot;last_reported_done&quot;: 0})
     with open(MODE, &quot;w&quot;) as m:
-        m.write(&quot;reduced\n&quot; if a.reduce else &quot;full\n&quot;)
-    print(f&quot;{len(recs)} proteins read; {len(items)} blinded sequences written&quot;
-          + (f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot; if a.reduce else &quot;&quot;)
-          + f&quot;. Mode: {&#x27;reduced&#x27; if a.reduce else &#x27;full&#x27;}. Analyst prompt: &quot;
-          + (&quot;prompts/repeat_analyst_v2_reduced.txt&quot; if a.reduce else &quot;prompts/repeat_analyst_v2.txt&quot;))
+        m.write(&quot;reduced\n&quot; if reduced else &quot;full\n&quot;)
+    note = &quot;&quot;
+    if pre_reduced:
+        note = &quot; (pre-reduced FASTA detected; running in reduced mode)&quot; + (f&quot;; {skipped} empty skipped&quot; if skipped else &quot;&quot;)
+    elif a.reduce:
+        note = f&quot;; {skipped} proteins with no disordered region &gt;=30 aa skipped&quot;
+    prompt = &quot;prompts/repeat_analyst_v2_reduced.txt&quot; if reduced else &quot;prompts/repeat_analyst_v2.txt&quot;
+    n_chunks = len(packed)
+    w8, w16, w24 = (n_chunks + 7) // 8, (n_chunks + 15) // 16, (n_chunks + 23) // 24
+    print(f&quot;{n_in} proteins read; {len(items)} blinded sequences written{note}. &quot;
+          f&quot;Mode: {&#x27;reduced&#x27; if reduced else &#x27;full&#x27;}. Analyst prompt: {prompt}\n&quot;
+          f&quot;Total chunks: {n_chunks} | Estimated waves: {w8} (--slots 8), {w16} (--slots 16), {w24} (--slots 24)&quot;)
 
 
 # ---------- shared ----------
 def load_blind():
     with open(BLIND) as fh:
         return {r[&quot;seq_id&quot;]: r[&quot;sequence&quot;] for r in csv.DictReader(fh, delimiter=&quot;\t&quot;)}
+
+
+def load_chunks():
+    return {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in json.load(open(CHUNKS))}
+
+
+def load_state():
+    return json.load(open(STATE))
+
+
+def save_state(st):
+    with open(STATE + &quot;.tmp&quot;, &quot;w&quot;) as fh:
+        json.dump(st, fh, indent=1)
+    os.replace(STATE + &quot;.tmp&quot;, STATE)
 
 
 def load_results():
@@ -2236,22 +2645,6 @@ def load_results():
                     r = json.loads(line)
                     done[r[&quot;seq_id&quot;]] = r
     return done
-
-
-def parse_tokens(seq):
-    &quot;&quot;&quot;-&gt; (retained_aa, full_length, [(raw_start0, raw_end0, full_start1)])&quot;&quot;&quot;
-    full, kept, segs, pos = 1, 0, [], 0
-    for m in SEG_RE.finditer(seq):
-        if m.start() != pos:
-            raise ValueError(f&quot;bad characters at {pos}&quot;)
-        pos = m.end()
-        if m.group(1):
-            full += int(m.group(1))
-        else:
-            segs.append((m.start(), m.end(), full))
-            full += len(m.group(2))
-            kept += len(m.group(2))
-    return kept, full - 1, segs
 
 
 def locate(seq, instances):
@@ -2284,49 +2677,7 @@ def wrap(seq, width=60):
     return &quot;\n&quot;.join(lines + [cur] if cur else lines)
 
 
-def waves():
-    return sorted(glob.glob(os.path.join(W, &quot;waves&quot;, &quot;wave_*&quot;)))
-
-
-def open_wave():
-    for d in waves():
-        if not os.path.exists(os.path.join(d, &quot;COMMITTED&quot;)):
-            return d
-    return None
-
-
-def print_pending(d):
-    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
-    n = 0
-    for ch in man[&quot;chunks&quot;]:
-        if not os.path.exists(os.path.join(d, f&quot;output_{ch[&#x27;chunk&#x27;]:02d}.json&quot;)):
-            print(f&quot;=== CHUNK {ch[&#x27;chunk&#x27;]:02d} ===&quot;)
-            print(open(os.path.join(d, f&quot;prompt_{ch[&#x27;chunk&#x27;]:02d}.txt&quot;)).read())
-            n += 1
-    print(f&quot;[{n} pending chunk(s) in {d}; save answers to {d}/raw_batch.json, then run: python3 screen.py ingest {d}]&quot;)
-
-
-# ---------- commands ----------
-def cmd_status(a):
-    seqs, done = load_blind(), load_results()
-    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
-    print(f&quot;Mode: {open(MODE).read().strip()} | screened {len(done)}/{len(seqs)} &quot;
-          f&quot;({100 * len(done) / max(1, len(seqs)):.2f}%) | with a repeat array: {pos}&quot;)
-    d = open_wave()
-    if d:
-        print(f&quot;Open wave: {d}&quot;)
-
-
-def cmd_next_wave(a):
-    d = open_wave()
-    if d:
-        print_pending(d)
-        return
-    seqs, done = load_blind(), load_results()
-    pending = [(sid, s) for sid, s in seqs.items() if sid not in done]
-    if not pending:
-        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
-        return
+def pack_chunks(pending, limit=None):
     chunks, cur, cur_aa = [], [], 0
     for sid, s in pending:
         L = parse_tokens(s)[0]
@@ -2335,40 +2686,41 @@ def cmd_next_wave(a):
                     or (any(x[2] &gt; 1200 for x in cur) and len(cur) &gt;= 2) or cur_aa + L &gt; MAX_AA):
             chunks.append(cur)
             cur, cur_aa = [], 0
-            if len(chunks) &gt;= a.chunks:
-                break
+            if limit and len(chunks) &gt;= limit:
+                return chunks
         cur.append((sid, s, L))
         cur_aa += L
         if len(cur) &gt;= cap:
             chunks.append(cur)
             cur, cur_aa = [], 0
-            if len(chunks) &gt;= a.chunks:
-                break
-    if cur and len(chunks) &lt; a.chunks:
+            if limit and len(chunks) &gt;= limit:
+                return chunks
+    if cur and (not limit or len(chunks) &lt; limit):
         chunks.append(cur)
-    d = os.path.join(W, &quot;waves&quot;, f&quot;wave_{len(waves()) + 1:03d}&quot;)
-    os.makedirs(d)
-    reduced = open(MODE).read().strip() == &quot;reduced&quot;
-    man = {&quot;chunks&quot;: []}
-    for i, ch in enumerate(chunks, 1):
+    return chunks
+
+
+def render_prompt(cid, sids, seqs, reduced, cw):
+    os.makedirs(PROMPTS, exist_ok=True)
+    pfile = os.path.join(PROMPTS, f&quot;prompt_{cid:0{cw}d}.txt&quot;)
+    if not os.path.exists(pfile):
         blocks = []
-        for sid, s, L in ch:
+        for sid in sids:
+            s = seqs[sid]
             if reduced:
                 kept, full, _ = parse_tokens(s)
                 blocks.append(f&quot;&gt;{sid} retained_aa={kept} full_length={full}\n{wrap(s)}&quot;)
             else:
                 blocks.append(f&quot;&gt;{sid} length={len(s)}\n{wrap(s)}&quot;)
-        if len(ch) == 1:
+        if len(sids) == 1:
             head = (&quot;Inspect this anonymized protein sequence strictly following your &quot;
                     &quot;system instructions and output a single JSON object:\n\n&quot;)
         else:
-            head = (f&quot;Inspect these {len(ch)} anonymized protein sequences strictly following your &quot;
-                    f&quot;system instructions and output a JSON array of {len(ch)} objects (one per sequence, in order):\n\n&quot;)
-        with open(os.path.join(d, f&quot;prompt_{i:02d}.txt&quot;), &quot;w&quot;) as fh:
+            head = (f&quot;Inspect these {len(sids)} anonymized protein sequences strictly following your &quot;
+                    f&quot;system instructions and output a JSON array of {len(sids)} objects (one per sequence, in order):\n\n&quot;)
+        with open(pfile, &quot;w&quot;) as fh:
             fh.write(head + &quot;\n\n&quot;.join(blocks) + &quot;\n&quot;)
-        man[&quot;chunks&quot;].append({&quot;chunk&quot;: i, &quot;seq_ids&quot;: [x[0] for x in ch]})
-    json.dump(man, open(os.path.join(d, &quot;manifest.json&quot;), &quot;w&quot;), indent=1)
-    print_pending(d)
+    return open(pfile).read()
 
 
 def min_unit(u):
@@ -2376,90 +2728,159 @@ def min_unit(u):
     return min(nums) if nums else 0
 
 
-def cmd_ingest(a):
-    d = a.wave_dir.rstrip(&quot;/&quot;)
-    man = json.load(open(os.path.join(d, &quot;manifest.json&quot;)))
-    cmap = {c[&quot;chunk&quot;]: c[&quot;seq_ids&quot;] for c in man[&quot;chunks&quot;]}
-    seqs = load_blind()
-    errors = []
-    bp = os.path.join(d, &quot;raw_batch.json&quot;)
-    if os.path.exists(bp):
-        batch = json.load(open(bp))
-        for key, val in batch.items():
-            idx = int(re.findall(r&quot;\d+&quot;, key)[0])
-            if idx not in cmap:
-                errors.append(f&quot;chunk {idx:02d} not in this wave&quot;)
+def ingest_inbox(path, cmap, seqs, done, done_set, inflight_set, cw):
+    batch = json.load(open(path))
+    saved_chunks, saved_copies, errors = 0, 0, []
+    for key, val in batch.items():
+        nums = re.findall(r&quot;\d+&quot;, str(key))
+        if not nums:
+            errors.append(f&quot;bad chunk key {key!r}&quot;)
+            continue
+        idx = int(nums[0])
+        if idx not in cmap:
+            errors.append(f&quot;chunk {idx:0{cw}d} does not exist&quot;)
+            continue
+        if isinstance(val, str):
+            v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, val.strip())
+            try:
+                val = json.loads(v)
+            except Exception as e:
+                errors.append(f&quot;chunk {idx:0{cw}d}: invalid JSON ({e})&quot;)
                 continue
-            if isinstance(val, str):
-                v = val.strip()
-                v = re.sub(r&quot;^```(?:json)?\s*|\s*```$&quot;, &quot;&quot;, v)
-                try:
-                    val = json.loads(v)
-                except Exception as e:
-                    errors.append(f&quot;chunk {idx:02d}: invalid JSON ({e})&quot;)
+        items = val if isinstance(val, list) else [val]
+        got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
+        if got != cmap[idx]:
+            errors.append(f&quot;chunk {idx:0{cw}d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
+            continue
+        bad, clean = [], []
+        for rec in items:
+            seq, kept = seqs[rec[&quot;seq_id&quot;]], []
+            for rep in rec.get(&quot;repeats&quot;, []):
+                inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
+                if not inst:
                     continue
-            items = val if isinstance(val, list) else [val]
-            got = [r.get(&quot;seq_id&quot;) for r in items if isinstance(r, dict)]
-            if got != cmap[idx]:
-                errors.append(f&quot;chunk {idx:02d}: expected seq_ids {cmap[idx]}, got {got}&quot;)
-                continue
-            bad, clean = [], []
-            for rec in items:
-                seq, kept = seqs[rec[&quot;seq_id&quot;]], []
-                for rep in rec.get(&quot;repeats&quot;, []):
-                    inst = [s.strip().upper() for s in rep.get(&quot;instances&quot;, []) if s.strip()]
-                    if not inst:
-                        continue
-                    nonaa = [s for s in inst if not AA_RE.match(s)]
-                    if nonaa:
-                        bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
-                        continue
-                    if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
-                        continue  # schema floor: units under 5 aa are dropped
-                    bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in locate(seq, inst) if not m[&quot;verified&quot;]]
-                    kept.append(dict(rep, instances=inst))
-                clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept),
-                                  flags=rec.get(&quot;flags&quot;, []), repeats=kept))
-            if bad:
-                errors.append(f&quot;chunk {idx:02d}: copies not found verbatim in the sequence: {bad}&quot;)
-                continue
-            json.dump(clean, open(os.path.join(d, f&quot;output_{idx:02d}.json&quot;), &quot;w&quot;), indent=1)
-        os.remove(bp)
-    have = {int(re.findall(r&quot;\d+&quot;, os.path.basename(p))[0]) for p in glob.glob(os.path.join(d, &quot;output_*.json&quot;))}
-    missing = sorted(set(cmap) - have)
-    if errors:
-        sys.exit(f&quot;Saved {len(have)}/{len(cmap)} chunks. Fix and re-ingest only these: {errors}&quot;)
-    if missing:
-        print(f&quot;Partial wave: {len(have)}/{len(cmap)} chunks saved. Missing: {missing}&quot;)
-        return
-    done = load_results()
-    n_inst = 0
-    for p in sorted(glob.glob(os.path.join(d, &quot;output_*.json&quot;))):
-        for rec in json.load(open(p)):
-            seq = seqs[rec[&quot;seq_id&quot;]]
-            for rep in rec[&quot;repeats&quot;]:
-                rep[&quot;verified_instances&quot;] = locate(seq, rep[&quot;instances&quot;])
-                n_inst += len(rep[&quot;instances&quot;])
-            rec[&quot;source_wave&quot;] = os.path.basename(d)
+                nonaa = [s for s in inst if not AA_RE.match(s)]
+                if nonaa:
+                    bad += [(rec[&quot;seq_id&quot;], s) for s in nonaa]
+                    continue
+                if min_unit(rep.get(&quot;unit_length&quot;, 0)) &lt; 5 or min(map(len, inst)) &lt; 5:
+                    continue  # schema floor: units under 5 aa are dropped
+                loc = locate(seq, inst)
+                bad += [(rec[&quot;seq_id&quot;], m[&quot;subsequence&quot;]) for m in loc if not m[&quot;verified&quot;]]
+                kept.append(dict(rep, instances=inst, verified_instances=loc))
+            clean.append(dict(seq_id=rec[&quot;seq_id&quot;], has_repeat=bool(kept), flags=rec.get(&quot;flags&quot;, []),
+                              repeats=kept, source_chunk=f&quot;chunk_{idx:0{cw}d}&quot;))
+        if bad:
+            errors.append(f&quot;chunk {idx:0{cw}d}: copies not found verbatim in sequence {bad} &quot;
+                          f&quot;(re-read {PROMPTS}/prompt_{idx:0{cw}d}.txt)&quot;)
+            continue
+        for rec in clean:
+            saved_copies += sum(len(rep[&quot;instances&quot;]) for rep in rec[&quot;repeats&quot;])
             done[rec[&quot;seq_id&quot;]] = rec
-    with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
-        for sid in sorted(done):
-            out.write(json.dumps(done[sid]) + &quot;\n&quot;)
-    os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
-    open(os.path.join(d, &quot;COMMITTED&quot;), &quot;w&quot;).close()
-    print(f&quot;Committed {os.path.basename(d)}: {sum(len(v) for v in cmap.values())} sequences, &quot;
-          f&quot;{n_inst} copies verified.&quot;)
-    cmd_status(a)
+        done_set.add(idx)
+        inflight_set.discard(idx)
+        saved_chunks += 1
+    if saved_chunks:
+        with open(RESULTS + &quot;.tmp&quot;, &quot;w&quot;) as out:
+            for sid in sorted(done):
+                out.write(json.dumps(done[sid]) + &quot;\n&quot;)
+        os.replace(RESULTS + &quot;.tmp&quot;, RESULTS)
+    os.remove(path)
+    return saved_chunks, saved_copies, errors
+
+
+# ---------- commands ----------
+def cmd_status(a):
+    seqs, done, cmap, st = load_blind(), load_results(), load_chunks(), load_state()
+    mode = open(MODE).read().strip()
+    prompt = &quot;prompts/repeat_analyst_v2_reduced.txt&quot; if mode == &quot;reduced&quot; else &quot;prompts/repeat_analyst_v2.txt&quot;
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    dc, inf = len(st[&quot;done_chunks&quot;]), len(st[&quot;in_flight&quot;])
+    rem = len(cmap) - dc
+    est = (f&quot; | remaining: {rem} chunks (~{(rem + 7) // 8} waves at --slots 8, &quot;
+           f&quot;~{(rem + 15) // 16} at 16, ~{(rem + 23) // 24} at 24)&quot;) if rem else &quot;&quot;
+    print(f&quot;Mode: {mode} ({prompt}) | chunks: {dc}/{len(cmap)} done ({100 * dc / max(1, len(cmap)):.2f}%), &quot;
+          f&quot;{inf} in flight | sequences: {len(done)}/{len(seqs)}, with a repeat array: {pos}{est}&quot;)
+
+
+def cmd_step(a):
+    cmap = load_chunks()
+    total = len(cmap)
+    cw = max(3, len(str(total)))
+    seqs, done, st = load_blind(), load_results(), load_state()
+    done_set = set(st[&quot;done_chunks&quot;])
+    inflight_set = set(st[&quot;in_flight&quot;]) - done_set
+    prev_rep = st.get(&quot;last_reported_done&quot;, 0)
+    saved_chunks, saved_copies, errors = 0, 0, []
+    if os.path.exists(INBOX):
+        saved_chunks, saved_copies, errors = ingest_inbox(
+            INBOX, cmap, seqs, done, done_set, inflight_set, cw)
+    if a.reset_inflight:
+        inflight_set.clear()
+    now_done = len(done_set)
+    pos = sum(1 for r in done.values() if r[&quot;has_repeat&quot;])
+    wsz = min(total, a.slots if a.slots &gt; 0 else 8)
+    total_waves = max(1, (total + wsz - 1) // wsz)
+    milestones = []
+    for w in range(1, total_waves + 1):
+        s_w, e_w = (w - 1) * wsz, min(total, w * wsz)
+        h_w = s_w + max(1, (e_w - s_w) // 2)
+        if h_w &lt; e_w:
+            milestones.append((h_w, &quot;half&quot;, w))
+        milestones.append((e_w, &quot;full&quot;, w))
+    crossed = [m for m in milestones if prev_rep &lt; m[0] &lt;= now_done]
+    if crossed:
+        _, kind, w = crossed[-1]
+        if kind == &quot;half&quot;:
+            print(f&quot;CHAT_UPDATE: Wave {w}/{total_waves} half complete — &quot;
+                  f&quot;{now_done}/{total} chunks ({100 * now_done / total:.1f}%)&quot;)
+        else:
+            print(f&quot;CHAT_UPDATE: Wave {w}/{total_waves} complete — &quot;
+                  f&quot;{now_done}/{total} chunks ({100 * now_done / total:.1f}%) | &quot;
+                  f&quot;{len(done)}/{len(seqs)} sequences, {pos} with a repeat array&quot;)
+        st[&quot;last_reported_done&quot;] = now_done
+    st[&quot;done_chunks&quot;] = sorted(done_set)
+    st[&quot;in_flight&quot;] = sorted(inflight_set)
+    save_state(st)
+    if errors:
+        sys.exit(f&quot;Committed {saved_chunks} valid chunk(s); fix and write ONLY failed chunk(s) to {INBOX}, &quot;
+                 f&quot;then re-run step: {errors}&quot;)
+    if now_done == total:
+        print(&quot;Screen complete (100.00%). Run: python3 screen.py export&quot;)
+        return
+    free = max(0, a.slots - len(inflight_set))
+    queued = [cid for cid in sorted(cmap) if cid not in done_set and cid not in inflight_set]
+    to_issue = queued[:free]
+    reduced = open(MODE).read().strip() == &quot;reduced&quot;
+    for cid in to_issue:
+        print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
+        print(render_prompt(cid, cmap[cid], seqs, reduced, cw))
+        inflight_set.add(cid)
+    st[&quot;in_flight&quot;] = sorted(inflight_set)
+    save_state(st)
+    rem_queued = len(queued) - len(to_issue)
+    if to_issue:
+        ids = &quot;, &quot;.join(f&quot;{c:0{cw}d}&quot; for c in to_issue)
+        print(f&quot;[Committed {saved_chunks} chunk(s) ({saved_copies} copies); issued {len(to_issue)} new chunk(s) ({ids}) | &quot;
+              f&quot;done: {now_done}/{total}, active in flight: {len(inflight_set)}/{a.slots}, queued: {rem_queued}. &quot;
+              f&quot;Spawn 1 analyst per newly issued chunk now; as replies arrive, write them to {INBOX} and run: &quot;
+              f&quot;python3 screen.py step --slots {a.slots}]&quot;)
+    else:
+        ids = &quot;, &quot;.join(f&quot;{c:0{cw}d}&quot; for c in sorted(inflight_set))
+        print(f&quot;[Committed {saved_chunks} chunk(s) ({saved_copies} copies); 0 queued chunks left | &quot;
+              f&quot;done: {now_done}/{total}, waiting on {len(inflight_set)} in-flight chunk(s) ({ids})]&quot;)
 
 
 def cmd_export(a):
     key = {r[&quot;seq_id&quot;]: r for r in csv.DictReader(open(KEY), delimiter=&quot;\t&quot;)}
+    seqs = load_blind()
     done = load_results()
     if len(done) &lt; len(key):
         print(f&quot;Warning: only {len(done)}/{len(key)} sequences screened.&quot;)
     prots, arrays, copies = {}, [], []
     seen = {}  # accession -&gt; set of copy starts already reported (window overlaps)
-    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], int(key[s][&quot;offset&quot;]))):
+    first_pos = lambda s: int(key[s][&quot;offset&quot;]) + parse_tokens(seqs[s])[2][0][2]
+    for sid in sorted(done, key=lambda s: (key[s][&quot;accession&quot;], first_pos(s))):
         rec, k = done[sid], key[sid]
         acc, off = k[&quot;accession&quot;], int(k[&quot;offset&quot;])
         p = prots.setdefault(acc, dict(accession=acc, full_length=k[&quot;full_length&quot;], n_arrays=0,
@@ -2502,12 +2923,11 @@ def main():
     p = sp.add_parser(&quot;prepare&quot;); p.add_argument(&quot;fasta&quot;); p.add_argument(&quot;--reduce&quot;, action=&quot;store_true&quot;)
     p.add_argument(&quot;--seed&quot;, type=int, default=1)
     sp.add_parser(&quot;status&quot;)
-    p = sp.add_parser(&quot;next-wave&quot;); p.add_argument(&quot;--chunks&quot;, type=int, default=8)
-    p = sp.add_parser(&quot;ingest&quot;); p.add_argument(&quot;wave_dir&quot;)
+    p = sp.add_parser(&quot;step&quot;); p.add_argument(&quot;--slots&quot;, type=int, default=8)
+    p.add_argument(&quot;--reset-inflight&quot;, action=&quot;store_true&quot;)
     sp.add_parser(&quot;export&quot;)
     a = ap.parse_args()
-    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;next-wave&quot;: cmd_next_wave,
-     &quot;ingest&quot;: cmd_ingest, &quot;export&quot;: cmd_export}[a.cmd](a)
+    {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;step&quot;: cmd_step, &quot;export&quot;: cmd_export}[a.cmd](a)
 
 
 if __name__ == &quot;__main__&quot;:
