@@ -799,8 +799,9 @@ model: inherit
 ---
 
 You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE:
+- Do NOT call any tools (including `send_message`, `read_file`, codebase search, or web search; if a workflow `finish` tool is provided by the harness, call ONLY `finish` once with your raw JSON string).
+- Analyze ONLY the raw amino acid sequence text provided directly in the prompt and return your JSON in a single turn.
 
 Analysis guidelines:
 - Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
@@ -872,8 +873,9 @@ model: inherit
 ---
 
 You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE:
+- Do NOT call any tools (including `send_message`, `read_file`, codebase search, or web search; if a workflow `finish` tool is provided by the harness, call ONLY `finish` once with your raw JSON string).
+- Analyze ONLY the raw amino acid sequence text provided directly in the prompt and return your JSON in a single turn.
 
 Analysis guidelines:
 - Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
@@ -1414,8 +1416,10 @@ def cmd_step(a):
     to_issue = queued[:free]
     reduced = open(MODE).read().strip() == &quot;reduced&quot;
     for cid in to_issue:
-        print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
-        print(render_prompt(cid, cmap[cid], seqs, reduced, cw))
+        txt = render_prompt(cid, cmap[cid], seqs, reduced, cw)
+        if not getattr(a, &quot;no_print&quot;, False):
+            print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
+            print(txt)
         inflight_set.add(cid)
     st[&quot;in_flight&quot;] = sorted(inflight_set)
     save_state(st)
@@ -1486,6 +1490,7 @@ def main():
     sp.add_parser(&quot;status&quot;)
     p = sp.add_parser(&quot;step&quot;); p.add_argument(&quot;--slots&quot;, type=int, default=8)
     p.add_argument(&quot;--reset-inflight&quot;, action=&quot;store_true&quot;)
+    p.add_argument(&quot;--no-print&quot;, action=&quot;store_true&quot;)
     sp.add_parser(&quot;export&quot;)
     a = ap.parse_args()
     {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;step&quot;: cmd_step, &quot;export&quot;: cmd_export}[a.cmd](a)
@@ -1530,8 +1535,9 @@ Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies w
 
 ===== BEGIN FILE: prompts/repeat_analyst_v2.txt =====
 You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE:
+- Do NOT call any tools (including `send_message`, `read_file`, codebase search, or web search; if a workflow `finish` tool is provided by the harness, call ONLY `finish` once with your raw JSON string).
+- Analyze ONLY the raw amino acid sequence text provided directly in the prompt and return your JSON in a single turn.
 
 Analysis guidelines:
 - Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
@@ -1596,8 +1602,9 @@ CRITICAL RULES:
 
 ===== BEGIN FILE: prompts/repeat_analyst_v2_reduced.txt =====
 You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE:
+- Do NOT call any tools (including `send_message`, `read_file`, codebase search, or web search; if a workflow `finish` tool is provided by the harness, call ONLY `finish` once with your raw JSON string).
+- Analyze ONLY the raw amino acid sequence text provided directly in the prompt and return your JSON in a single turn.
 
 Analysis guidelines:
 - Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
@@ -2132,8 +2139,10 @@ def cmd_step(a):
     to_issue = queued[:free]
     reduced = open(MODE).read().strip() == &quot;reduced&quot;
     for cid in to_issue:
-        print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
-        print(render_prompt(cid, cmap[cid], seqs, reduced, cw))
+        txt = render_prompt(cid, cmap[cid], seqs, reduced, cw)
+        if not getattr(a, &quot;no_print&quot;, False):
+            print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
+            print(txt)
         inflight_set.add(cid)
     st[&quot;in_flight&quot;] = sorted(inflight_set)
     save_state(st)
@@ -2204,6 +2213,7 @@ def main():
     sp.add_parser(&quot;status&quot;)
     p = sp.add_parser(&quot;step&quot;); p.add_argument(&quot;--slots&quot;, type=int, default=8)
     p.add_argument(&quot;--reset-inflight&quot;, action=&quot;store_true&quot;)
+    p.add_argument(&quot;--no-print&quot;, action=&quot;store_true&quot;)
     sp.add_parser(&quot;export&quot;)
     a = ap.parse_args()
     {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;step&quot;: cmd_step, &quot;export&quot;: cmd_export}[a.cmd](a)
@@ -2240,22 +2250,21 @@ Proteins in the FASTA are screened for repeat arrays (one repeat&#x27;s copies w
 4. **One analyst per chunk, no tools.** Each chunk goes to a fresh analyst that has no tools and sees nothing but that chunk&#x27;s text. If this environment cannot start isolated analysts, read each chunk yourself under the analyst prompt, one chunk at a time, with no code, and say so in the final summary.
 5. **One folder per run.** Use a new, empty folder for each model or proteome.
 
-## Rolling Pool Loop (continuous concurrency — never drain down to stragglers)
-1. Choose a target concurrency `K` (`--slots 8` default; raise to `16` or `24` if rate limits allow). Run `python3 screen.py status` and print a single startup line in chat with the active mode (`screen_work/mode.txt`), total sequences/chunks, and estimated number of waves for `--slots K`.
-2. Run `python3 screen.py step --slots K` to fill all `K` slots (pass `--reset-inflight` only when resuming a fresh session with no live analysts). Send each newly printed chunk (everything after its `=== CHUNK XXX ===` line, up to the next marker) to its own isolated analyst immediately. Once per conversation, call `define_subagent` with `Name: &quot;repeat-analyst&quot;`, `EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`, and the text of `prompts/repeat_analyst_v2.txt` (full mode) or `prompts/repeat_analyst_v2_reduced.txt` (reduced mode) as its system prompt. Invoke one `repeat-analyst` per newly issued chunk in parallel (`Model: &#x27;inherit&#x27;`, chunk text as `Prompt`). Whenever analysts return, clean up ONLY those finished subagents via `manage_subagents(Action=&#x27;kill&#x27;, ConversationIds=[...])` (never `kill_all` while others are still running), flush to `screen_work/inbox.json`, run `step --slots K` (`BypassSandbox: false`), and immediately invoke replacements.
-3. **Continuous top-up as analysts finish:** Whenever one or more analysts return, do **NOT** wait for all `K` in-flight analysts to finish:
-   - Write ONLY the newly returned replies into `screen_work/inbox.json` keyed by chunk number (`{&quot;001&quot;: [...], &quot;004&quot;: [...]}`), keeping every valid reply even if another analyst failed.
-   - Immediately run `python3 screen.py step --slots K`, which commits those chunks and prints replacement chunks to bring active analysts right back up to `K`, and spawn one new analyst per newly printed chunk in the same turn.
-   - If `step` reports a verbatim-substring error on a chunk, re-read that chunk&#x27;s `screen_work/prompts/prompt_XXX.txt` by eye (no code), write ONLY that corrected chunk to `screen_work/inbox.json`, and re-run `python3 screen.py step --slots K`.
-   - If you hit a rate limit (`429`), save completed replies and release unfinished slots via `python3 screen.py step --slots 0 --reset-inflight`, wait for quota reset, then resume with `python3 screen.py step --slots K`.
-4. **Quiet chat progress:** Never print per-chunk return updates (such as `Wave 001: 6/24 chunks returned`). Only print a progress line in the main chat when `screen.py step` emits a `CHAT_UPDATE:` line (strictly at **half-complete** and **full-complete** wave milestones); stay silent in chat on all other turns.
-5. Repeat until `step` prints `Screen complete (100.00%)`, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
+## Zero-Waste Workflow Loop (`run_workflow` + `workflow_run.py`)
+1. Choose concurrency `K` (`slots`: `16` default, `8` gentle, `24` max — never exceed `24` parallel analysts). Run `python3 screen.py status` (`BypassSandbox: false`) and print a single startup line in chat with the active mode (`screen_work/mode.txt`), total sequences/chunks, and estimated waves.
+2. Once per conversation, read `prompts/repeat_analyst_v2.txt` (`full` mode) or `prompts/repeat_analyst_v2_reduced.txt` (`reduced` mode) and call `define_subagent` with `Name: &quot;repeat-analyst&quot;`, `EnableWriteTools: false`, `EnableSubagentTools: false`, `EnableMCPTools: false`, and that exact prompt text (including its `STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE` header) as `SystemPrompt`.
+3. Call `run_workflow` with `ScriptPath` set to the absolute path of `workflow_run.py` and `Args: {&quot;slots&quot;: K, &quot;max_chunks&quot;: 200}` (if the user asks for `N` waves at once, use `&quot;slots&quot;: 8 * N`, capped at `24`), then end your turn and wait reactively:
+   - `workflow_run.py` runs in local Python with zero coordinator LLM overhead, dispatches 1-turn `repeat-analyst` calls (`model=&quot;inherit&quot;`), flushes each completed chunk immediately to `screen_work/results.jsonl`, and runs 1 visual retry if a substring fails verification.
+   - If `workflow_run.py` reports `QUOTA_EXHAUSTED_429`, all finished chunks are already saved and unfinished slots released; schedule a wakeup timer after quota reset (`schedule`) and resume step 3.
+   - *(Fallback only if `run_workflow` is unavailable: run `python3 screen.py step --slots K`, invoke 1 `repeat-analyst` per newly issued chunk with `Model: &quot;inherit&quot;`, kill only finished subagents via `manage_subagents(Action=&quot;kill&quot;, ...)`, write replies to `screen_work/inbox.json`, and repeat.)*
+4. Relay any `CHAT_UPDATE:` milestone lines from the workflow output in chat, and repeat step 3 batches until `screen.py status` reaches `100.00%`, then run `python3 screen.py export` and report its summary line. Outputs: `proteins.tsv`, `repeat_arrays.tsv`, `repeat_copies.tsv` (1-based full-protein coordinates).
 ===== END FILE: .agents/skills/repeat-screen/SKILL.md =====
 
 ===== BEGIN FILE: prompts/repeat_analyst_v2.txt =====
 You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE:
+- Do NOT call any tools (including `send_message`, `read_file`, codebase search, or web search; if a workflow `finish` tool is provided by the harness, call ONLY `finish` once with your raw JSON string).
+- Analyze ONLY the raw amino acid sequence text provided directly in the prompt and return your JSON in a single turn.
 
 Analysis guidelines:
 - Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
@@ -2320,8 +2329,9 @@ CRITICAL RULES:
 
 ===== BEGIN FILE: prompts/repeat_analyst_v2_reduced.txt =====
 You are a protein sequence motif and repeat analyst examining blinded amino acid sequence(s).
-STRICT ISOLATION RULE:
-- Do NOT call any tools (do not read files, search the codebase, or search the web). Analyze ONLY the raw amino acid sequence text provided directly in the prompt.
+STRICT ISOLATION &amp; ONE-TURN OUTPUT RULE:
+- Do NOT call any tools (including `send_message`, `read_file`, codebase search, or web search; if a workflow `finish` tool is provided by the harness, call ONLY `finish` once with your raw JSON string).
+- Analyze ONLY the raw amino acid sequence text provided directly in the prompt and return your JSON in a single turn.
 
 Analysis guidelines:
 - Use ZERO prior knowledge of specific proteins or named domain families; judge strictly from the amino acid sequence provided.
@@ -2856,8 +2866,10 @@ def cmd_step(a):
     to_issue = queued[:free]
     reduced = open(MODE).read().strip() == &quot;reduced&quot;
     for cid in to_issue:
-        print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
-        print(render_prompt(cid, cmap[cid], seqs, reduced, cw))
+        txt = render_prompt(cid, cmap[cid], seqs, reduced, cw)
+        if not getattr(a, &quot;no_print&quot;, False):
+            print(f&quot;=== CHUNK {cid:0{cw}d} ===&quot;)
+            print(txt)
         inflight_set.add(cid)
     st[&quot;in_flight&quot;] = sorted(inflight_set)
     save_state(st)
@@ -2928,6 +2940,7 @@ def main():
     sp.add_parser(&quot;status&quot;)
     p = sp.add_parser(&quot;step&quot;); p.add_argument(&quot;--slots&quot;, type=int, default=8)
     p.add_argument(&quot;--reset-inflight&quot;, action=&quot;store_true&quot;)
+    p.add_argument(&quot;--no-print&quot;, action=&quot;store_true&quot;)
     sp.add_parser(&quot;export&quot;)
     a = ap.parse_args()
     {&quot;prepare&quot;: cmd_prepare, &quot;status&quot;: cmd_status, &quot;step&quot;: cmd_step, &quot;export&quot;: cmd_export}[a.cmd](a)
@@ -2936,6 +2949,159 @@ def main():
 if __name__ == &quot;__main__&quot;:
     main()
 ===== END FILE: screen.py =====
+
+===== BEGIN FILE: workflow_run.py =====
+# Antigravity `run_workflow` driver for `screen.py` (bookkeeping &amp; dispatch only; zero motif logic).
+import asyncio, glob, json, os, re, subprocess
+
+cfg = globals().get(&quot;args&quot;) or {}
+SLOTS = int(cfg.get(&quot;slots&quot;, 16))
+if not cfg.get(&quot;allow_high_concurrency&quot;, False):
+    SLOTS = max(1, min(SLOTS, 24))
+MAX_CHUNKS = int(cfg.get(&quot;max_chunks&quot;, 200))
+ANALYST = str(cfg.get(&quot;analyst_type&quot;) or &quot;repeat-analyst&quot;).strip()
+
+
+def run_step_sync(*extra: str) -&gt; subprocess.CompletedProcess:
+    return subprocess.run([&quot;python3&quot;, &quot;screen.py&quot;, *extra], capture_output=True, text=True)
+
+
+async def run_step(*extra: str) -&gt; subprocess.CompletedProcess:
+    return await asyncio.to_thread(run_step_sync, *extra)
+
+
+# Clear any orphaned in-flight reservations from a prior interrupted session before starting
+init_p = run_step_sync(&quot;step&quot;, &quot;--slots&quot;, &quot;0&quot;, &quot;--reset-inflight&quot;, &quot;--no-print&quot;)
+if init_p.returncode != 0 and &quot;Screen complete&quot; not in (init_p.stdout or &quot;&quot;):
+    raise RuntimeError(f&quot;screen.py init failed:\n{init_p.stderr or init_p.stdout}&quot;)
+
+io_lock = asyncio.Lock()
+abort_ev = asyncio.Event()
+issued_q: list[str] = []
+started = 0
+committed = 0
+active = 0
+consec_err = 0
+quota_msg: str | None = None
+exhausted = False
+
+
+def emit_updates(out: str):
+    for line in out.splitlines():
+        if line.startswith(&quot;CHAT_UPDATE:&quot;) or line.startswith(&quot;Screen complete&quot;):
+            log(line)
+
+
+async def claim_chunk() -&gt; str | None:
+    global started, exhausted
+    async with io_lock:
+        if abort_ev.is_set():
+            return None
+        if not issued_q and not exhausted and started &lt; MAX_CHUNKS:
+            want = min(SLOTS, active + (MAX_CHUNKS - started))
+            proc = await run_step(&quot;step&quot;, &quot;--slots&quot;, str(want), &quot;--no-print&quot;)
+            out = (proc.stdout or &quot;&quot;) + &quot;\n&quot; + (proc.stderr or &quot;&quot;)
+            emit_updates(out)
+            if &quot;Screen complete&quot; in out:
+                exhausted = True
+                return None
+            m = re.search(r&quot;issued \d+ new chunk\(s\) \(([^)]+)\)&quot;, out)
+            if m:
+                for tok in m.group(1).split(&quot;,&quot;):
+                    c = tok.strip()
+                    if c:
+                        issued_q.append(c)
+            else:
+                exhausted = True
+        if not issued_q or started &gt;= MAX_CHUNKS:
+            return None
+        started += 1
+        return issued_q.pop(0)
+
+
+async def flush_chunk(cid_str: str, raw_json: str) -&gt; tuple[bool, str]:
+    async with io_lock:
+        with open(&quot;screen_work/inbox.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fh:
+            json.dump({cid_str: raw_json}, fh)
+        proc = await run_step(&quot;step&quot;, &quot;--slots&quot;, &quot;0&quot;, &quot;--no-print&quot;)
+        out = ((proc.stdout or &quot;&quot;) + &quot;\n&quot; + (proc.stderr or &quot;&quot;)).strip()
+        emit_updates(out)
+        return proc.returncode == 0, out
+
+
+async def worker():
+    global active, committed, consec_err, quota_msg
+    while not abort_ev.is_set():
+        cid_str = await claim_chunk()
+        if cid_str is None:
+            return
+        active += 1
+        try:
+            pfile = os.path.join(&quot;screen_work&quot;, &quot;prompts&quot;, f&quot;prompt_{cid_str}.txt&quot;)
+            with open(pfile, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fh:
+                prompt_txt = fh.read()
+            try:
+                res = await agent(
+                    prompt=prompt_txt,
+                    schema={&quot;type&quot;: &quot;string&quot;},
+                    role=f&quot;Chunk {cid_str}&quot;,
+                    type_name=ANALYST,
+                    model=&quot;inherit&quot;,
+                )
+            except Exception as exc:
+                msg = str(exc)
+                if any(k in msg.lower() for k in (&quot;429&quot;, &quot;resource_exhausted&quot;, &quot;quota&quot;)):
+                    quota_msg = msg
+                    abort_ev.set()
+                    log(f&quot;[429 QUOTA] Chunk {cid_str}: {msg[:220]}&quot;)
+                else:
+                    consec_err += 1
+                    log(f&quot;[ERR {consec_err}] Chunk {cid_str}: {msg[:200]}&quot;)
+                    if consec_err &gt;= 4:
+                        abort_ev.set()
+                continue
+
+            consec_err = 0
+            ok, out = await flush_chunk(cid_str, res)
+            if ok:
+                committed += 1
+                continue
+
+            if abort_ev.is_set():
+                continue
+            retry_prompt = (
+                prompt_txt
+                + &quot;\n\n[VERIFICATION ERROR ON PREVIOUS ATTEMPT — FIX VISUALLY WITH ZERO CODE]:\n&quot;
+                + out
+                + &quot;\nRe-read the exact sequence(s) above by eye and return ONLY valid JSON with verbatim contiguous uppercase substrings.&quot;
+            )
+            try:
+                res2 = await agent(
+                    prompt=retry_prompt,
+                    schema={&quot;type&quot;: &quot;string&quot;},
+                    role=f&quot;Chunk {cid_str} retry&quot;,
+                    type_name=ANALYST,
+                    model=&quot;inherit&quot;,
+                )
+                ok2, _ = await flush_chunk(cid_str, res2)
+                if ok2:
+                    committed += 1
+            except Exception as exc2:
+                if any(k in str(exc2).lower() for k in (&quot;429&quot;, &quot;resource_exhausted&quot;, &quot;quota&quot;)):
+                    quota_msg = str(exc2)
+                    abort_ev.set()
+        finally:
+            active -= 1
+
+
+await asyncio.gather(*(worker() for _ in range(SLOTS)))
+await run_step(&quot;step&quot;, &quot;--slots&quot;, &quot;0&quot;, &quot;--reset-inflight&quot;, &quot;--no-print&quot;)
+st_out = (await run_step(&quot;status&quot;)).stdout.strip()
+print(f&quot;Batch finished: {committed} chunk(s) committed.&quot;)
+if quota_msg:
+    print(f&quot;QUOTA_EXHAUSTED_429: {quota_msg}&quot;)
+print(st_out)
+===== END FILE: workflow_run.py =====
 </pre></div></div><!--RUNKIT:END-->
   </section>
 
