@@ -1,0 +1,2502 @@
+[
+  {
+    "seq_id": "SEQ_00001",
+    "model": "carbon",
+    "seq_length": 398,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 248,
+    "uniprot": {
+      "accession": "Q6SW81",
+      "entry_name": "NEC2_HCMVM",
+      "gene_name": "NEC2",
+      "length": 398,
+      "description": "Nuclear egress protein 2",
+      "retained_aa": 248,
+      "segs": "151-398"
+    }
+  },
+  {
+    "seq_id": "SEQ_00002",
+    "model": "carbon",
+    "seq_length": 123,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 123,
+    "uniprot": {
+      "accession": "F5HH39",
+      "entry_name": "UL21A_HCMVM",
+      "gene_name": "UL21A",
+      "length": 123,
+      "description": "Uncharacterized protein UL21A",
+      "retained_aa": 123,
+      "segs": "1-123"
+    }
+  },
+  {
+    "seq_id": "SEQ_00003",
+    "model": "carbon",
+    "seq_length": 587,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 300,
+    "uniprot": {
+      "accession": "F5HB40",
+      "entry_name": "UL84_HCMVM",
+      "gene_name": "UL84",
+      "length": 587,
+      "description": "Protein UL84",
+      "retained_aa": 300,
+      "segs": "1-105,108-212,498-587"
+    }
+  },
+  {
+    "seq_id": "SEQ_00004",
+    "model": "carbon",
+    "seq_length": 156,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 95,
+    "uniprot": {
+      "accession": "Q6SW03",
+      "entry_name": "US01_HCMVM",
+      "gene_name": "US1",
+      "length": 156,
+      "description": "Protein US1",
+      "retained_aa": 95,
+      "segs": "62-156"
+    }
+  },
+  {
+    "seq_id": "SEQ_00005",
+    "model": "carbon",
+    "seq_length": 533,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 342,
+    "uniprot": {
+      "accession": "Q6SW48",
+      "entry_name": "UL95_HCMVM",
+      "gene_name": "UL95",
+      "length": 533,
+      "description": "Protein UL95",
+      "retained_aa": 342,
+      "segs": "1-247,348-442"
+    }
+  },
+  {
+    "seq_id": "SEQ_00006",
+    "model": "carbon",
+    "seq_length": 331,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 114,
+    "uniprot": {
+      "accession": "F5HG98",
+      "entry_name": "UL38_HCMVM",
+      "gene_name": "UL38",
+      "length": 331,
+      "description": "Apoptosis inhibitor UL38",
+      "retained_aa": 114,
+      "segs": "218-331"
+    }
+  },
+  {
+    "seq_id": "SEQ_00007",
+    "model": "carbon",
+    "seq_length": 358,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 83,
+    "uniprot": {
+      "accession": "F5H9N4",
+      "entry_name": "VP22_HCMVM",
+      "gene_name": "UL24",
+      "length": 358,
+      "description": "Tegument protein UL24",
+      "retained_aa": 83,
+      "segs": "1-83"
+    }
+  },
+  {
+    "seq_id": "SEQ_00008",
+    "model": "carbon",
+    "seq_length": 125,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 105,
+    "uniprot": {
+      "accession": "F5HHZ3",
+      "entry_name": "UL42_HCMVM",
+      "gene_name": "UL42",
+      "length": 125,
+      "description": "Protein UL42",
+      "retained_aa": 105,
+      "segs": "1-105"
+    }
+  },
+  {
+    "seq_id": "SEQ_00009",
+    "model": "carbon",
+    "seq_length": 280,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 107,
+    "uniprot": {
+      "accession": "Q6SWC4",
+      "entry_name": "UL06_HCMVM",
+      "gene_name": "UL6",
+      "length": 280,
+      "description": "Uncharacterized protein UL6",
+      "retained_aa": 107,
+      "segs": "1-107"
+    }
+  },
+  {
+    "seq_id": "SEQ_00010",
+    "model": "carbon",
+    "seq_length": 293,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 127,
+    "uniprot": {
+      "accession": "Q6SWC9",
+      "entry_name": "RL13_HCMVM",
+      "gene_name": "RL13",
+      "length": 293,
+      "description": "Membrane protein RL13",
+      "retained_aa": 127,
+      "segs": "1-127"
+    }
+  },
+  {
+    "seq_id": "SEQ_00011",
+    "model": "carbon",
+    "seq_length": 310,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 79,
+    "uniprot": {
+      "accession": "F5HD92",
+      "entry_name": "US14_HCMVM",
+      "gene_name": "US14",
+      "length": 310,
+      "description": "Membrane protein US14",
+      "retained_aa": 79,
+      "segs": "1-79"
+    }
+  },
+  {
+    "seq_id": "SEQ_00012",
+    "model": "carbon",
+    "seq_length": 79,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "U3KRG9",
+      "entry_name": "U3KRG9_HCMVM",
+      "gene_name": "UL30A",
+      "length": 79,
+      "description": "Protein UL30A",
+      "retained_aa": 62,
+      "segs": "1-62"
+    }
+  },
+  {
+    "seq_id": "SEQ_00013",
+    "model": "carbon",
+    "seq_length": 906,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 180,
+    "uniprot": {
+      "accession": "Q6SW87",
+      "entry_name": "RIR1_HCMVM",
+      "gene_name": "RIR1",
+      "length": 906,
+      "description": "Ribonucleoside-diphosphate reductase large subunit-like protein",
+      "retained_aa": 180,
+      "segs": "1-180"
+    }
+  },
+  {
+    "seq_id": "SEQ_00014",
+    "model": "carbon",
+    "seq_length": 656,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 269,
+    "uniprot": {
+      "accession": "F5HGJ4",
+      "entry_name": "PP85_HCMVM",
+      "gene_name": "UL25",
+      "length": 656,
+      "description": "Phosphoprotein 85",
+      "retained_aa": 269,
+      "segs": "1-204,592-656"
+    }
+  },
+  {
+    "seq_id": "SEQ_00015",
+    "model": "carbon",
+    "seq_length": 247,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 204,
+    "uniprot": {
+      "accession": "F5HC33",
+      "entry_name": "US09_HCMVM",
+      "gene_name": "US9",
+      "length": 247,
+      "description": "Membrane glycoprotein US9",
+      "retained_aa": 204,
+      "segs": "1-204"
+    }
+  },
+  {
+    "seq_id": "SEQ_00016",
+    "model": "carbon",
+    "seq_length": 788,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 469,
+    "uniprot": {
+      "accession": "Q6SVX2",
+      "entry_name": "TRS1_HCMVM",
+      "gene_name": "TRS1",
+      "length": 788,
+      "description": "Protein TRS1",
+      "retained_aa": 469,
+      "segs": "1-111,329-481,582-690,693-788"
+    }
+  },
+  {
+    "seq_id": "SEQ_00017",
+    "model": "carbon",
+    "seq_length": 233,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 233,
+    "uniprot": {
+      "accession": "F5H9T4",
+      "entry_name": "UL09_HCMVM",
+      "gene_name": "UL9",
+      "length": 233,
+      "description": "Membrane glycoprotein UL9",
+      "retained_aa": 233,
+      "segs": "1-233"
+    }
+  },
+  {
+    "seq_id": "SEQ_00018",
+    "model": "carbon",
+    "seq_length": 105,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 105,
+    "uniprot": {
+      "accession": "F5HF90",
+      "entry_name": "UL22A_HCMVM",
+      "gene_name": "UL22A",
+      "length": 105,
+      "description": "Glycoprotein UL22A",
+      "retained_aa": 105,
+      "segs": "1-105"
+    }
+  },
+  {
+    "seq_id": "SEQ_00019",
+    "model": "carbon",
+    "seq_length": 222,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 105,
+    "uniprot": {
+      "accession": "Q6SWC3",
+      "entry_name": "UL07_HCMVM",
+      "gene_name": "UL7",
+      "length": 222,
+      "description": "CEACAM1-like protein UL7",
+      "retained_aa": 105,
+      "segs": "118-222"
+    }
+  },
+  {
+    "seq_id": "SEQ_00020",
+    "model": "carbon",
+    "seq_length": 476,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 95,
+    "uniprot": {
+      "accession": "F5HAY6",
+      "entry_name": "VICA_HCMVM",
+      "gene_name": "UL36",
+      "length": 476,
+      "description": "Viral inhibitor of caspase-8-induced apoptosis",
+      "retained_aa": 95,
+      "segs": "273-367"
+    }
+  },
+  {
+    "seq_id": "SEQ_00021",
+    "model": "carbon",
+    "seq_length": 684,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 567,
+    "uniprot": {
+      "accession": "Q6SW37",
+      "entry_name": "EP84_HCMVM",
+      "gene_name": "UL112/UL113",
+      "length": 684,
+      "description": "Early phosphoprotein p84",
+      "retained_aa": 567,
+      "segs": "118-684"
+    }
+  },
+  {
+    "seq_id": "SEQ_00022",
+    "model": "carbon",
+    "seq_length": 295,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 77,
+    "uniprot": {
+      "accession": "Q6SW63",
+      "entry_name": "UL79_HCMVM",
+      "gene_name": "UL79",
+      "length": 295,
+      "description": "Protein UL79",
+      "retained_aa": 77,
+      "segs": "219-295"
+    }
+  },
+  {
+    "seq_id": "SEQ_00023",
+    "model": "carbon",
+    "seq_length": 345,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 98,
+    "uniprot": {
+      "accession": "F5HC14",
+      "entry_name": "UL119_HCMVM",
+      "gene_name": "UL119/UL118",
+      "length": 345,
+      "description": "Viral Fc-gamma receptor-like protein UL119",
+      "retained_aa": 98,
+      "segs": "1-98"
+    }
+  },
+  {
+    "seq_id": "SEQ_00024",
+    "model": "carbon",
+    "seq_length": 473,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 473,
+    "uniprot": {
+      "accession": "Q6SWB8",
+      "entry_name": "UL13_HCMVM",
+      "gene_name": "UL13",
+      "length": 473,
+      "description": "Uncharacterized protein UL13",
+      "retained_aa": 473,
+      "segs": "1-473"
+    }
+  },
+  {
+    "seq_id": "SEQ_00025",
+    "model": "carbon",
+    "seq_length": 847,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 530,
+    "uniprot": {
+      "accession": "Q6SW04",
+      "entry_name": "IRS1_HCMVM",
+      "gene_name": "IRS1",
+      "length": 847,
+      "description": "Protein IRS1",
+      "retained_aa": 530,
+      "segs": "1-111,330-481,581-847"
+    }
+  },
+  {
+    "seq_id": "SEQ_00026",
+    "model": "carbon",
+    "seq_length": 708,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 469,
+    "uniprot": {
+      "accession": "Q6SW62",
+      "entry_name": "SCAF_HCMVM",
+      "gene_name": "UL80",
+      "length": 708,
+      "description": "Capsid scaffolding protein",
+      "retained_aa": 469,
+      "segs": "240-708"
+    }
+  },
+  {
+    "seq_id": "SEQ_00027",
+    "model": "carbon",
+    "seq_length": 170,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 140,
+    "uniprot": {
+      "accession": "F5HI32",
+      "entry_name": "IR10_HCMVM",
+      "gene_name": "RL10",
+      "length": 170,
+      "description": "Protein IRL10",
+      "retained_aa": 140,
+      "segs": "1-84,115-170"
+    }
+  },
+  {
+    "seq_id": "SEQ_00028",
+    "model": "carbon",
+    "seq_length": 240,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 156,
+    "uniprot": {
+      "accession": "F5HF35",
+      "entry_name": "UL136_HCMVM",
+      "gene_name": "UL136",
+      "length": 240,
+      "description": "Protein UL136",
+      "retained_aa": 156,
+      "segs": "85-240"
+    }
+  },
+  {
+    "seq_id": "SEQ_00029",
+    "model": "carbon",
+    "seq_length": 584,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 89,
+    "uniprot": {
+      "accession": "F5HF49",
+      "entry_name": "AN_HCMVM",
+      "gene_name": "UL98",
+      "length": 584,
+      "description": "Alkaline nuclease",
+      "retained_aa": 89,
+      "segs": "366-454"
+    }
+  },
+  {
+    "seq_id": "SEQ_00030",
+    "model": "carbon",
+    "seq_length": 257,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 159,
+    "uniprot": {
+      "accession": "Q6SW10",
+      "entry_name": "UL133_HCMVM",
+      "gene_name": "UL133",
+      "length": 257,
+      "description": "Protein UL133",
+      "retained_aa": 159,
+      "segs": "99-257"
+    }
+  },
+  {
+    "seq_id": "SEQ_00031",
+    "model": "carbon",
+    "seq_length": 214,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 60,
+    "uniprot": {
+      "accession": "F5HCP3",
+      "entry_name": "UL130_HCMVM",
+      "gene_name": "UL130",
+      "length": 214,
+      "description": "Envelope glycoprotein UL130",
+      "retained_aa": 60,
+      "segs": "1-60"
+    }
+  },
+  {
+    "seq_id": "SEQ_00032",
+    "model": "carbon",
+    "seq_length": 327,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 112,
+    "uniprot": {
+      "accession": "Q6SWB7",
+      "entry_name": "UL14_HCMVM",
+      "gene_name": "UL14",
+      "length": 327,
+      "description": "Uncharacterized protein UL14",
+      "retained_aa": 112,
+      "segs": "1-55,271-327"
+    }
+  },
+  {
+    "seq_id": "SEQ_00033",
+    "model": "carbon",
+    "seq_length": 707,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 304,
+    "uniprot": {
+      "accession": "Q6SW46",
+      "entry_name": "UL97_HCMVM",
+      "gene_name": "UL97",
+      "length": 707,
+      "description": "Serine/threonine protein kinase UL97",
+      "retained_aa": 304,
+      "segs": "1-304"
+    }
+  },
+  {
+    "seq_id": "SEQ_00034",
+    "model": "carbon",
+    "seq_length": 608,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 245,
+    "uniprot": {
+      "accession": "Q6SWA4",
+      "entry_name": "UL27_HCMVM",
+      "gene_name": "UL27",
+      "length": 608,
+      "description": "Protein UL27",
+      "retained_aa": 245,
+      "segs": "1-57,260-341,503-608"
+    }
+  },
+  {
+    "seq_id": "SEQ_00035",
+    "model": "carbon",
+    "seq_length": 595,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 123,
+    "uniprot": {
+      "accession": "Q6SWA0",
+      "entry_name": "UL31_HCMVM",
+      "gene_name": "UL31",
+      "length": 595,
+      "description": "Protein UL31",
+      "retained_aa": 123,
+      "segs": "1-123"
+    }
+  },
+  {
+    "seq_id": "SEQ_00036",
+    "model": "carbon",
+    "seq_length": 580,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 373,
+    "uniprot": {
+      "accession": "Q6SW29",
+      "entry_name": "VIE2_HCMVM",
+      "gene_name": "UL122",
+      "length": 580,
+      "description": "Viral transcription factor IE2",
+      "retained_aa": 373,
+      "segs": "1-59,67-380"
+    }
+  },
+  {
+    "seq_id": "SEQ_00037",
+    "model": "carbon",
+    "seq_length": 221,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 74,
+    "uniprot": {
+      "accession": "Q6SW92",
+      "entry_name": "UL40_HCMVM",
+      "gene_name": "UL40",
+      "length": 221,
+      "description": "Protein UL40",
+      "retained_aa": 74,
+      "segs": "1-74"
+    }
+  },
+  {
+    "seq_id": "SEQ_00038",
+    "model": "carbon",
+    "seq_length": 305,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 231,
+    "uniprot": {
+      "accession": "F5HHH2",
+      "entry_name": "UL142_HCMVM",
+      "gene_name": "UL142",
+      "length": 305,
+      "description": "Membrane glycoprotein UL142",
+      "retained_aa": 231,
+      "segs": "58-167,171-291"
+    }
+  },
+  {
+    "seq_id": "SEQ_00039",
+    "model": "carbon",
+    "seq_length": 234,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 63,
+    "uniprot": {
+      "accession": "Q6SWD1",
+      "entry_name": "RL11_HCMVM",
+      "gene_name": "RL11",
+      "length": 234,
+      "description": "Membrane glycoprotein RL11",
+      "retained_aa": 63,
+      "segs": "1-63"
+    }
+  },
+  {
+    "seq_id": "SEQ_00040",
+    "model": "carbon",
+    "seq_length": 182,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 119,
+    "uniprot": {
+      "accession": "Q6SW00",
+      "entry_name": "US06_HCMVM",
+      "gene_name": "US6",
+      "length": 182,
+      "description": "Unique short US6 glycoprotein",
+      "retained_aa": 119,
+      "segs": "1-119"
+    }
+  },
+  {
+    "seq_id": "SEQ_00041",
+    "model": "carbon",
+    "seq_length": 592,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 169,
+    "uniprot": {
+      "accession": "F5HAZ3",
+      "entry_name": "US23_HCMVM",
+      "gene_name": "US23",
+      "length": 592,
+      "description": "Protein US23",
+      "retained_aa": 169,
+      "segs": "378-546"
+    }
+  },
+  {
+    "seq_id": "SEQ_00042",
+    "model": "carbon",
+    "seq_length": 1049,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 788,
+    "uniprot": {
+      "accession": "Q6SW99",
+      "entry_name": "PP150_HCMVM",
+      "gene_name": "UL32",
+      "length": 1049,
+      "description": "Tegument protein pp150",
+      "retained_aa": 788,
+      "segs": "262-1049"
+    }
+  },
+  {
+    "seq_id": "SEQ_00043",
+    "model": "carbon",
+    "seq_length": 176,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 85,
+    "uniprot": {
+      "accession": "F5HAM0",
+      "entry_name": "UL144_HCMVM",
+      "gene_name": "UL144",
+      "length": 176,
+      "description": "Membrane glycoprotein UL144",
+      "retained_aa": 85,
+      "segs": "70-154"
+    }
+  },
+  {
+    "seq_id": "SEQ_00044",
+    "model": "carbon",
+    "seq_length": 150,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 150,
+    "uniprot": {
+      "accession": "F5HHS3",
+      "entry_name": "UL124_HCMVM",
+      "gene_name": "UL124",
+      "length": 150,
+      "description": "Uncharacterized protein UL124",
+      "retained_aa": 150,
+      "segs": "1-150"
+    }
+  },
+  {
+    "seq_id": "SEQ_00045",
+    "model": "carbon",
+    "seq_length": 641,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 276,
+    "uniprot": {
+      "accession": "F5HE12",
+      "entry_name": "UL35_HCMVM",
+      "gene_name": "UL35",
+      "length": 641,
+      "description": "Tegument protein UL35",
+      "retained_aa": 276,
+      "segs": "326-409,450-641"
+    }
+  },
+  {
+    "seq_id": "SEQ_00046",
+    "model": "carbon",
+    "seq_length": 1242,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 419,
+    "uniprot": {
+      "accession": "Q6SW77",
+      "entry_name": "DPOL_HCMVM",
+      "gene_name": "UL54",
+      "length": 1242,
+      "description": "DNA polymerase catalytic subunit",
+      "retained_aa": 419,
+      "segs": "1-65,576-726,843-926,1079-1197"
+    }
+  },
+  {
+    "seq_id": "SEQ_00047",
+    "model": "carbon",
+    "seq_length": 407,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "Vxx[AP]φTP",
+        "unit_length": 7,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "VRVAATP",
+          "VTSALTP",
+          "VTSPITP"
+        ],
+        "rationale": "Three C-terminal 7-aa repeats anchored by N-terminal V, internal [AP]φ, and C-terminal TP phosphorylation-like motifs, comprising a strongly conserved tandem pair (VTSALTP, VTSPITP) preceded across a 3-aa SPS linker by a slightly more divergent unit (VRVAATP).",
+        "verified_instances": [
+          {
+            "subsequence": "VRVAATP",
+            "verified": true,
+            "start": 381,
+            "end": 387,
+            "length": 7,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "VTSALTP",
+            "verified": true,
+            "start": 391,
+            "end": 397,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 3
+          },
+          {
+            "subsequence": "VTSPITP",
+            "verified": true,
+            "start": 398,
+            "end": 404,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 172,
+    "uniprot": {
+      "accession": "F5HC16",
+      "entry_name": "UL34_HCMVM",
+      "gene_name": "UL34",
+      "length": 407,
+      "description": "Transcriptional regulator UL34",
+      "retained_aa": 172,
+      "segs": "236-407"
+    }
+  },
+  {
+    "seq_id": "SEQ_00048",
+    "model": "carbon",
+    "seq_length": 361,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 216,
+    "uniprot": {
+      "accession": "F5HEA3",
+      "entry_name": "TEG7_HCMVM",
+      "gene_name": "UL71",
+      "length": 361,
+      "description": "Tegument protein UL51 homolog",
+      "retained_aa": 216,
+      "segs": "146-361"
+    }
+  },
+  {
+    "seq_id": "SEQ_00049",
+    "model": "carbon",
+    "seq_length": 371,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 67,
+    "uniprot": {
+      "accession": "Q6SW43",
+      "entry_name": "GM_HCMVM",
+      "gene_name": "gM",
+      "length": 371,
+      "description": "Envelope glycoprotein M",
+      "retained_aa": 67,
+      "segs": "305-371"
+    }
+  },
+  {
+    "seq_id": "SEQ_00050",
+    "model": "carbon",
+    "seq_length": 324,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 268,
+    "uniprot": {
+      "accession": "A0A1P7U1I1",
+      "entry_name": "A0A1P7U1I1_HCMVM",
+      "gene_name": "UL8",
+      "length": 324,
+      "description": "Membrane glycoprotein UL8",
+      "retained_aa": 268,
+      "segs": "1-59,116-324"
+    }
+  },
+  {
+    "seq_id": "SEQ_00051",
+    "model": "carbon",
+    "seq_length": 271,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 160,
+    "uniprot": {
+      "accession": "F7V998",
+      "entry_name": "U150A_HCMVM",
+      "gene_name": "UL150A",
+      "length": 271,
+      "description": "Uncharacterized protein UL150A",
+      "retained_aa": 160,
+      "segs": "1-160"
+    }
+  },
+  {
+    "seq_id": "SEQ_00052",
+    "model": "carbon",
+    "seq_length": 349,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PPxφxS",
+        "unit_length": 6,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "PPPVAS",
+          "PPAVPS",
+          "PPEYSS"
+        ],
+        "rationale": "Three tandem 6-aa repeats in a regular 7-aa C-terminal register (separated by 1-aa linkers and followed by a truncated C-terminal VFPPV motif) anchored by an invariant N-terminal PP dyad, a conserved hydrophobic residue (V/Y) at position 4, and an invariant C-terminal S.",
+        "verified_instances": [
+          {
+            "subsequence": "PPPVAS",
+            "verified": true,
+            "start": 325,
+            "end": 330,
+            "length": 6,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PPAVPS",
+            "verified": true,
+            "start": 332,
+            "end": 337,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 1
+          },
+          {
+            "subsequence": "PPEYSS",
+            "verified": true,
+            "start": 339,
+            "end": 344,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 1
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 174,
+    "uniprot": {
+      "accession": "F5HB41",
+      "entry_name": "US30_HCMVM",
+      "gene_name": "US30",
+      "length": 349,
+      "description": "Uncharacterized protein US30",
+      "retained_aa": 174,
+      "segs": "1-87,263-349"
+    }
+  },
+  {
+    "seq_id": "SEQ_00053",
+    "model": "carbon",
+    "seq_length": 190,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 190,
+    "uniprot": {
+      "accession": "F5HI87",
+      "entry_name": "CEP3_HCMVM",
+      "gene_name": "UL99",
+      "length": 190,
+      "description": "Cytoplasmic envelopment protein 3",
+      "retained_aa": 190,
+      "segs": "1-190"
+    }
+  },
+  {
+    "seq_id": "SEQ_00054",
+    "model": "carbon",
+    "seq_length": 281,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "F5HE44",
+      "entry_name": "US12_HCMVM",
+      "gene_name": "US12",
+      "length": 281,
+      "description": "Uncharacterized protein US12",
+      "retained_aa": 62,
+      "segs": "1-62"
+    }
+  },
+  {
+    "seq_id": "SEQ_00055",
+    "model": "carbon",
+    "seq_length": 313,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 224,
+    "uniprot": {
+      "accession": "Q6SW34",
+      "entry_name": "UL116_HCMVM",
+      "gene_name": "UL116",
+      "length": 313,
+      "description": "Uncharacterized protein UL116",
+      "retained_aa": 224,
+      "segs": "1-224"
+    }
+  },
+  {
+    "seq_id": "SEQ_00056",
+    "model": "carbon",
+    "seq_length": 254,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 103,
+    "uniprot": {
+      "accession": "Q6SWC0",
+      "entry_name": "UL10_HCMVM",
+      "gene_name": "UL10",
+      "length": 254,
+      "description": "Uncharacterized protein UL10",
+      "retained_aa": 103,
+      "segs": "123-225"
+    }
+  },
+  {
+    "seq_id": "SEQ_00057",
+    "model": "carbon",
+    "seq_length": 850,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 250,
+    "uniprot": {
+      "accession": "F5HC79",
+      "entry_name": "TRM1_HCMVM",
+      "gene_name": "TRM1",
+      "length": 850,
+      "description": "Tripartite terminase subunit 1",
+      "retained_aa": 250,
+      "segs": "385-523,740-850"
+    }
+  },
+  {
+    "seq_id": "SEQ_00058",
+    "model": "carbon",
+    "seq_length": 983,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 202,
+    "uniprot": {
+      "accession": "Q6SW85",
+      "entry_name": "ITP_HCMVM",
+      "gene_name": "UL47",
+      "length": 983,
+      "description": "Inner tegument protein",
+      "retained_aa": 202,
+      "segs": "123-202,862-983"
+    }
+  },
+  {
+    "seq_id": "SEQ_00059",
+    "model": "carbon",
+    "seq_length": 414,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 331,
+    "uniprot": {
+      "accession": "Q6SWD0",
+      "entry_name": "RL12_HCMVM",
+      "gene_name": "RL12",
+      "length": 414,
+      "description": "Uncharacterized protein RL12",
+      "retained_aa": 331,
+      "segs": "1-198,282-414"
+    }
+  },
+  {
+    "seq_id": "SEQ_00060",
+    "model": "carbon",
+    "seq_length": 561,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 147,
+    "uniprot": {
+      "accession": "Q6SW59",
+      "entry_name": "PP65_HCMVM",
+      "gene_name": "UL83",
+      "length": 561,
+      "description": "65 kDa phosphoprotein",
+      "retained_aa": 147,
+      "segs": "361-507"
+    }
+  },
+  {
+    "seq_id": "SEQ_00061",
+    "model": "carbon",
+    "seq_length": 742,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 155,
+    "uniprot": {
+      "accession": "Q6SW67",
+      "entry_name": "GH_HCMVM",
+      "gene_name": "gH",
+      "length": 742,
+      "description": "Envelope glycoprotein H",
+      "retained_aa": 155,
+      "segs": "1-61,119-212"
+    }
+  },
+  {
+    "seq_id": "SEQ_00062",
+    "model": "carbon",
+    "seq_length": 191,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 133,
+    "uniprot": {
+      "accession": "F5HCK7",
+      "entry_name": "UL140_HCMVM",
+      "gene_name": "UL140",
+      "length": 191,
+      "description": "Protein UL140",
+      "retained_aa": 133,
+      "segs": "49-181"
+    }
+  },
+  {
+    "seq_id": "SEQ_00063",
+    "model": "carbon",
+    "seq_length": 425,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 245,
+    "uniprot": {
+      "accession": "F5HFA5",
+      "entry_name": "UL117_HCMVM",
+      "gene_name": "UL117",
+      "length": 425,
+      "description": "Protein UL117",
+      "retained_aa": 245,
+      "segs": "31-275"
+    }
+  },
+  {
+    "seq_id": "SEQ_00064",
+    "model": "carbon",
+    "seq_length": 956,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 326,
+    "uniprot": {
+      "accession": "F5HEN8",
+      "entry_name": "HELI_HCMVM",
+      "gene_name": "HELI",
+      "length": 956,
+      "description": "DNA replication helicase",
+      "retained_aa": 326,
+      "segs": "34-131,463-567,613-735"
+    }
+  },
+  {
+    "seq_id": "SEQ_00065",
+    "model": "carbon",
+    "seq_length": 742,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 513,
+    "uniprot": {
+      "accession": "Q6SW73",
+      "entry_name": "ICP27_HCMVM",
+      "gene_name": "UL69",
+      "length": 742,
+      "description": "mRNA export factor ICP27 homolog",
+      "retained_aa": 513,
+      "segs": "1-279,509-742"
+    }
+  },
+  {
+    "seq_id": "SEQ_00066",
+    "model": "carbon",
+    "seq_length": 215,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "Q6SVZ5",
+      "entry_name": "US11_HCMVM",
+      "gene_name": "US11",
+      "length": 215,
+      "description": "Membrane glycoprotein US11",
+      "retained_aa": 62,
+      "segs": "1-62"
+    }
+  },
+  {
+    "seq_id": "SEQ_00067",
+    "model": "carbon",
+    "seq_length": 488,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 149,
+    "uniprot": {
+      "accession": "Q6SW94",
+      "entry_name": "VGLI_HCMVM",
+      "gene_name": "UL37",
+      "length": 488,
+      "description": "UL37 immediate early glycoprotein",
+      "retained_aa": 149,
+      "segs": "1-149"
+    }
+  },
+  {
+    "seq_id": "SEQ_00068",
+    "model": "carbon",
+    "seq_length": 157,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 96,
+    "uniprot": {
+      "accession": "F5HGI9",
+      "entry_name": "TRM2_HCMVM",
+      "gene_name": "TRM2",
+      "length": 157,
+      "description": "Tripartite terminase subunit 2",
+      "retained_aa": 96,
+      "segs": "1-96"
+    }
+  },
+  {
+    "seq_id": "SEQ_00069",
+    "model": "carbon",
+    "seq_length": 559,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 201,
+    "uniprot": {
+      "accession": "F5HBC6",
+      "entry_name": "PP71_HCMVM",
+      "gene_name": "UL82",
+      "length": 559,
+      "description": "Protein pp71",
+      "retained_aa": 201,
+      "segs": "359-559"
+    }
+  },
+  {
+    "seq_id": "SEQ_00070",
+    "model": "carbon",
+    "seq_length": 576,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 219,
+    "uniprot": {
+      "accession": "F5HDC7",
+      "entry_name": "US22_HCMVM",
+      "gene_name": "US22",
+      "length": 576,
+      "description": "Tegument protein US22",
+      "retained_aa": 219,
+      "segs": "358-576"
+    }
+  },
+  {
+    "seq_id": "SEQ_00071",
+    "model": "carbon",
+    "seq_length": 102,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "GAxERRxSxVGxψφx[GS]SGTRRGS",
+        "unit_length": 23,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "GAGERRGSAVGALICGSGTRRGS",
+          "GANERRDSDVGPIAHSSGTRRGS"
+        ],
+        "rationale": "Head-to-tail 23-aa tandem duplication sharing 15/23 identical anchor positions (including GA-x-ERR-x-S-x-VG and C-terminal SGTRRGS motifs) plus conserved hydrophobic positions (L/I, I/A).",
+        "verified_instances": [
+          {
+            "subsequence": "GAGERRGSAVGALICGSGTRRGS",
+            "verified": true,
+            "start": 18,
+            "end": 40,
+            "length": 23,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "GANERRDSDVGPIAHSSGTRRGS",
+            "verified": true,
+            "start": 41,
+            "end": 63,
+            "length": 23,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_003",
+    "retained_aa": 102,
+    "uniprot": {
+      "accession": "F5HAE6",
+      "entry_name": "UL15A_HCMVM",
+      "gene_name": "UL15A",
+      "length": 102,
+      "description": "Uncharacterized protein UL15A",
+      "retained_aa": 102,
+      "segs": "1-102"
+    }
+  },
+  {
+    "seq_id": "SEQ_00072",
+    "model": "carbon",
+    "seq_length": 472,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 95,
+    "uniprot": {
+      "accession": "F5HGP1",
+      "entry_name": "GO_HCMVM",
+      "gene_name": "UL74",
+      "length": 472,
+      "description": "Envelope glycoprotein O",
+      "retained_aa": 95,
+      "segs": "222-316"
+    }
+  },
+  {
+    "seq_id": "SEQ_00073",
+    "model": "carbon",
+    "seq_length": 169,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 126,
+    "uniprot": {
+      "accession": "F5HGQ8",
+      "entry_name": "UL138_HCMVM",
+      "gene_name": "UL138",
+      "length": 169,
+      "description": "Protein UL138",
+      "retained_aa": 126,
+      "segs": "44-169"
+    }
+  },
+  {
+    "seq_id": "SEQ_00074",
+    "model": "carbon",
+    "seq_length": 325,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 135,
+    "uniprot": {
+      "accession": "Q6SW66",
+      "entry_name": "UL76_HCMVM",
+      "gene_name": "UL76",
+      "length": 325,
+      "description": "Protein UL76",
+      "retained_aa": 135,
+      "segs": "191-325"
+    }
+  },
+  {
+    "seq_id": "SEQ_00075",
+    "model": "carbon",
+    "seq_length": 388,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 207,
+    "uniprot": {
+      "accession": "Q6SW70",
+      "entry_name": "DUT_HCMVM",
+      "gene_name": "DUT",
+      "length": 388,
+      "description": "Deoxyuridine 5'-triphosphate nucleotidohydrolase",
+      "retained_aa": 207,
+      "segs": "1-126,308-388"
+    }
+  },
+  {
+    "seq_id": "SEQ_00076",
+    "model": "carbon",
+    "seq_length": 272,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "TTT[TQA]+",
+        "unit_length": 5,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "TTTTK",
+          "TTTTR",
+          "TTTQR",
+          "TTTTR",
+          "TTTAK"
+        ],
+        "rationale": "Clustered 5-copy mucin-like repeat array (PTTTTKKPTTTTRTTTTTTQRTTTTRTTTTAKK) in which a conserved TTT[TQA] threonine core is consistently capped at the C-terminus by a basic [KR] residue across short 0-3 aa linkers, with two copies also preceded by proline.",
+        "verified_instances": [
+          {
+            "subsequence": "TTTTK",
+            "verified": true,
+            "start": 147,
+            "end": 151,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "TTTTR",
+            "verified": true,
+            "start": 154,
+            "end": 158,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 2
+          },
+          {
+            "subsequence": "TTTQR",
+            "verified": true,
+            "start": 162,
+            "end": 166,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 3
+          },
+          {
+            "subsequence": "TTTTR",
+            "verified": true,
+            "start": 167,
+            "end": 171,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "TTTAK",
+            "verified": true,
+            "start": 173,
+            "end": 177,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 1
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_003",
+    "retained_aa": 272,
+    "uniprot": {
+      "accession": "Q6SWB9",
+      "entry_name": "UL11P_HCMVM",
+      "gene_name": "UL11",
+      "length": 272,
+      "description": "Protein UL11",
+      "retained_aa": 272,
+      "segs": "1-272"
+    }
+  },
+  {
+    "seq_id": "SEQ_00077",
+    "model": "carbon",
+    "seq_length": 2241,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 527,
+    "uniprot": {
+      "accession": "Q6SW84",
+      "entry_name": "LTP_HCMVM",
+      "gene_name": "UL48",
+      "length": 2241,
+      "description": "Large tegument protein deneddylase",
+      "retained_aa": 527,
+      "segs": "205-418,1124-1259,2043-2219"
+    }
+  },
+  {
+    "seq_id": "SEQ_00078",
+    "model": "carbon",
+    "seq_length": 80,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 70,
+    "uniprot": {
+      "accession": "F5HAK6",
+      "entry_name": "U148B_HCMVM",
+      "gene_name": "UL148B",
+      "length": 80,
+      "description": "Protein UL148B",
+      "retained_aa": 70,
+      "segs": "11-80"
+    }
+  },
+  {
+    "seq_id": "SEQ_00079",
+    "model": "carbon",
+    "seq_length": 104,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 104,
+    "uniprot": {
+      "accession": "F5HHT4",
+      "entry_name": "UL17_HCMVM",
+      "gene_name": "UL17",
+      "length": 104,
+      "description": "Protein UL17",
+      "retained_aa": 104,
+      "segs": "1-104"
+    }
+  },
+  {
+    "seq_id": "SEQ_00080",
+    "model": "carbon",
+    "seq_length": 462,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 357,
+    "uniprot": {
+      "accession": "F5HG95",
+      "entry_name": "US29_HCMVM",
+      "gene_name": "US29",
+      "length": 462,
+      "description": "Uncharacterized protein US29",
+      "retained_aa": 357,
+      "segs": "1-105,211-462"
+    }
+  },
+  {
+    "seq_id": "SEQ_00081",
+    "model": "carbon",
+    "seq_length": 603,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 154,
+    "uniprot": {
+      "accession": "F5H991",
+      "entry_name": "US26_HCMVM",
+      "gene_name": "US26",
+      "length": 603,
+      "description": "Protein US26",
+      "retained_aa": 154,
+      "segs": "450-603"
+    }
+  },
+  {
+    "seq_id": "SEQ_00082",
+    "model": "carbon",
+    "seq_length": 433,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 184,
+    "uniprot": {
+      "accession": "F5HC97",
+      "entry_name": "VPAP_HCMVM",
+      "gene_name": "UL44",
+      "length": 433,
+      "description": "DNA polymerase processivity factor",
+      "retained_aa": 184,
+      "segs": "250-433"
+    }
+  },
+  {
+    "seq_id": "SEQ_00083",
+    "model": "carbon",
+    "seq_length": 941,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 299,
+    "uniprot": {
+      "accession": "Q6SW55",
+      "entry_name": "UL87_HCMVM",
+      "gene_name": "UL87",
+      "length": 941,
+      "description": "Uncharacterized protein UL87",
+      "retained_aa": 299,
+      "segs": "316-543,871-941"
+    }
+  },
+  {
+    "seq_id": "SEQ_00084",
+    "model": "carbon",
+    "seq_length": 636,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 119,
+    "uniprot": {
+      "accession": "Q6SW65",
+      "entry_name": "CVC2_HCMVM",
+      "gene_name": "CVC2",
+      "length": 636,
+      "description": "Capsid vertex component 2",
+      "retained_aa": 119,
+      "segs": "70-188"
+    }
+  },
+  {
+    "seq_id": "SEQ_00085",
+    "model": "carbon",
+    "seq_length": 183,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 124,
+    "uniprot": {
+      "accession": "F5HD03",
+      "entry_name": "US32_HCMVM",
+      "gene_name": "US32",
+      "length": 183,
+      "description": "Protein US32",
+      "retained_aa": 124,
+      "segs": "60-183"
+    }
+  },
+  {
+    "seq_id": "SEQ_00086",
+    "model": "carbon",
+    "seq_length": 491,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 192,
+    "uniprot": {
+      "accession": "F5HCM1",
+      "entry_name": "VIE1_HCMVM",
+      "gene_name": "UL123",
+      "length": 491,
+      "description": "Immediate early protein IE1",
+      "retained_aa": 192,
+      "segs": "1-56,356-491"
+    }
+  },
+  {
+    "seq_id": "SEQ_00087",
+    "model": "carbon",
+    "seq_length": 338,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 165,
+    "uniprot": {
+      "accession": "Q6RJQ3",
+      "entry_name": "UL141_HCMVM",
+      "gene_name": "UL141",
+      "length": 338,
+      "description": "Protein UL141",
+      "retained_aa": 165,
+      "segs": "1-57,231-338"
+    }
+  },
+  {
+    "seq_id": "SEQ_00088",
+    "model": "carbon",
+    "seq_length": 639,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 580,
+    "uniprot": {
+      "accession": "Q6SW05",
+      "entry_name": "UL150_HCMVM",
+      "gene_name": "UL150",
+      "length": 639,
+      "description": "Uncharacterized protein UL150",
+      "retained_aa": 580,
+      "segs": "1-346,406-639"
+    }
+  },
+  {
+    "seq_id": "SEQ_00089",
+    "model": "carbon",
+    "seq_length": 163,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 123,
+    "uniprot": {
+      "accession": "F5HEF3",
+      "entry_name": "US34_HCMVM",
+      "gene_name": "US34",
+      "length": 163,
+      "description": "Protein US34",
+      "retained_aa": 123,
+      "segs": "1-123"
+    }
+  },
+  {
+    "seq_id": "SEQ_00090",
+    "model": "carbon",
+    "seq_length": 338,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 146,
+    "uniprot": {
+      "accession": "F5H9Z4",
+      "entry_name": "UL20_HCMVM",
+      "gene_name": "UL20",
+      "length": 338,
+      "description": "Membrane protein UL20",
+      "retained_aa": 146,
+      "segs": "1-56,249-338"
+    }
+  },
+  {
+    "seq_id": "SEQ_00091",
+    "model": "carbon",
+    "seq_length": 64,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 64,
+    "uniprot": {
+      "accession": "Q6SVX3",
+      "entry_name": "US34A_HCMVM",
+      "gene_name": "US34A",
+      "length": 64,
+      "description": "Uncharacterized protein US34A",
+      "retained_aa": 64,
+      "segs": "1-64"
+    }
+  },
+  {
+    "seq_id": "SEQ_00092",
+    "model": "carbon",
+    "seq_length": 310,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 221,
+    "uniprot": {
+      "accession": "Q6SWD5",
+      "entry_name": "IR01_HCMVM",
+      "gene_name": "RL1",
+      "length": 310,
+      "description": "Protein RL1",
+      "retained_aa": 221,
+      "segs": "1-107,186-299"
+    }
+  },
+  {
+    "seq_id": "SEQ_00093",
+    "model": "carbon",
+    "seq_length": 111,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 63,
+    "uniprot": {
+      "accession": "F5HFJ8",
+      "entry_name": "UL91_HCMVM",
+      "gene_name": "UL91",
+      "length": 111,
+      "description": "Protein UL91",
+      "retained_aa": 63,
+      "segs": "49-111"
+    }
+  },
+  {
+    "seq_id": "SEQ_00094",
+    "model": "carbon",
+    "seq_length": 668,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 373,
+    "uniprot": {
+      "accession": "Q6SW79",
+      "entry_name": "UL52_HCMVM",
+      "gene_name": "UL52",
+      "length": 668,
+      "description": "Packaging protein UL32 homolog",
+      "retained_aa": 373,
+      "segs": "1-198,370-464,491-570"
+    }
+  },
+  {
+    "seq_id": "SEQ_00095",
+    "model": "carbon",
+    "seq_length": 138,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 138,
+    "uniprot": {
+      "accession": "Q6SW14",
+      "entry_name": "UL139_HCMVM",
+      "gene_name": "UL139",
+      "length": 138,
+      "description": "Membrane glycoprotein UL139",
+      "retained_aa": 138,
+      "segs": "1-138"
+    }
+  },
+  {
+    "seq_id": "SEQ_00096",
+    "model": "carbon",
+    "seq_length": 423,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_003",
+    "retained_aa": 113,
+    "uniprot": {
+      "accession": "Q6SW89",
+      "entry_name": "UL43_HCMVM",
+      "gene_name": "UL43",
+      "length": 423,
+      "description": "Tegument protein UL43",
+      "retained_aa": 113,
+      "segs": "1-113"
+    }
+  },
+  {
+    "seq_id": "SEQ_00097",
+    "model": "carbon",
+    "seq_length": 431,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 96,
+    "uniprot": {
+      "accession": "F5HET1",
+      "entry_name": "UL78_HCMVM",
+      "gene_name": "UL78",
+      "length": 431,
+      "description": "Protein UL78",
+      "retained_aa": 96,
+      "segs": "336-431"
+    }
+  },
+  {
+    "seq_id": "SEQ_00098",
+    "model": "carbon",
+    "seq_length": 80,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 59,
+    "uniprot": {
+      "accession": "F5HE74",
+      "entry_name": "U148A_HCMVM",
+      "gene_name": "UL148A",
+      "length": 80,
+      "description": "Protein UL148A",
+      "retained_aa": 59,
+      "segs": "22-80"
+    }
+  },
+  {
+    "seq_id": "SEQ_00099",
+    "model": "carbon",
+    "seq_length": 161,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 103,
+    "uniprot": {
+      "accession": "F5HAM4",
+      "entry_name": "US31_HCMVM",
+      "gene_name": "US31",
+      "length": 161,
+      "description": "Uncharacterized protein US31",
+      "retained_aa": 103,
+      "segs": "59-161"
+    }
+  },
+  {
+    "seq_id": "SEQ_00100",
+    "model": "carbon",
+    "seq_length": 270,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 270,
+    "uniprot": {
+      "accession": "F5HGU6",
+      "entry_name": "UL132_HCMVM",
+      "gene_name": "UL132",
+      "length": 270,
+      "description": "Envelope glycoprotein UL132",
+      "retained_aa": 270,
+      "segs": "1-270"
+    }
+  },
+  {
+    "seq_id": "SEQ_00101",
+    "model": "carbon",
+    "seq_length": 697,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 190,
+    "uniprot": {
+      "accession": "F5HBR4",
+      "entry_name": "PORTL_HCMVM",
+      "gene_name": "UL104",
+      "length": 697,
+      "description": "Portal protein",
+      "retained_aa": 190,
+      "segs": "352-449,606-697"
+    }
+  },
+  {
+    "seq_id": "SEQ_00102",
+    "model": "carbon",
+    "seq_length": 946,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 107,
+    "uniprot": {
+      "accession": "F5HG51",
+      "entry_name": "PRIM_HCMVM",
+      "gene_name": "UL70",
+      "length": 946,
+      "description": "DNA primase",
+      "retained_aa": 107,
+      "segs": "548-654"
+    }
+  },
+  {
+    "seq_id": "SEQ_00103",
+    "model": "carbon",
+    "seq_length": 354,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "F5HF62",
+      "entry_name": "US28_HCMVM",
+      "gene_name": "US28",
+      "length": 354,
+      "description": "Envelope protein US28",
+      "retained_aa": 62,
+      "segs": "293-354"
+    }
+  },
+  {
+    "seq_id": "SEQ_00104",
+    "model": "carbon",
+    "seq_length": 95,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 95,
+    "uniprot": {
+      "accession": "F5HF23",
+      "entry_name": "RL5A_HCMVM",
+      "gene_name": "RL5A",
+      "length": 95,
+      "description": "Protein RL5A",
+      "retained_aa": 95,
+      "segs": "1-95"
+    }
+  },
+  {
+    "seq_id": "SEQ_00105",
+    "model": "carbon",
+    "seq_length": 166,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 121,
+    "uniprot": {
+      "accession": "Q6SWC5",
+      "entry_name": "UL05_HCMVM",
+      "gene_name": "UL5",
+      "length": 166,
+      "description": "Protein UL5",
+      "retained_aa": 121,
+      "segs": "1-121"
+    }
+  },
+  {
+    "seq_id": "SEQ_00106",
+    "model": "carbon",
+    "seq_length": 278,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 69,
+    "uniprot": {
+      "accession": "F5HCH8",
+      "entry_name": "GL_HCMVM",
+      "gene_name": "gL",
+      "length": 278,
+      "description": "Envelope glycoprotein L",
+      "retained_aa": 69,
+      "segs": "1-69"
+    }
+  },
+  {
+    "seq_id": "SEQ_00107",
+    "model": "carbon",
+    "seq_length": 75,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 75,
+    "uniprot": {
+      "accession": "F5H8R0",
+      "entry_name": "U147A_HCMVM",
+      "gene_name": "UL147A",
+      "length": 75,
+      "description": "Uncharacterized protein UL147A",
+      "retained_aa": 75,
+      "segs": "1-75"
+    }
+  },
+  {
+    "seq_id": "SEQ_00108",
+    "model": "carbon",
+    "seq_length": 230,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 55,
+    "uniprot": {
+      "accession": "F5HG68",
+      "entry_name": "UL16P_HCMVM",
+      "gene_name": "UL16",
+      "length": 230,
+      "description": "Protein UL16",
+      "retained_aa": 55,
+      "segs": "1-55"
+    }
+  },
+  {
+    "seq_id": "SEQ_00109",
+    "model": "carbon",
+    "seq_length": 412,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 103,
+    "uniprot": {
+      "accession": "Q6SW98",
+      "entry_name": "UL33_HCMVM",
+      "gene_name": "UL33",
+      "length": 412,
+      "description": "G protein-coupled receptor homolog UL33",
+      "retained_aa": 103,
+      "segs": "310-412"
+    }
+  },
+  {
+    "seq_id": "SEQ_00110",
+    "model": "carbon",
+    "seq_length": 1235,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 227,
+    "uniprot": {
+      "accession": "F5HDQ6",
+      "entry_name": "DNBI_HCMVM",
+      "gene_name": "DBP",
+      "length": 1235,
+      "description": "Major DNA-binding protein",
+      "retained_aa": 227,
+      "segs": "501-619,1128-1235"
+    }
+  },
+  {
+    "seq_id": "SEQ_00111",
+    "model": "carbon",
+    "seq_length": 90,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 90,
+    "uniprot": {
+      "accession": "F7V995",
+      "entry_name": "RL8A_HCMVM",
+      "gene_name": "RL8A",
+      "length": 90,
+      "description": "Protein RL8A",
+      "retained_aa": 90,
+      "segs": "1-90"
+    }
+  },
+  {
+    "seq_id": "SEQ_00112",
+    "model": "carbon",
+    "seq_length": 594,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 194,
+    "uniprot": {
+      "accession": "Q6SW50",
+      "entry_name": "CVC1_HCMVM",
+      "gene_name": "CVC1",
+      "length": 594,
+      "description": "Capsid vertex component 1",
+      "retained_aa": 194,
+      "segs": "25-107,157-267"
+    }
+  },
+  {
+    "seq_id": "SEQ_00113",
+    "model": "carbon",
+    "seq_length": 308,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 308,
+    "uniprot": {
+      "accession": "F5HAQ7",
+      "entry_name": "UL135_HCMVM",
+      "gene_name": "UL135",
+      "length": 308,
+      "description": "Protein UL135",
+      "retained_aa": 308,
+      "segs": "1-308"
+    }
+  },
+  {
+    "seq_id": "SEQ_00114",
+    "model": "carbon",
+    "seq_length": 570,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 171,
+    "uniprot": {
+      "accession": "Q6SW82",
+      "entry_name": "UL49_HCMVM",
+      "gene_name": "UL49",
+      "length": 570,
+      "description": "Protein UL49",
+      "retained_aa": 171,
+      "segs": "1-91,272-351"
+    }
+  },
+  {
+    "seq_id": "SEQ_00115",
+    "model": "carbon",
+    "seq_length": 176,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 60,
+    "uniprot": {
+      "accession": "F5HC71",
+      "entry_name": "IL10H_HCMVM",
+      "gene_name": "UL111A",
+      "length": 176,
+      "description": "Viral interleukin-10 homolog",
+      "retained_aa": 60,
+      "segs": "1-60"
+    }
+  },
+  {
+    "seq_id": "SEQ_00116",
+    "model": "carbon",
+    "seq_length": 376,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 191,
+    "uniprot": {
+      "accession": "F5HFZ4",
+      "entry_name": "NEC1_HCMVM",
+      "gene_name": "NEC1",
+      "length": 376,
+      "description": "Nuclear egress protein 1",
+      "retained_aa": 191,
+      "segs": "1-82,268-376"
+    }
+  },
+  {
+    "seq_id": "SEQ_00117",
+    "model": "carbon",
+    "seq_length": 222,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 71,
+    "uniprot": {
+      "accession": "F5HGG3",
+      "entry_name": "UL26_HCMVM",
+      "gene_name": "UL26",
+      "length": 222,
+      "description": "Tegument protein UL26",
+      "retained_aa": 71,
+      "segs": "1-71"
+    }
+  },
+  {
+    "seq_id": "SEQ_00118",
+    "model": "carbon",
+    "seq_length": 135,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 109,
+    "uniprot": {
+      "accession": "F5HHQ0",
+      "entry_name": "GN_HCMVM",
+      "gene_name": "gN",
+      "length": 135,
+      "description": "Envelope glycoprotein N",
+      "retained_aa": 109,
+      "segs": "1-109"
+    }
+  },
+  {
+    "seq_id": "SEQ_00119",
+    "model": "carbon",
+    "seq_length": 700,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 134,
+    "uniprot": {
+      "accession": "Q6SWA3",
+      "entry_name": "UL298_HCMVM",
+      "gene_name": "UL29",
+      "length": 700,
+      "description": "Protein UL29/28",
+      "retained_aa": 134,
+      "segs": "1-62,629-700"
+    }
+  },
+  {
+    "seq_id": "SEQ_00120",
+    "model": "carbon",
+    "seq_length": 907,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 248,
+    "uniprot": {
+      "accession": "F5HB53",
+      "entry_name": "GB_HCMVM",
+      "gene_name": "gB",
+      "length": 907,
+      "description": "Envelope glycoprotein B",
+      "retained_aa": 248,
+      "segs": "1-93,753-907"
+    }
+  },
+  {
+    "seq_id": "SEQ_00121",
+    "model": "carbon",
+    "seq_length": 227,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 68,
+    "uniprot": {
+      "accession": "F5HB52",
+      "entry_name": "US08_HCMVM",
+      "gene_name": "US8",
+      "length": 227,
+      "description": "Membrane glycoprotein US8",
+      "retained_aa": 68,
+      "segs": "1-68"
+    }
+  },
+  {
+    "seq_id": "SEQ_00122",
+    "model": "carbon",
+    "seq_length": 873,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_004",
+    "retained_aa": 203,
+    "uniprot": {
+      "accession": "F5HIG1",
+      "entry_name": "HEPA_HCMVM",
+      "gene_name": "UL102",
+      "length": 873,
+      "description": "DNA helicase/primase complex-associated protein",
+      "retained_aa": 203,
+      "segs": "598-696,770-873"
+    }
+  }
+]

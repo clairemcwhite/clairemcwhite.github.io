@@ -1,0 +1,1669 @@
+[
+  {
+    "seq_id": "SEQ_00001",
+    "model": "carbon",
+    "seq_length": 159,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 145,
+    "uniprot": {
+      "accession": "O09802",
+      "entry_name": "US8A_HHV11",
+      "gene_name": "US8.5",
+      "length": 159,
+      "description": "Protein US8.5",
+      "retained_aa": 145,
+      "segs": "1-145"
+    }
+  },
+  {
+    "seq_id": "SEQ_00002",
+    "model": "carbon",
+    "seq_length": 488,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 244,
+    "uniprot": {
+      "accession": "P10226",
+      "entry_name": "PAP_HHV11",
+      "gene_name": "UL42",
+      "length": 488,
+      "description": "DNA polymerase processivity factor",
+      "retained_aa": 244,
+      "segs": "1-55,300-488"
+    }
+  },
+  {
+    "seq_id": "SEQ_00003",
+    "model": "carbon",
+    "seq_length": 3164,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "DPPSA",
+        "unit_length": 5,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "DPPSA",
+          "DPPSA",
+          "DPPSA"
+        ],
+        "rationale": "Three identical head-to-tail tandem copies of the 5-residue DPPSA motif occur within a proline-rich disordered segment (TDPPSADPPSADPPSA), immediately followed by a degenerate variant (IPPPPPSA).",
+        "verified_instances": [
+          {
+            "subsequence": "DPPSA",
+            "verified": true,
+            "start": 367,
+            "end": 371,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "DPPSA",
+            "verified": true,
+            "start": 372,
+            "end": 376,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "DPPSA",
+            "verified": true,
+            "start": 377,
+            "end": 381,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 1188,
+    "uniprot": {
+      "accession": "P10220",
+      "entry_name": "LTP_HHV11",
+      "gene_name": "UL36",
+      "length": 3164,
+      "description": "Large tegument protein deneddylase",
+      "retained_aa": 1188,
+      "segs": "1-88,267-546,744-823,2268-2361,2493-3138"
+    }
+  },
+  {
+    "seq_id": "SEQ_00004",
+    "model": "carbon",
+    "seq_length": 334,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 131,
+    "uniprot": {
+      "accession": "P10186",
+      "entry_name": "UNG_HHV11",
+      "gene_name": "UL2",
+      "length": 334,
+      "description": "Uracil-DNA glycosylase",
+      "retained_aa": 131,
+      "segs": "1-131"
+    }
+  },
+  {
+    "seq_id": "SEQ_00005",
+    "model": "carbon",
+    "seq_length": 904,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 240,
+    "uniprot": {
+      "accession": "P10211",
+      "entry_name": "GB_HHV11",
+      "gene_name": "gB",
+      "length": 904,
+      "description": "Envelope glycoprotein B",
+      "retained_aa": 240,
+      "segs": "1-113,778-904"
+    }
+  },
+  {
+    "seq_id": "SEQ_00006",
+    "model": "carbon",
+    "seq_length": 490,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 287,
+    "uniprot": {
+      "accession": "P06492",
+      "entry_name": "VP16_HHV11",
+      "gene_name": "UL48",
+      "length": 490,
+      "description": "Tegument protein VP16",
+      "retained_aa": 287,
+      "segs": "1-82,286-490"
+    }
+  },
+  {
+    "seq_id": "SEQ_00007",
+    "model": "carbon",
+    "seq_length": 373,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 63,
+    "uniprot": {
+      "accession": "P10200",
+      "entry_name": "CEP2_HHV11",
+      "gene_name": "UL16",
+      "length": 373,
+      "description": "Cytoplasmic envelopment protein 2",
+      "retained_aa": 63,
+      "segs": "1-63"
+    }
+  },
+  {
+    "seq_id": "SEQ_00008",
+    "model": "carbon",
+    "seq_length": 306,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 74,
+    "uniprot": {
+      "accession": "P10215",
+      "entry_name": "NEC1_HHV11",
+      "gene_name": "NEC1",
+      "length": 306,
+      "description": "Nuclear egress protein 1",
+      "retained_aa": 74,
+      "segs": "1-74"
+    }
+  },
+  {
+    "seq_id": "SEQ_00009",
+    "model": "carbon",
+    "seq_length": 172,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 135,
+    "uniprot": {
+      "accession": "P10229",
+      "entry_name": "EV45_HHV11",
+      "gene_name": "UL45",
+      "length": 172,
+      "description": "Envelope protein UL45",
+      "retained_aa": 135,
+      "segs": "1-135"
+    }
+  },
+  {
+    "seq_id": "SEQ_00010",
+    "model": "carbon",
+    "seq_length": 199,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 84,
+    "uniprot": {
+      "accession": "P10188",
+      "entry_name": "NP04_HHV11",
+      "gene_name": "UL4",
+      "length": 199,
+      "description": "Nuclear protein UL4",
+      "retained_aa": 84,
+      "segs": "116-199"
+    }
+  },
+  {
+    "seq_id": "SEQ_00011",
+    "model": "carbon",
+    "seq_length": 1123,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 180,
+    "uniprot": {
+      "accession": "P10221",
+      "entry_name": "ITP_HHV11",
+      "gene_name": "UL37",
+      "length": 1123,
+      "description": "Inner tegument protein",
+      "retained_aa": 180,
+      "segs": "1-77,1021-1123"
+    }
+  },
+  {
+    "seq_id": "SEQ_00012",
+    "model": "carbon",
+    "seq_length": 550,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[AG]xP[PT]H",
+        "unit_length": 5,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "AEPTH",
+          "GAPPH",
+          "APPTH"
+        ],
+        "rationale": "Three clustered 5-aa His/Pro-anchored copies within an 18-residue disordered linker segment (separated by 3-aa and 0-aa linkers) sharing invariant P3 and H5 anchors with [AG] at position 1 and [PT] at position 4.",
+        "verified_instances": [
+          {
+            "subsequence": "AEPTH",
+            "verified": true,
+            "start": 398,
+            "end": 402,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "GAPPH",
+            "verified": true,
+            "start": 406,
+            "end": 410,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 3
+          },
+          {
+            "subsequence": "APPTH",
+            "verified": true,
+            "start": 411,
+            "end": 415,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 293,
+    "uniprot": {
+      "accession": "P04488",
+      "entry_name": "GE_HHV11",
+      "gene_name": "gE",
+      "length": 550,
+      "description": "Envelope glycoprotein E",
+      "retained_aa": 293,
+      "segs": "137-241,363-550"
+    }
+  },
+  {
+    "seq_id": "SEQ_00013",
+    "model": "carbon",
+    "seq_length": 512,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 317,
+    "uniprot": {
+      "accession": "P10238",
+      "entry_name": "ICP27_HHV11",
+      "gene_name": "UL54",
+      "length": 512,
+      "description": "mRNA export factor",
+      "retained_aa": 317,
+      "segs": "1-317"
+    }
+  },
+  {
+    "seq_id": "SEQ_00014",
+    "model": "carbon",
+    "seq_length": 269,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 106,
+    "uniprot": {
+      "accession": "P10208",
+      "entry_name": "UL24_HHV11",
+      "gene_name": "UL24",
+      "length": 269,
+      "description": "Protein UL24",
+      "retained_aa": 106,
+      "segs": "164-269"
+    }
+  },
+  {
+    "seq_id": "SEQ_00015",
+    "model": "carbon",
+    "seq_length": 244,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 107,
+    "uniprot": {
+      "accession": "P10235",
+      "entry_name": "TEG7_HHV11",
+      "gene_name": "UL51",
+      "length": 244,
+      "description": "Tegument protein UL51",
+      "retained_aa": 107,
+      "segs": "138-244"
+    }
+  },
+  {
+    "seq_id": "SEQ_00016",
+    "model": "carbon",
+    "seq_length": 511,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PTSTP",
+        "unit_length": 5,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "PTSTP",
+          "PTSTP",
+          "PTSTP"
+        ],
+        "rationale": "Three identical 5-aa PTSTP pentapeptide copies anchored by flanking prolines (with an adjacent degenerate PPTTP copy) occur with variable linkers (23 aa and 3 aa) within a Thr/Ser/Pro-enriched mucin-like disordered region.",
+        "verified_instances": [
+          {
+            "subsequence": "PTSTP",
+            "verified": true,
+            "start": 62,
+            "end": 66,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PTSTP",
+            "verified": true,
+            "start": 90,
+            "end": 94,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 23
+          },
+          {
+            "subsequence": "PTSTP",
+            "verified": true,
+            "start": 98,
+            "end": 102,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 3
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 150,
+    "uniprot": {
+      "accession": "P10228",
+      "entry_name": "GC_HHV11",
+      "gene_name": "gC",
+      "length": 511,
+      "description": "Envelope glycoprotein C",
+      "retained_aa": 150,
+      "segs": "1-150"
+    }
+  },
+  {
+    "seq_id": "SEQ_00017",
+    "model": "carbon",
+    "seq_length": 376,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 61,
+    "uniprot": {
+      "accession": "P0DTH5",
+      "entry_name": "KITH_HHV11",
+      "gene_name": "TK",
+      "length": 376,
+      "description": "Thymidine kinase",
+      "retained_aa": 61,
+      "segs": "1-61"
+    }
+  },
+  {
+    "seq_id": "SEQ_00018",
+    "model": "carbon",
+    "seq_length": 1235,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 323,
+    "uniprot": {
+      "accession": "P04293",
+      "entry_name": "DPOL_HHV11",
+      "gene_name": "UL30",
+      "length": 1235,
+      "description": "DNA polymerase catalytic subunit",
+      "retained_aa": 323,
+      "segs": "1-124,613-721,1072-1161"
+    }
+  },
+  {
+    "seq_id": "SEQ_00019",
+    "model": "carbon",
+    "seq_length": 90,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 71,
+    "uniprot": {
+      "accession": "P06481",
+      "entry_name": "US9_HHV11",
+      "gene_name": "US9",
+      "length": 90,
+      "description": "Envelope protein US9",
+      "retained_aa": 71,
+      "segs": "1-71"
+    }
+  },
+  {
+    "seq_id": "SEQ_00020",
+    "model": "carbon",
+    "seq_length": 112,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 112,
+    "uniprot": {
+      "accession": "P10219",
+      "entry_name": "SCP_HHV11",
+      "gene_name": "SCP",
+      "length": 112,
+      "description": "Small capsomere-interacting protein",
+      "retained_aa": 112,
+      "segs": "1-112"
+    }
+  },
+  {
+    "seq_id": "SEQ_00021",
+    "model": "carbon",
+    "seq_length": 626,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 154,
+    "uniprot": {
+      "accession": "P04294",
+      "entry_name": "AN_HHV11",
+      "gene_name": "UL12",
+      "length": 626,
+      "description": "Alkaline nuclease",
+      "retained_aa": 154,
+      "segs": "1-154"
+    }
+  },
+  {
+    "seq_id": "SEQ_00022",
+    "model": "carbon",
+    "seq_length": 234,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[DS][PGH][PL]P[PT]Y[ADS]",
+        "unit_length": 7,
+        "spacing": "dispersed",
+        "sequence_context": "mixed",
+        "confidence": "high",
+        "instances": [
+          "DPPPPYD",
+          "DPPPPYS",
+          "SGLPTYA",
+          "DHPPTYA"
+        ],
+        "rationale": "Four dispersed copies of a PY-type motif anchored by invariant P4 and Y6, constrained [PL]3 and [PT]5 core positions, and N-terminal [DS]1 / C-terminal [ADS]7 flanking residues.",
+        "verified_instances": [
+          {
+            "subsequence": "DPPPPYD",
+            "verified": true,
+            "start": 21,
+            "end": 27,
+            "length": 7,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "DPPPPYS",
+            "verified": true,
+            "start": 47,
+            "end": 53,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 19
+          },
+          {
+            "subsequence": "SGLPTYA",
+            "verified": true,
+            "start": 131,
+            "end": 137,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 77
+          },
+          {
+            "subsequence": "DHPPTYA",
+            "verified": true,
+            "start": 142,
+            "end": 148,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 4
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 234,
+    "uniprot": {
+      "accession": "P10240",
+      "entry_name": "UL56_HHV11",
+      "gene_name": "UL56",
+      "length": 234,
+      "description": "Protein UL56",
+      "retained_aa": 234,
+      "segs": "1-234"
+    }
+  },
+  {
+    "seq_id": "SEQ_00023",
+    "model": "carbon",
+    "seq_length": 390,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PSTT[IT][PS][AT]",
+        "unit_length": 7,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "PSTTTST",
+          "PSTTIPA",
+          "PSTTIPA"
+        ],
+        "rationale": "Three head-to-tail tandem 7-residue repeats in a Pro/Ser/Thr-rich disordered segment sharing an invariant PSTT N-terminal block, including two identical PSTTIPA copies.",
+        "verified_instances": [
+          {
+            "subsequence": "PSTTTST",
+            "verified": true,
+            "start": 210,
+            "end": 216,
+            "length": 7,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PSTTIPA",
+            "verified": true,
+            "start": 217,
+            "end": 223,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PSTTIPA",
+            "verified": true,
+            "start": 224,
+            "end": 230,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 280,
+    "uniprot": {
+      "accession": "P06487",
+      "entry_name": "GI_HHV11",
+      "gene_name": "gI",
+      "length": 390,
+      "description": "Envelope glycoprotein I",
+      "retained_aa": 280,
+      "segs": "1-55,166-390"
+    }
+  },
+  {
+    "seq_id": "SEQ_00024",
+    "model": "carbon",
+    "seq_length": 92,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 72,
+    "uniprot": {
+      "accession": "P06480",
+      "entry_name": "GJ_HHV11",
+      "gene_name": "gJ",
+      "length": 92,
+      "description": "Envelope glycoprotein J",
+      "retained_aa": 72,
+      "segs": "1-72"
+    }
+  },
+  {
+    "seq_id": "SEQ_00025",
+    "model": "carbon",
+    "seq_length": 301,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 275,
+    "uniprot": {
+      "accession": "P10233",
+      "entry_name": "VP22_HHV11",
+      "gene_name": "UL49",
+      "length": 301,
+      "description": "Tegument protein VP22",
+      "retained_aa": 275,
+      "segs": "1-211,238-301"
+    }
+  },
+  {
+    "seq_id": "SEQ_00026",
+    "model": "carbon",
+    "seq_length": 596,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 256,
+    "uniprot": {
+      "accession": "P10216",
+      "entry_name": "UL32_HHV11",
+      "gene_name": "UL32",
+      "length": 596,
+      "description": "Packaging protein UL32",
+      "retained_aa": 256,
+      "segs": "41-136,195-354"
+    }
+  },
+  {
+    "seq_id": "SEQ_00027",
+    "model": "carbon",
+    "seq_length": 676,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 77,
+    "uniprot": {
+      "accession": "P10190",
+      "entry_name": "PORTL_HHV11",
+      "gene_name": "UL6",
+      "length": 676,
+      "description": "Portal protein",
+      "retained_aa": 77,
+      "segs": "600-676"
+    }
+  },
+  {
+    "seq_id": "SEQ_00028",
+    "model": "carbon",
+    "seq_length": 394,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 146,
+    "uniprot": {
+      "accession": "Q69091",
+      "entry_name": "GD_HHV11",
+      "gene_name": "gD",
+      "length": 394,
+      "description": "Envelope glycoprotein D",
+      "retained_aa": 146,
+      "segs": "249-394"
+    }
+  },
+  {
+    "seq_id": "SEQ_00029",
+    "model": "carbon",
+    "seq_length": 88,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 88,
+    "uniprot": {
+      "accession": "P03170",
+      "entry_name": "ICP47_HHV11",
+      "gene_name": "US12",
+      "length": 88,
+      "description": "ICP47 protein",
+      "retained_aa": 88,
+      "segs": "1-88"
+    }
+  },
+  {
+    "seq_id": "SEQ_00030",
+    "model": "carbon",
+    "seq_length": 882,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 56,
+    "uniprot": {
+      "accession": "P10189",
+      "entry_name": "HELI_HHV11",
+      "gene_name": "HELI",
+      "length": 882,
+      "description": "DNA replication helicase",
+      "retained_aa": 56,
+      "segs": "1-56"
+    }
+  },
+  {
+    "seq_id": "SEQ_00031",
+    "model": "carbon",
+    "seq_length": 91,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 91,
+    "uniprot": {
+      "accession": "O09800",
+      "entry_name": "GN_HHV11",
+      "gene_name": "gN",
+      "length": 91,
+      "description": "Envelope glycoprotein N",
+      "retained_aa": 91,
+      "segs": "1-91"
+    }
+  },
+  {
+    "seq_id": "SEQ_00032",
+    "model": "carbon",
+    "seq_length": 312,
+    "has_repeat": false,
+    "flags": [
+      "collagen_gxy"
+    ],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 196,
+    "uniprot": {
+      "accession": "P06486",
+      "entry_name": "US10_HHV11",
+      "gene_name": "US10",
+      "length": 312,
+      "description": "Virion protein US10",
+      "retained_aa": 196,
+      "segs": "1-196"
+    }
+  },
+  {
+    "seq_id": "SEQ_00033",
+    "model": "carbon",
+    "seq_length": 838,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 138,
+    "uniprot": {
+      "accession": "P06477",
+      "entry_name": "GH_HHV11",
+      "gene_name": "gH",
+      "length": 838,
+      "description": "Envelope glycoprotein H",
+      "retained_aa": 138,
+      "segs": "93-230"
+    }
+  },
+  {
+    "seq_id": "SEQ_00034",
+    "model": "carbon",
+    "seq_length": 248,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 207,
+    "uniprot": {
+      "accession": "P36313",
+      "entry_name": "ICP34_HHV11",
+      "gene_name": "ICP34.5",
+      "length": 248,
+      "description": "Neurovirulence factor ICP34.5",
+      "retained_aa": 207,
+      "segs": "1-207"
+    }
+  },
+  {
+    "seq_id": "SEQ_00035",
+    "model": "carbon",
+    "seq_length": 473,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "-P[IV]Y[DS][ET]V",
+        "unit_length": 7,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "EPIYDEV",
+          "DPIYDTV",
+          "DPVYSTV"
+        ],
+        "rationale": "Three dispersed 7-residue copies in the C-terminal disordered tail anchored by invariant P2, Y4, and V7, a strictly acidic first position (D/E), and aliphatic beta-branched [IV]3 plus [DS]5[ET]6 positions.",
+        "verified_instances": [
+          {
+            "subsequence": "EPIYDEV",
+            "verified": true,
+            "start": 420,
+            "end": 426,
+            "length": 7,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "DPIYDTV",
+            "verified": true,
+            "start": 448,
+            "end": 454,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 21
+          },
+          {
+            "subsequence": "DPVYSTV",
+            "verified": true,
+            "start": 464,
+            "end": 470,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 9
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 132,
+    "uniprot": {
+      "accession": "P04288",
+      "entry_name": "GM_HHV11",
+      "gene_name": "gM",
+      "length": 473,
+      "description": "Envelope glycoprotein M",
+      "retained_aa": 132,
+      "segs": "342-473"
+    }
+  },
+  {
+    "seq_id": "SEQ_00036",
+    "model": "carbon",
+    "seq_length": 535,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 132,
+    "uniprot": {
+      "accession": "P10205",
+      "entry_name": "TEG4_HHV11",
+      "gene_name": "UL21",
+      "length": 535,
+      "description": "Tegument protein UL21",
+      "retained_aa": 132,
+      "segs": "176-307"
+    }
+  },
+  {
+    "seq_id": "SEQ_00037",
+    "model": "carbon",
+    "seq_length": 1298,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 1011,
+    "uniprot": {
+      "accession": "P08392",
+      "entry_name": "ICP4_HHV11",
+      "gene_name": "ICP4",
+      "length": 1298,
+      "description": "Major viral transcription factor ICP4",
+      "retained_aa": 1011,
+      "segs": "1-382,458-645,648-980,1191-1298"
+    }
+  },
+  {
+    "seq_id": "SEQ_00038",
+    "model": "carbon",
+    "seq_length": 489,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 336,
+    "uniprot": {
+      "accession": "P10225",
+      "entry_name": "SHUT_HHV11",
+      "gene_name": "UL41",
+      "length": 489,
+      "description": "Virion host shutoff protein",
+      "retained_aa": 336,
+      "segs": "1-189,256-402"
+    }
+  },
+  {
+    "seq_id": "SEQ_00039",
+    "model": "carbon",
+    "seq_length": 291,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 89,
+    "uniprot": {
+      "accession": "P06485",
+      "entry_name": "US02_HHV11",
+      "gene_name": "US2",
+      "length": 291,
+      "description": "Protein US2",
+      "retained_aa": 89,
+      "segs": "203-291"
+    }
+  },
+  {
+    "seq_id": "SEQ_00040",
+    "model": "carbon",
+    "seq_length": 693,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PxxRRRR[AE][SG]",
+        "unit_length": 9,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "PAGRRRRAS",
+          "PPVRRRREG",
+          "PRARRRRAS"
+        ],
+        "rationale": "Three 9-aa copies in the N-terminal Pro/Arg/Ser-rich disordered region share a fixed N-terminal P anchor at -3 relative to an invariant RRRR tetrabasic core and a constrained [AE][SG] C-terminal dipeptide, with one N-terminal copy separated by 45 aa from a head-to-tail tandem pair.",
+        "verified_instances": [
+          {
+            "subsequence": "PAGRRRRAS",
+            "verified": true,
+            "start": 6,
+            "end": 14,
+            "length": 9,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PPVRRRREG",
+            "verified": true,
+            "start": 60,
+            "end": 68,
+            "length": 9,
+            "status": "in_order",
+            "linker_from_prev": 45
+          },
+          {
+            "subsequence": "PRARRRRAS",
+            "verified": true,
+            "start": 69,
+            "end": 77,
+            "length": 9,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 203,
+    "uniprot": {
+      "accession": "P10231",
+      "entry_name": "TEG5_HHV11",
+      "gene_name": "UL47",
+      "length": 693,
+      "description": "Tegument protein UL47",
+      "retained_aa": 203,
+      "segs": "1-203"
+    }
+  },
+  {
+    "seq_id": "SEQ_00041",
+    "model": "carbon",
+    "seq_length": 785,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 114,
+    "uniprot": {
+      "accession": "P10212",
+      "entry_name": "TRM1_HHV11",
+      "gene_name": "TRM1",
+      "length": 785,
+      "description": "Tripartite terminase subunit 1",
+      "retained_aa": 114,
+      "segs": "404-517"
+    }
+  },
+  {
+    "seq_id": "SEQ_00042",
+    "model": "carbon",
+    "seq_length": 465,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 96,
+    "uniprot": {
+      "accession": "P32888",
+      "entry_name": "TRX1_HHV11",
+      "gene_name": "TRX1",
+      "length": 465,
+      "description": "Triplex capsid protein 1",
+      "retained_aa": 96,
+      "segs": "1-96"
+    }
+  },
+  {
+    "seq_id": "SEQ_00043",
+    "model": "carbon",
+    "seq_length": 775,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 613,
+    "uniprot": {
+      "accession": "P08393",
+      "entry_name": "ICP0_HHV11",
+      "gene_name": "ICP0",
+      "length": 775,
+      "description": "E3 ubiquitin-protein ligase ICP0",
+      "retained_aa": 613,
+      "segs": "1-140,195-667"
+    }
+  },
+  {
+    "seq_id": "SEQ_00044",
+    "model": "carbon",
+    "seq_length": 222,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 78,
+    "uniprot": {
+      "accession": "P10204",
+      "entry_name": "UL20_HHV11",
+      "gene_name": "UL20",
+      "length": 222,
+      "description": "Protein UL20",
+      "retained_aa": 78,
+      "segs": "1-78"
+    }
+  },
+  {
+    "seq_id": "SEQ_00045",
+    "model": "carbon",
+    "seq_length": 417,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 93,
+    "uniprot": {
+      "accession": "P10227",
+      "entry_name": "MB43_HHV11",
+      "gene_name": "UL43",
+      "length": 417,
+      "description": "Membrane protein UL43",
+      "retained_aa": 93,
+      "segs": "193-285"
+    }
+  },
+  {
+    "seq_id": "SEQ_00046",
+    "model": "carbon",
+    "seq_length": 518,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 146,
+    "uniprot": {
+      "accession": "P04290",
+      "entry_name": "UL13_HHV11",
+      "gene_name": "UL13",
+      "length": 518,
+      "description": "Serine/threonine-protein kinase UL13",
+      "retained_aa": 146,
+      "segs": "1-146"
+    }
+  },
+  {
+    "seq_id": "SEQ_00047",
+    "model": "carbon",
+    "seq_length": 219,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 121,
+    "uniprot": {
+      "accession": "P04291",
+      "entry_name": "TEG3_HHV11",
+      "gene_name": "UL14",
+      "length": 219,
+      "description": "Tegument protein UL14",
+      "retained_aa": 121,
+      "segs": "99-219"
+    }
+  },
+  {
+    "seq_id": "SEQ_00048",
+    "model": "carbon",
+    "seq_length": 718,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[SR][IV]YE[TEN][IV]",
+        "unit_length": 6,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "SIYETV",
+          "RVYEEI",
+          "RVYENV"
+        ],
+        "rationale": "Three closely clustered 6-aa copies separated by short 3-5 aa linkers in the C-terminal acidic/polar disordered region share an invariant YE dipeptide core flanked by conserved aliphatic [IV] positions at -1 and +3 and [SR] at -2.",
+        "verified_instances": [
+          {
+            "subsequence": "SIYETV",
+            "verified": true,
+            "start": 611,
+            "end": 616,
+            "length": 6,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "RVYEEI",
+            "verified": true,
+            "start": 622,
+            "end": 627,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 5
+          },
+          {
+            "subsequence": "RVYENV",
+            "verified": true,
+            "start": 631,
+            "end": 636,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 3
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 370,
+    "uniprot": {
+      "accession": "P10230",
+      "entry_name": "TEG1_HHV11",
+      "gene_name": "UL46",
+      "length": 718,
+      "description": "Tegument protein UL46",
+      "retained_aa": 370,
+      "segs": "1-57,406-718"
+    }
+  },
+  {
+    "seq_id": "SEQ_00049",
+    "model": "carbon",
+    "seq_length": 1196,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 71,
+    "uniprot": {
+      "accession": "P04296",
+      "entry_name": "DNBI_HHV11",
+      "gene_name": "DBP",
+      "length": 1196,
+      "description": "Major DNA-binding protein",
+      "retained_aa": 71,
+      "segs": "1126-1196"
+    }
+  },
+  {
+    "seq_id": "SEQ_00050",
+    "model": "carbon",
+    "seq_length": 275,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 105,
+    "uniprot": {
+      "accession": "P10218",
+      "entry_name": "NEC2_HHV11",
+      "gene_name": "NEC2",
+      "length": 275,
+      "description": "Nuclear egress protein 2",
+      "retained_aa": 105,
+      "segs": "171-275"
+    }
+  },
+  {
+    "seq_id": "SEQ_00051",
+    "model": "carbon",
+    "seq_length": 340,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 57,
+    "uniprot": {
+      "accession": "P10224",
+      "entry_name": "RIR2_HHV11",
+      "gene_name": "RIR2",
+      "length": 340,
+      "description": "Ribonucleoside-diphosphate reductase small subunit",
+      "retained_aa": 57,
+      "segs": "284-340"
+    }
+  },
+  {
+    "seq_id": "SEQ_00052",
+    "model": "carbon",
+    "seq_length": 238,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 238,
+    "uniprot": {
+      "accession": "P06484",
+      "entry_name": "GG_HHV11",
+      "gene_name": "gG",
+      "length": 238,
+      "description": "Envelope glycoprotein G",
+      "retained_aa": 238,
+      "segs": "1-238"
+    }
+  },
+  {
+    "seq_id": "SEQ_00053",
+    "model": "carbon",
+    "seq_length": 481,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 180,
+    "uniprot": {
+      "accession": "P04413",
+      "entry_name": "US03_HHV11",
+      "gene_name": "US3",
+      "length": 481,
+      "description": "Serine/threonine-protein kinase US3",
+      "retained_aa": 180,
+      "segs": "1-180"
+    }
+  },
+  {
+    "seq_id": "SEQ_00054",
+    "model": "carbon",
+    "seq_length": 235,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 116,
+    "uniprot": {
+      "accession": "P10187",
+      "entry_name": "NP03_HHV11",
+      "gene_name": "UL3",
+      "length": 235,
+      "description": "Nuclear phosphoprotein UL3",
+      "retained_aa": 116,
+      "segs": "1-116"
+    }
+  },
+  {
+    "seq_id": "SEQ_00055",
+    "model": "carbon",
+    "seq_length": 161,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "xPRxPR",
+        "unit_length": 6,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "IPRTPR",
+          "VPREPR",
+          "VPRPPR",
+          "EPREPR",
+          "VPRAPR",
+          "DPRVPR",
+          "DPRDPR",
+          "QPRSPR",
+          "EPRSPR",
+          "EPRSPR",
+          "EPRTPR",
+          "TPREPR"
+        ],
+        "rationale": "Twelve contiguous head-to-tail hexapeptide repeats in the C-terminal disordered region with invariant PR dipeptide anchors at positions 2-3 and 5-6 and frequent alternation between acidic (E/D) and polar/aliphatic (S/T/V) residues at positions 1 and 4.",
+        "verified_instances": [
+          {
+            "subsequence": "IPRTPR",
+            "verified": true,
+            "start": 84,
+            "end": 89,
+            "length": 6,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "VPREPR",
+            "verified": true,
+            "start": 90,
+            "end": 95,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "VPRPPR",
+            "verified": true,
+            "start": 96,
+            "end": 101,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "EPREPR",
+            "verified": true,
+            "start": 102,
+            "end": 107,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "VPRAPR",
+            "verified": true,
+            "start": 108,
+            "end": 113,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "DPRVPR",
+            "verified": true,
+            "start": 114,
+            "end": 119,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "DPRDPR",
+            "verified": true,
+            "start": 120,
+            "end": 125,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "QPRSPR",
+            "verified": true,
+            "start": 126,
+            "end": 131,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "EPRSPR",
+            "verified": true,
+            "start": 132,
+            "end": 137,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "EPRSPR",
+            "verified": true,
+            "start": 138,
+            "end": 143,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "EPRTPR",
+            "verified": true,
+            "start": 144,
+            "end": 149,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "TPREPR",
+            "verified": true,
+            "start": 150,
+            "end": 155,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 161,
+    "uniprot": {
+      "accession": "P04487",
+      "entry_name": "RNB_HHV11",
+      "gene_name": "US11",
+      "length": 161,
+      "description": "Accessory factor US11",
+      "retained_aa": 161,
+      "segs": "1-161"
+    }
+  },
+  {
+    "seq_id": "SEQ_00056",
+    "model": "carbon",
+    "seq_length": 1137,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 336,
+    "uniprot": {
+      "accession": "P08543",
+      "entry_name": "RIR1_HHV11",
+      "gene_name": "RIR1",
+      "length": 1137,
+      "description": "Ribonucleoside-diphosphate reductase large subunit",
+      "retained_aa": 336,
+      "segs": "1-336"
+    }
+  },
+  {
+    "seq_id": "SEQ_00057",
+    "model": "carbon",
+    "seq_length": 224,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 88,
+    "uniprot": {
+      "accession": "P10185",
+      "entry_name": "GL_HHV11",
+      "gene_name": "gL",
+      "length": 224,
+      "description": "Envelope glycoprotein L",
+      "retained_aa": 88,
+      "segs": "137-224"
+    }
+  },
+  {
+    "seq_id": "SEQ_00058",
+    "model": "carbon",
+    "seq_length": 635,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 404,
+    "uniprot": {
+      "accession": "P10210",
+      "entry_name": "SCAF_HHV11",
+      "gene_name": "UL26",
+      "length": 635,
+      "description": "Capsid scaffolding protein",
+      "retained_aa": 404,
+      "segs": "232-635"
+    }
+  },
+  {
+    "seq_id": "SEQ_00059",
+    "model": "carbon",
+    "seq_length": 703,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 196,
+    "uniprot": {
+      "accession": "P10201",
+      "entry_name": "CVC1_HHV11",
+      "gene_name": "CVC1",
+      "length": 703,
+      "description": "Capsid vertex component 1",
+      "retained_aa": 196,
+      "segs": "166-361"
+    }
+  },
+  {
+    "seq_id": "SEQ_00060",
+    "model": "carbon",
+    "seq_length": 96,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 96,
+    "uniprot": {
+      "accession": "P04289",
+      "entry_name": "CEP3_HHV11",
+      "gene_name": "UL11",
+      "length": 96,
+      "description": "Cytoplasmic envelopment protein 3",
+      "retained_aa": 96,
+      "segs": "1-96"
+    }
+  },
+  {
+    "seq_id": "SEQ_00061",
+    "model": "carbon",
+    "seq_length": 420,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 362,
+    "uniprot": {
+      "accession": "P04485",
+      "entry_name": "ICP22_HHV11",
+      "gene_name": "ICP22",
+      "length": 420,
+      "description": "Transcriptional regulator ICP22",
+      "retained_aa": 362,
+      "segs": "1-208,267-420"
+    }
+  },
+  {
+    "seq_id": "SEQ_00062",
+    "model": "carbon",
+    "seq_length": 1058,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 124,
+    "uniprot": {
+      "accession": "P10236",
+      "entry_name": "PRIM_HHV11",
+      "gene_name": "UL52",
+      "length": 1058,
+      "description": "DNA primase",
+      "retained_aa": 124,
+      "segs": "656-779"
+    }
+  }
+]

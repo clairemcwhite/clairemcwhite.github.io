@@ -1,0 +1,613 @@
+seq_id	accession	entry_name	gene_name	length	description	retained_aa	segs
+SEQ_00001	O32208	YVGL_BACSU	yvgL	260	Putative ABC transporter substrate-binding lipoprotein YvgL	56	1-56
+SEQ_00002	P23129	ODO1_BACSU	odhA	944	2-oxoglutarate dehydrogenase E1 component	55	890-944
+SEQ_00003	P37580	FHUD_BACSU	fhuD	315	Iron(3+)-hydroxamate-binding protein FhuD	63	1-63
+SEQ_00004	P54484	YQGA_BACSU	yqgA	142	Cell wall-binding protein YqgA	61	1-61
+SEQ_00005	O31550	ACOC_BACSU	acoC	398	Dihydrolipoyllysine-residue acetyltransferase component of acetoin cleaving system	145	55-199
+SEQ_00006	O34358	HTRA_BACSU	htrA	449	Serine protease Do-like HtrA	189	1-189
+SEQ_00007	P05647	RL34_BACSU	rpmH	44	Large ribosomal subunit protein bL34	44	1-44
+SEQ_00008	O31883	YOSF_BACSU	yosF	41	SPbeta prophage-derived uncharacterized protein YosF	41	1-41
+SEQ_00009	O07516	YHAH_BACSU	yhaH	118	Uncharacterized membrane protein YhaH	57	1-57
+SEQ_00010	P50835	YPPG_BACSU	yppG	125	Uncharacterized protein YppG	125	1-125
+SEQ_00011	O31976	YOMI_BACSU	yomI	2285	SPbeta prophage-derived uncharacterized transglycosylase YomI	1534	110-204,384-854,882-982,1015-1154,1231-1351,1365-1509,1519-1795,2102-2285
+SEQ_00012	P50733	YPBG_BACSU	ypbG	259	Uncharacterized protein YpbG	61	1-61
+SEQ_00013	P94377	CATX_BACSU	katX	547	Catalase X	250	1-80,376-479,482-547
+SEQ_00014	P54488	PBP2A_BACSU	pbpA	716	Penicillin-binding protein 2A	90	1-90
+SEQ_00015	O06965	YVCA_BACSU	yvcA	241	Putative lipoprotein YvcA	75	1-75
+SEQ_00016	Q7WY75	SSPK_BACSU	sspK	50	Small, acid-soluble spore protein K	50	1-50
+SEQ_00017	O31820	YNEN_BACSU	yneN	170	Thioredoxin-like protein YneN	76	1-76
+SEQ_00018	P42175	NARG_BACSU	narG	1228	Nitrate reductase alpha chain	55	1-55
+SEQ_00019	P45918	YQBB_BACSU	yqbB	305	Uncharacterized protein YqbB	129	177-305
+SEQ_00020	C0H402	YKZP_BACSU	ykzP	51	Uncharacterized protein YkzP	51	1-51
+SEQ_00021	Q02114	LYTC_BACSU	lytC	496	N-acetylmuramoyl-L-alanine amidase LytC	56	1-56
+SEQ_00022	O31878	YOSK_BACSU	yosK	66	SPbeta prophage-derived uncharacterized protein YosK	66	1-66
+SEQ_00023	P42919	RL2_BACSU	rplB	277	Large ribosomal subunit protein uL2	83	195-277
+SEQ_00024	Q7WY59	SSPG_BACSU	sspG	48	Small, acid-soluble spore protein G	48	1-48
+SEQ_00025	L8EA05	L8EA05_BACSU	BSU_37089	53	Uncharacterized protein	53	1-53
+SEQ_00026	O35040	YKOQ_BACSU	ykoQ	270	Uncharacterized metallophosphoesterase YkoQ	55	1-55
+SEQ_00027	O34889	SDPA_BACSU	sdpA	158	Sporulation-delaying protein SdpA	59	1-59
+SEQ_00028	P23447	FLIF_BACSU	fliF	536	Flagellar M-ring protein	195	265-375,453-536
+SEQ_00029	O32084	YUBD_BACSU	yubD	511	Uncharacterized MFS-type transporter YubD	76	436-511
+SEQ_00030	O34997	MEEY_BACSU	meeY	324	Manganese exporter MeeY	78	1-78
+SEQ_00031	Q795R2	YTCQ_BACSU	ytcQ	498	Polygalacturonan/rhamnogalacturonan-binding protein YtcQ	61	1-61
+SEQ_00032	O31492	PHRI_BACSU	phrI	39	Phosphatase RapI inhibitor	39	1-39
+SEQ_00033	O34608	YDIN_BACSU	ydiN	71	Uncharacterized protein YdiN	71	1-71
+SEQ_00034	O31952	YONF_BACSU	yonF	589	SPbeta prophage-derived uncharacterized protein YonF	61	1-61
+SEQ_00035	C0H440	YOUA_BACSU	youA	203	SPbeta prophage-derived uncharacterized protein YouA	122	1-122
+SEQ_00036	O32231	RNR_BACSU	rnr	779	Ribonuclease R	95	685-779
+SEQ_00037	O07547	YHEF_BACSU	yheF	41	Uncharacterized protein YheF	41	1-41
+SEQ_00038	O32078	YUAE_BACSU	yuaE	162	Uncharacterized protein YuaE	83	35-117
+SEQ_00039	O34353	YDJN_BACSU	ydjN	348	Uncharacterized protein YdjN	61	1-61
+SEQ_00040	O05522	TATAY_BACSU	tatAy	57	Sec-independent protein translocase protein TatAy	57	1-57
+SEQ_00041	P40780	YTXH_BACSU	ytxH	151	Uncharacterized protein YtxH	86	66-151
+SEQ_00042	P21478	RS21_BACSU	rpsU	57	Small ribosomal subunit protein bS21	57	1-57
+SEQ_00043	O31501	SWRC_BACSU	swrC	1052	Swarming motility protein SwrC	83	222-304
+SEQ_00044	O34507	PRKC_BACSU	prkC	648	Serine/threonine-protein kinase PrkC	241	266-506
+SEQ_00045	O31657	HTPX_BACSU	htpX	298	Protease HtpX homolog	58	241-298
+SEQ_00046	P37874	YGXB_BACSU	ygxB	552	Uncharacterized protein YgxB	66	1-66
+SEQ_00047	A0AAT9J3B2	A0AAT9J3B2_BACSU	BSU_05528	46	Uncharacterized protein	46	1-46
+SEQ_00048	O32100	YUEC_BACSU	yueC	151	ESX secretion system protein YueC	151	1-151
+SEQ_00049	P39595	EFEU_BACSU	efeU	481	Iron permease EfeU	104	1-104
+SEQ_00050	P35536	FLIZ_BACSU	fliZ	219	Flagellar biosynthetic protein FliZ	158	1-94,156-219
+SEQ_00051	P14016	COTE_BACSU	cotE	181	Spore coat morphogenetic protein CotE	59	123-181
+SEQ_00052	A0A2K4Z9J1	A0A2K4Z9J1_BACSU	BSU_17715	45	Uncharacterized protein	45	1-45
+SEQ_00053	P94412	YCLI_BACSU	yclI	486	Uncharacterized ABC transporter permease YclI	350	38-271,371-486
+SEQ_00054	O32113	SUFA_BACSU	sufA	120	Uncharacterized protein SufA	120	1-120
+SEQ_00055	P96740	PGDS_BACSU	pgdS	413	Gamma-DL-glutamyl hydrolase	58	1-58
+SEQ_00056	P05655	LSC_BACSU	sacB	473	Levansucrase	56	1-56
+SEQ_00057	Q7WY68	YOZQ_BACSU	yozQ	97	Uncharacterized protein YozQ	97	1-97
+SEQ_00058	C0H3W1	YDZQ_BACSU	ydzQ	47	Uncharacterized protein YdzQ	47	1-47
+SEQ_00059	P11863	COTT_BACSU	cotT	82	Spore coat protein T	82	1-82
+SEQ_00060	P49939	GERKA_BACSU	gerKA	544	Spore germination protein KA	151	1-78,472-544
+SEQ_00061	O05252	NUPN_BACSU	nupN	359	ABC transporter guanosine-binding protein NupN	61	1-61
+SEQ_00062	O31840	PHRK_BACSU	phrK	40	RapK inhibitor	40	1-40
+SEQ_00063	P50731	YPBE_BACSU	ypbE	240	Uncharacterized protein YpbE	214	1-214
+SEQ_00064	O34866	YODJ_BACSU	yodJ	273	Putative carboxypeptidase YodJ	87	1-87
+SEQ_00065	C0H452	YQZL_BACSU	yqzL	47	Uncharacterized protein YqzL	47	1-47
+SEQ_00066	C0H3U2	YYZH_BACSU	yyzH	49	Uncharacterized membrane protein YyzH	49	1-49
+SEQ_00067	P17616	YPUD_BACSU	ypuD	114	Uncharacterized protein YpuD	70	1-70
+SEQ_00068	Q59HN7	PHRH_BACSU	phrH	57	Phosphatase RapH inhibitor	57	1-57
+SEQ_00069	P07790	COTC_BACSU	cotC	66	Spore coat protein C	66	1-66
+SEQ_00070	O32284	YXZE_BACSU	yxzE	66	Uncharacterized protein YxzE	66	1-66
+SEQ_00071	P10475	GUN2_BACSU	eglS	499	Endoglucanase	59	1-59
+SEQ_00072	P96700	YDGB_BACSU	ydgB	90	Probable spore germination protein YdgB	90	1-90
+SEQ_00073	O34880	YLBD_BACSU	ylbD	132	Uncharacterized protein YlbD	106	27-132
+SEQ_00074	O31846	YOZN_BACSU	yozN	87	Uncharacterized protein YozN	87	1-87
+SEQ_00075	P00691	AMY_BACSU	amyE	659	Alpha-amylase	69	1-69
+SEQ_00076	P39781	XKDB_BACSU	xkdB	278	Phage-like element PBSX protein XkdB	125	1-63,217-278
+SEQ_00077	P16397	SUBF_BACSU	bpr	1433	Bacillopeptidase F	221	1-130,770-860
+SEQ_00078	Q45536	COTJA_BACSU	cotJA	82	Protein CotJA	82	1-82
+SEQ_00079	P16396	SUBE_BACSU	epr	645	Minor extracellular protease Epr	177	469-645
+SEQ_00080	A0A2K4Z9K5	A0A2K4Z9K5_BACSU	BSU_24205	50	Uncharacterized protein	50	1-50
+SEQ_00081	O31398	YKWD_BACSU	ykwD	257	Uncharacterized protein YkwD	202	1-202
+SEQ_00082	P94431	CUTI_BACSU	cutI	204	Copper-binding protein CutI	144	1-58,119-204
+SEQ_00083	O31579	YFHK_BACSU	yfhK	172	Uncharacterized protein YfhK	55	1-55
+SEQ_00084	P42111	YXAL_BACSU	yxaL	410	Uncharacterized protein YxaL	57	1-57
+SEQ_00085	P20282	RS13_BACSU	rpsM	121	Small ribosomal subunit protein uS13	55	67-121
+SEQ_00086	C0H453	YQZM_BACSU	yqzM	44	Uncharacterized membrane protein YqzM	44	1-44
+SEQ_00087	P25499	HRCA_BACSU	hrcA	343	Heat-inducible transcription repressor HrcA	66	1-66
+SEQ_00088	P96595	YDAT_BACSU	ydaT	150	Uncharacterized protein YdaT	82	31-112
+SEQ_00089	P45901	YQAD_BACSU	yqaD	55	Uncharacterized protein YqaD	55	1-55
+SEQ_00090	P96583	TOP3_BACSU	topB	727	DNA topoisomerase 3	63	665-727
+SEQ_00091	P04832	SSPB_BACSU	sspB	67	Small, acid-soluble spore protein B	67	1-67
+SEQ_00092	P26936	SP4FA_BACSU	spoIVFA	264	Stage IV sporulation protein FA	199	1-199
+SEQ_00093	P49782	SP3AE_BACSU	spoIIIAE	399	Stage III sporulation protein AE	75	1-75
+SEQ_00094	O34928	PDAA_BACSU	pdaA	263	Peptidoglycan-N-acetylmuramic acid deacetylase PdaA	59	1-59
+SEQ_00095	O31573	YFHE_BACSU	yfhE	36	Uncharacterized protein YfhE	36	1-36
+SEQ_00096	O07626	YLAB_BACSU	ylaB	89	Uncharacterized protein YlaB	79	1-79
+SEQ_00097	P54597	YHCM_BACSU	yhcM	151	Uncharacterized protein YhcM	151	1-151
+SEQ_00098	P39801	COTG_BACSU	cotG	195	Spore coat protein G	195	1-195
+SEQ_00099	P37524	NOC_BACSU	noc	283	Nucleoid occlusion protein	57	1-57
+SEQ_00100	O32076	FLOT_BACSU	floT	509	Flotillin-like protein FloT	105	405-509
+SEQ_00101	A0A2K4Z9N2	A0A2K4Z9N2_BACSU	BSU_36079	159	Doubtful CDS (Putative in frame frameshift)	88	72-159
+SEQ_00102	P40766	YPMR_BACSU	ypmR	255	Uncharacterized protein YpmR	64	1-64
+SEQ_00103	O31572	YFHD_BACSU	yfhD	63	Uncharacterized protein YfhD	63	1-63
+SEQ_00104	O06476	YFMR_BACSU	yfmR	629	Uncharacterized ABC transporter ATP-binding protein YfmR	84	504-587
+SEQ_00105	O34341	YEBC_BACSU	yebC	267	Uncharacterized protein YebC	82	1-82
+SEQ_00106	O31803	YNCM_BACSU	yncM	250	Uncharacterized protein YncM	66	1-66
+SEQ_00107	P24500	FLGB_BACSU	flgB	129	Flagellar basal body rod protein FlgB	88	42-129
+SEQ_00108	P96715	YWQC_BACSU	ywqC	248	Probable capsular polysaccharide biosynthesis protein YwqC	110	139-248
+SEQ_00109	O34498	YOPT_BACSU	yopT	72	SPbeta prophage-derived uncharacterized protein YopT	72	1-72
+SEQ_00110	P38048	YHGB_BACSU	yhgB	104	Uncharacterized protein YhgB	62	1-62
+SEQ_00111	O31901	YORM_BACSU	yorM	238	SPbeta prophage-derived uncharacterized protein YorM	86	77-162
+SEQ_00112	P42402	YCKD_BACSU	yckD	110	Uncharacterized protein YckD	64	1-64
+SEQ_00113	O32059	YRZH_BACSU	yrzH	43	Uncharacterized protein YrzH	43	1-43
+SEQ_00114	P46335	YXCE_BACSU	yxcE	216	Uncharacterized protein YxcE	139	1-139
+SEQ_00115	O31793	YMAG_BACSU	ymaG	91	Uncharacterized protein YmaG	91	1-91
+SEQ_00116	P19946	RL15_BACSU	rplO	146	Large ribosomal subunit protein uL15	77	1-77
+SEQ_00117	P17865	FTSZ_BACSU	ftsZ	382	Cell division protein FtsZ	87	296-382
+SEQ_00118	P07791	COTD_BACSU	cotD	75	Spore coat protein D	75	1-75
+SEQ_00119	A0A2K4Z9I2	A0A2K4Z9I2_BACSU	yjcB	71	Sporulation-specific protein	71	1-71
+SEQ_00120	O34412	YLBF_BACSU	ylbF	149	Regulatory protein YlbF	59	91-149
+SEQ_00121	O34530	RSGA_BACSU	rsgA	298	Small ribosomal subunit biogenesis GTPase RsgA	190	109-298
+SEQ_00122	A0A2K4Z9M9	A0A2K4Z9M9_BACSU	BSU_36215	41	Uncharacterized protein	41	1-41
+SEQ_00123	O05410	YRPE_BACSU	yrpE	251	Probable metal-binding protein YrpE	99	1-99
+SEQ_00124	O31640	YJCR_BACSU	yjcR	175	Uncharacterized protein YjcR	92	20-111
+SEQ_00125	O31441	YBYB_BACSU	ybyB	86	Uncharacterized protein YbyB	86	1-86
+SEQ_00126	P40409	FEUA_BACSU	feuA	317	Iron-uptake system-binding protein	64	1-64
+SEQ_00127	P54525	YQII_BACSU	yqiI	206	Uncharacterized protein YqiI	60	1-60
+SEQ_00128	P09122	DPO3X_BACSU	dnaX	563	DNA polymerase III subunit tau	59	505-563
+SEQ_00129	O34805	YVRC_BACSU	yvrC	314	Uncharacterized ABC transporter substrate-binding lipoprotein YvrC	61	1-61
+SEQ_00130	C0H3S8	YBZG_BACSU	ybzG	74	Putative ribosome-binding protein YbzG	61	14-74
+SEQ_00131	O32243	OPUCC_BACSU	opuCC	303	Glycine betaine/carnitine/choline-binding protein OpuCC	56	1-56
+SEQ_00132	A0A2K4Z9K0	A0A2K4Z9K0_BACSU	BSU_25875	48	Uncharacterized protein	48	1-48
+SEQ_00133	O34855	YOCN_BACSU	yocN	77	Uncharacterized protein YocN	77	1-77
+SEQ_00134	O31567	YFIY_BACSU	yfiY	325	Probable siderophore-binding lipoprotein YfiY	71	1-71
+SEQ_00135	P71070	YUKC_BACSU	yukC	451	ESX secretion system protein YukC	110	342-451
+SEQ_00136	P37488	YYBP_BACSU	yybP	148	Uncharacterized lipoprotein YybP	113	1-113
+SEQ_00137	O35004	YDJH_BACSU	ydjH	254	PspA localization factor YdjH	56	199-254
+SEQ_00138	O31710	YKNX_BACSU	yknX	377	Putative efflux system component YknX	73	1-73
+SEQ_00139	O05213	AMIE_BACSU	amiE	441	N-acetylmuramyl-L-alanine amidase	55	1-55
+SEQ_00140	O31451	YBFJ_BACSU	ybfJ	132	Uncharacterized protein YbfJ	64	1-64
+SEQ_00141	P39809	FLGM_BACSU	flgM	88	Negative regulator of flagellin synthesis	69	1-69
+SEQ_00142	P04189	SUBT_BACSU	aprE	381	Subtilisin E	72	1-72
+SEQ_00143	O32040	YRZK_BACSU	yrzK	56	Uncharacterized protein YrzK	56	1-56
+SEQ_00144	O31953	YONE_BACSU	yonE	506	SPbeta prophage-derived uncharacterized protein YonE	58	449-506
+SEQ_00145	A0A2K4Z9K6	A0A2K4Z9K6_BACSU	BSU_21638	44	Uncharacterized protein	44	1-44
+SEQ_00146	P54944	COTNE_BACSU	cotNE	121	Spore coat protein CotNE	59	1-59
+SEQ_00147	O34806	GERW_BACSU	gerW	151	Spore protein GerW	81	27-107
+SEQ_00148	L8E9J0	L8E9J0_BACSU	BSU_18596	40	Uncharacterized protein	40	1-40
+SEQ_00149	O31643	YJDB_BACSU	yjdB	115	Uncharacterized protein YjdB	59	1-59
+SEQ_00150	P19405	PPB3_BACSU	phoB	462	Alkaline phosphatase 3	64	1-64
+SEQ_00151	P96728	YWSA_BACSU	ywsA	98	Uncharacterized protein YwsA	57	1-57
+SEQ_00152	A0A2K4Z9L3	A0A2K4Z9L3_BACSU	BSU_26935	33	Uncharacterized protein	33	1-33
+SEQ_00153	O31942	YONS_BACSU	yonS	203	SPbeta prophage-derived uncharacterized lipoprotein YonS	79	1-79
+SEQ_00154	Q00829	PHRA_BACSU	phrA	44	Phosphatase RapA inhibitor	44	1-44
+SEQ_00155	O32150	BSN2_BACSU	bsn	288	Extracellular ribonuclease	79	1-79
+SEQ_00156	P07372	SP2D_BACSU	spoIID	343	Stage II sporulation protein D	84	1-84
+SEQ_00157	A0A2K4Z9L9	A0A2K4Z9L9_BACSU	BSU_28645	68	Uncharacterized protein	68	1-68
+SEQ_00158	P39911	YPHF_BACSU	yphF	244	Uncharacterized protein YphF	60	1-60
+SEQ_00159	A0AAT9J3C2	A0AAT9J3C2_BACSU	srpG	39	Protein SR7P regulator of enolase in the degradosome	39	1-39
+SEQ_00160	O31728	SEPF_BACSU	sepF	151	Cell division protein SepF	87	1-87
+SEQ_00161	P28612	MOTB_BACSU	motB	261	Motility protein B	98	31-128
+SEQ_00162	O07611	YHFM_BACSU	yhfM	131	Uncharacterized protein YhfM	69	1-69
+SEQ_00163	C0H446	YPZI_BACSU	ypzI	45	Uncharacterized protein YpzI	45	1-45
+SEQ_00164	P37535	YAAN_BACSU	yaaN	386	Uncharacterized protein YaaN	59	1-59
+SEQ_00165	P54573	YQKK_BACSU	yqkK	71	Uncharacterized protein YqkK	71	1-71
+SEQ_00166	P46344	PGPH_BACSU	pgpH	711	Cyclic-di-AMP phosphodiesterase PgpH	173	1-173
+SEQ_00167	P40406	NAGZ_BACSU	nagZ	642	Beta-hexosaminidase	55	1-55
+SEQ_00168	P80355	COMS_BACSU	comS	46	Competence protein S	46	1-46
+SEQ_00169	Q795Y4	FDHE_BACSU	fdhE	980	Formate dehydrogenase catalytic subunit FdhE	62	919-980
+SEQ_00170	P54952	YXEM_BACSU	yxeM	264	Probable amino-acid-binding protein YxeM	57	1-57
+SEQ_00171	O34321	SLTSR_BACSU	yocM	158	Salt stress-responsive protein YocM	79	1-79
+SEQ_00172	O31849	YOJO_BACSU	yojO	638	Uncharacterized protein YojO	187	215-401
+SEQ_00173	P39790	MPR_BACSU	mpr	313	Extracellular metalloprotease	102	1-102
+SEQ_00174	P17820	DNAK_BACSU	dnaK	611	Chaperone protein DnaK	58	554-611
+SEQ_00175	P54481	YQFX_BACSU	yqfX	129	Uncharacterized protein YqfX	92	1-92
+SEQ_00176	Q08312	COTZ_BACSU	cotZ	148	Spore coat protein Z	60	1-60
+SEQ_00177	O07003	LEVB_BACSU	levB	516	Levanbiose-producing levanase	62	1-62
+SEQ_00178	O31797	YMZC_BACSU	ymzC	90	Uncharacterized protein YmzC	90	1-90
+SEQ_00179	P39072	GERM_BACSU	gerM	366	Spore germination protein GerM	99	1-99
+SEQ_00180	O32246	YVBI_BACSU	yvbI	232	Uncharacterized protein YvbI	63	1-63
+SEQ_00181	P54599	YHCO_BACSU	yhcO	322	Uncharacterized protein YhcO	72	1-72
+SEQ_00182	P40405	SWRB_BACSU	swrB	167	Swarming motility protein SwrB	87	39-125
+SEQ_00183	C0H432	YOYE_BACSU	yoyE	41	Uncharacterized protein YoyE	41	1-41
+SEQ_00184	A0A2K4Z9F5	A0A2K4Z9F5_BACSU	BSU_02785	43	Uncharacterized protein	43	1-43
+SEQ_00185	A0A2K4Z9I1	A0A2K4Z9I1_BACSU	BSU_12875	48	Uncharacterized protein	48	1-48
+SEQ_00186	P54617	PSPA_BACSU	pspA	227	Phage shock protein A homolog	62	166-227
+SEQ_00187	O31552	SSPH_BACSU	sspH	59	Small, acid-soluble spore protein H	59	1-59
+SEQ_00188	P37575	SP2B_BACSU	spoIIB	332	Stage II sporulation protein B	201	1-201
+SEQ_00189	O31982	BLYA_BACSU	blyA	367	N-acetylmuramoyl-L-alanine amidase BlyA	85	150-234
+SEQ_00190	P54177	YPMP_BACSU	ypmP	83	Uncharacterized protein YpmP	83	1-83
+SEQ_00191	C0H3V3	YCZO_BACSU	yczO	54	Uncharacterized protein YczO	54	1-54
+SEQ_00192	O05519	YDIF_BACSU	ydiF	642	Putative ATP-binding protein YdiF	81	515-595
+SEQ_00193	P45914	YQAR_BACSU	yqaR	154	Uncharacterized protein YqaR	59	1-59
+SEQ_00194	P07789	COTB_BACSU	cotB	380	Spore coat protein B	183	198-380
+SEQ_00195	P06534	SP0A_BACSU	spo0A	267	Stage 0 sporulation protein A	82	98-179
+SEQ_00196	P21883	ODP2_BACSU	pdhC	442	Dihydrolipoyllysine-residue acetyltransferase component of pyruvate dehydrogenase complex	237	1-237
+SEQ_00197	P24502	FLIE_BACSU	fliE	106	Flagellar hook-basal body complex protein FliE	88	1-88
+SEQ_00198	O31626	YJCD_BACSU	yjcD	759	Putative ATP-dependent DNA helicase YjcD	105	40-144
+SEQ_00199	O31500	YERO_BACSU	yerO	289	Uncharacterized HTH-type transcriptional regulator YerO	80	190-269
+SEQ_00200	O32110	YUIA_BACSU	yuiA	47	Uncharacterized protein YuiA	47	1-47
+SEQ_00201	A0A2K4Z9I8	A0A2K4Z9I8_BACSU	BSU_18595	39	Uncharacterized protein	39	1-39
+SEQ_00202	P71014	BSLA_BACSU	bslA	181	Biofilm-surface layer protein A	70	1-70
+SEQ_00203	O07552	NHAX_BACSU	nhaX	166	Stress response protein NhaX	84	22-105
+SEQ_00204	P04831	SSPA_BACSU	sspA	69	Small, acid-soluble spore protein A	69	1-69
+SEQ_00205	P49785	SP3AH_BACSU	spoIIIAH	218	Stage III sporulation protein AH	127	1-127
+SEQ_00206	P54515	YQHQ_BACSU	yqhQ	318	Uncharacterized protein YqhQ	125	1-125
+SEQ_00207	P37476	FTSH_BACSU	ftsH	637	ATP-dependent zinc metalloprotease FtsH	56	582-637
+SEQ_00208	O31888	YOSA_BACSU	yosA	39	SPbeta prophage-derived membrane protein YosA	39	1-39
+SEQ_00209	O31557	YFJB_BACSU	yfjB	407	Uncharacterized protein YfjB	276	132-407
+SEQ_00210	C0H3X3	YEZF_BACSU	yezF	75	Uncharacterized membrane protein YezF	75	1-75
+SEQ_00211	O34344	SDPC_BACSU	sdpC	203	Sporulation delaying protein C	63	1-63
+SEQ_00212	O31852	CWLS_BACSU	cwlS	414	D-gamma-glutamyl-meso-diaminopimelic acid endopeptidase CwlS	253	1-253
+SEQ_00213	P54498	YQGU_BACSU	yqgU	353	Uncharacterized lipoprotein YqgU	70	1-70
+SEQ_00214	P49849	MUTS_BACSU	mutS	858	DNA mismatch repair protein MutS	98	761-858
+SEQ_00215	P16655	DIVIB_BACSU	divIB	263	Cell division protein DivIB	98	1-98
+SEQ_00216	O34525	SPPA_BACSU	sppA	335	Putative signal peptide peptidase SppA	77	1-77
+SEQ_00217	A0A2K4Z9N0	A0A2K4Z9N0_BACSU	BSU_40358	42	Uncharacterized protein	42	1-42
+SEQ_00218	A0A2K4Z9I9	A0A2K4Z9I9_BACSU	BSU_21058	56	Uncharacterized protein	56	1-56
+SEQ_00219	C0SP99	YCIB_BACSU	yciB	194	Putative L,D-transpeptidase YciB	60	1-60
+SEQ_00220	A0AAT9J3X8	A0AAT9J3X8_BACSU	ipi	151	Intracellular proteinase inhibitor BsuPI	61	1-61
+SEQ_00221	P46922	OPUAC_BACSU	opuAC	293	Glycine betaine-binding protein OpuAC	60	1-60
+SEQ_00222	O34666	CTPA_BACSU	ctpA	466	Carboxy-terminal processing protease CtpA	66	1-66
+SEQ_00223	O34960	YJGB_BACSU	yjgB	191	Uncharacterized protein YjgB	63	1-63
+SEQ_00224	P94416	PHRC_BACSU	phrC	40	Competence and sporulation stimulating factor	40	1-40
+SEQ_00225	P08750	DACA_BACSU	dacA	443	D-alanyl-D-alanine carboxypeptidase DacA	55	1-55
+SEQ_00226	P19406	PPB4_BACSU	phoA	461	Alkaline phosphatase 4	70	1-70
+SEQ_00227	P94531	IABF1_BACSU	abfA	500	Intracellular exo-alpha-(1->5)-L-arabinofuranosidase 1	66	435-500
+SEQ_00228	O32193	CSSS_BACSU	cssS	451	Sensor histidine kinase CssS	113	11-123
+SEQ_00229	O32214	CYSJ_BACSU	cysJ	605	Sulfite reductase [NADPH] flavoprotein alpha-component	160	15-94,183-262
+SEQ_00230	O31851	YOJM_BACSU	yojM	196	Superoxide dismutase-like protein YojM	56	1-56
+SEQ_00231	P39597	EFEB_BACSU	efeB	416	Deferrochelatase	83	1-83
+SEQ_00232	A0A2K4Z9M7	A0A2K4Z9M7_BACSU	BSU_31289	44	Uncharacterized protein	44	1-44
+SEQ_00233	P26906	DPPE_BACSU	dppE	543	Dipeptide-binding protein DppE	64	1-64
+SEQ_00234	P54467	YQFB_BACSU	yqfB	139	Membrane protein YqfB	98	1-98
+SEQ_00235	P54535	ARTP_BACSU	artP	255	Arginine-binding extracellular protein ArtP	56	1-56
+SEQ_00236	P94361	YXKH_BACSU	yxkH	279	Putative polysaccharide deacetylase YxkH	81	1-81
+SEQ_00237	O31486	YDAJ_BACSU	ydaJ	362	Putative lipoprotein YdaJ	62	1-62
+SEQ_00238	A0AAT9J3Y0	A0AAT9J3Y0_BACSU	rodZ	307	Cell shape determination factor	118	113-230
+SEQ_00239	O06716	GERPF_BACSU	gerPF	72	Probable spore germination protein GerPF	72	1-72
+SEQ_00240	P21458	SP3E_BACSU	spoIIIE	787	DNA translocase SpoIIIE	172	185-356
+SEQ_00241	P96706	YDGH_BACSU	ydgH	885	Putative membrane protein YdgH	85	469-553
+SEQ_00242	P38425	YQXA_BACSU	yqxA	112	Uncharacterized protein YqxA	112	1-112
+SEQ_00243	O34482	ASPG2_BACSU	ansZ	375	L-asparaginase 2	76	1-76
+SEQ_00244	O32012	YPZC_BACSU	ypzC	78	Uncharacterized protein YpzC	78	1-78
+SEQ_00245	P40759	GLNL_BACSU	glnL	314	Transcriptional regulatory protein GlnL	62	1-62
+SEQ_00246	O34968	YERB_BACSU	yerB	331	Putative lipoprotein YerB	79	1-79
+SEQ_00247	O07623	SBOA_BACSU	sboA	43	Subtilosin-A	43	1-43
+SEQ_00248	P96696	YDFR_BACSU	ydfR	225	UPF0702 transmembrane protein YdfR	56	170-225
+SEQ_00249	O34891	YJZB_BACSU	yjzB	79	Uncharacterized protein YjzB	63	1-63
+SEQ_00250	O32128	YUTC_BACSU	yutC	210	Uncharacterized lipoprotein YutC	161	1-97,147-210
+SEQ_00251	O32277	SPO2T_BACSU	spoIIT	246	Sporulation protein SpoIIT	68	1-68
+SEQ_00252	O34594	CY551_BACSU	cccB	112	Cytochrome c-551	71	1-71
+SEQ_00253	P17631	DNAJ_BACSU	dnaJ	375	Chaperone protein DnaJ	98	38-135
+SEQ_00254	O31510	YEEK_BACSU	yeeK	145	Spore coat protein YeeK	145	1-145
+SEQ_00255	P42234	CATE_BACSU	katE	686	Catalase-2	60	1-60
+SEQ_00256	O31951	YONG_BACSU	yonG	306	SPbeta prophage-derived uncharacterized protein YonG	90	173-262
+SEQ_00257	C0H3X2	YDZX_BACSU	ydzX	95	Uncharacterized protein YdzX	95	1-95
+SEQ_00258	O31784	PKSR_BACSU	pksR	2543	Polyketide synthase PksR	108	438-545
+SEQ_00259	P24469	C550_BACSU	cccA	120	Cytochrome c-550	78	1-78
+SEQ_00260	Q796K8	PBPH_BACSU	pbpH	704	Penicillin-binding protein H	89	1-89
+SEQ_00261	O32184	YUSR_BACSU	yusR	129	Short-chain dehydrogenase/reductase homolog YusR	88	1-88
+SEQ_00262	P16263	ODO2_BACSU	odhB	417	Dihydrolipoyllysine-residue succinyltransferase component of 2-oxoglutarate dehydrogenase complex	170	44-213
+SEQ_00263	P42408	YTEA_BACSU	yteA	239	Uncharacterized protein YteA	162	78-239
+SEQ_00264	A0A2K4Z9J6	A0A2K4Z9J6_BACSU	BSU_19915	63	Uncharacterized protein	63	1-63
+SEQ_00265	C0H444	YPZG_BACSU	ypzG	50	Uncharacterized protein YpzG	50	1-50
+SEQ_00266	P24501	FLGC_BACSU	flgC	150	Flagellar basal-body rod protein FlgC	130	1-130
+SEQ_00267	A0A2K4Z9M0	A0A2K4Z9M0_BACSU	BSU_31725	41	Uncharacterized protein	41	1-41
+SEQ_00268	P54602	YHCR_BACSU	yhcR	1217	Endonuclease YhcR	234	1-80,1064-1217
+SEQ_00269	P54946	YXEG_BACSU	yxeG	185	Uncharacterized protein YxeG	66	120-185
+SEQ_00270	O31526	YESW_BACSU	yesW	620	Rhamnogalacturonan endolyase YesW	61	1-61
+SEQ_00271	P37963	SP6D_BACSU	spoVID	575	Spore coat morphogenetic protein SpoVID	418	117-534
+SEQ_00272	P37966	LIPO_BACSU	lipO	502	Lipoprotein LipO	67	1-67
+SEQ_00273	O34554	YJFA_BACSU	yjfA	157	Uncharacterized protein YjfA	63	1-63
+SEQ_00274	O32101	YUEB_BACSU	yueB	1076	ESX secretion system protein YueB	518	1-95,265-583,750-853
+SEQ_00275	A0AAT9J380	A0AAT9J380_BACSU	BSU_11138	57	Competence protein	57	1-57
+SEQ_00276	P39064	YTXE_BACSU	ytxE	242	Uncharacterized protein YtxE	116	1-116
+SEQ_00277	P07868	GERAA_BACSU	gerAA	482	Spore germination protein A1	58	425-482
+SEQ_00278	O31805	YNDA_BACSU	yndA	132	Uncharacterized protein YndA	59	1-59
+SEQ_00279	O34586	YLBC_BACSU	ylbC	346	Uncharacterized membrane protein YlbC	74	1-74
+SEQ_00280	P54326	XKDF_BACSU	xkdF	275	Phage-like element PBSX protein XkdF	91	185-275
+SEQ_00281	O07084	CZCD_BACSU	czcD	311	Cadmium, cobalt and zinc/H(+)-K(+) antiporter	56	256-311
+SEQ_00282	O34526	SYA_BACSU	alaS	878	Alanine--tRNA ligase	143	394-476,819-878
+SEQ_00283	O31622	COTO_BACSU	cotO	227	Spore coat protein O	181	1-181
+SEQ_00284	P23454	YLXF_BACSU	ylxF	204	FlaA locus 22.9 kDa protein	155	19-173
+SEQ_00285	O32202	LIAI_BACSU	liaI	126	Protein LiaI	59	68-126
+SEQ_00286	P07908	DNAB_BACSU	dnaB	472	Replicative helicase loading/DNA remodeling protein DnaB	87	386-472
+SEQ_00287	A0A2K4Z9I6	A0A2K4Z9I6_BACSU	BSU_11515	46	Uncharacterized protein	46	1-46
+SEQ_00288	A0A2K4Z9I7	A0A2K4Z9I7_BACSU	BSU_13545	41	Uncharacterized protein	41	1-41
+SEQ_00289	P46338	PSTS_BACSU	pstS	300	Phosphate-binding protein PstS	71	1-71
+SEQ_00290	Q05470	PKSL_BACSU	pksL	4538	Polyketide synthase PksL	601	263-345,1860-1947,2519-2607,2651-2748,2799-2892,4017-4098,4472-4538
+SEQ_00291	Q02112	LYTA_BACSU	lytA	102	Membrane-bound protein LytA	90	1-90
+SEQ_00292	A0A2K4Z9N6	A0A2K4Z9N6_BACSU	BSU_38495	44	Uncharacterized protein	44	1-44
+SEQ_00293	P96647	YDDJ_BACSU	yddJ	126	Uncharacterized protein YddJ	55	72-126
+SEQ_00294	P39793	PBPA_BACSU	ponA	914	Penicillin-binding protein 1A/1B	253	1-89,751-914
+SEQ_00295	O07596	YHEN_BACSU	yheN	282	Putative polysaccharide deacetylase YheN	81	1-81
+SEQ_00296	O34575	YKCB_BACSU	ykcB	716	Putative mannosyltransferase YkcB	242	230-392,638-716
+SEQ_00297	O31437	YBDO_BACSU	ybdO	394	Uncharacterized protein YbdO	124	1-124
+SEQ_00298	C0H3Z0	YJZF_BACSU	yjzF	43	Uncharacterized protein YjzF	43	1-43
+SEQ_00299	O07534	KHTS_BACSU	khtS	112	K(+)/H(+) antiporter modulator KhtS	91	1-91
+SEQ_00300	Q08311	COTY_BACSU	cotY	162	Spore coat protein Y	88	1-88
+SEQ_00301	O34538	YCDA_BACSU	ycdA	354	Uncharacterized lipoprotein YcdA	65	1-65
+SEQ_00302	P37566	YACD_BACSU	yacD	297	Putative peptidyl-prolyl cis-trans isomerase YacD	69	1-69
+SEQ_00303	O34725	YJHA_BACSU	yjhA	213	Uncharacterized lipoprotein YjhA	88	1-88
+SEQ_00304	O34348	YFMC_BACSU	yfmC	315	Fe(3+)-citrate-binding protein YfmC	80	1-80
+SEQ_00305	P94353	YXJJ_BACSU	yxjJ	87	Uncharacterized protein YxjJ	63	25-87
+SEQ_00306	O31815	YNDL_BACSU	yndL	252	UPF0714 protein YndL	85	1-85
+SEQ_00307	P39617	YWDI_BACSU	ywdI	105	Uncharacterized protein YwdI	86	20-105
+SEQ_00308	C0H3Q7	YUZJ_BACSU	yuzJ	43	Uncharacterized membrane protein YuzJ	43	1-43
+SEQ_00309	P54715	PTOCB_BACSU	malP	527	PTS system maltose-specific EIICB component	83	392-474
+SEQ_00310	O32025	PHRE_BACSU	phrE	44	Phosphatase RapE inhibitor	44	1-44
+SEQ_00311	P45742	YHBH_BACSU	yhbH	392	Stress response UPF0229 protein YhbH	96	52-147
+SEQ_00312	O34681	FORE_BACSU	forE	186	Formate dehydrogenase essential subunit ForE	57	130-186
+SEQ_00313	C0H415	YNZI_BACSU	ynzI	54	Uncharacterized membrane protein YnzI	54	1-54
+SEQ_00314	P37875	SP5R_BACSU	spoVR	468	Stage V sporulation protein R	91	146-236
+SEQ_00315	P96619	YDCC_BACSU	ydcC	338	Sporulation protein YdcC	58	1-58
+SEQ_00316	O32211	YVGO_BACSU	yvgO	161	Stress response protein YvgO	71	1-71
+SEQ_00317	O31436	YBDN_BACSU	ybdN	285	Uncharacterized protein YbdN	55	1-55
+SEQ_00318	A0A2K4Z9M1	A0A2K4Z9M1_BACSU	BSU_29845	38	Uncharacterized protein	38	1-38
+SEQ_00319	P37546	YABE_BACSU	yabE	407	Putative cell wall shaping protein YabE	194	1-60,202-335
+SEQ_00320	O07629	YLAE_BACSU	ylaE	203	Uncharacterized protein YlaE	70	1-70
+SEQ_00321	P29072	CHEA_BACSU	cheA	672	Chemotaxis protein CheA	188	87-170,217-320
+SEQ_00322	A0A2K4Z9M3	A0A2K4Z9M3_BACSU	BSU_29479	67	Uncharacterized protein	67	1-67
+SEQ_00323	P45909	YQAL_BACSU	yqaL	225	Uncharacterized protein YqaL	67	159-225
+SEQ_00324	P39694	COMEA_BACSU	comEA	205	ComE operon protein 1	84	1-84
+SEQ_00325	P94560	YSNF_BACSU	ysnF	273	Stress response protein YsnF	187	87-273
+SEQ_00326	Q08313	COTX_BACSU	cotX	172	Spore coat protein X	68	1-68
+SEQ_00327	P94576	YWOF_BACSU	ywoF	468	Uncharacterized protein YwoF	71	1-71
+SEQ_00328	P46916	YTXO_BACSU	ytxO	143	Uncharacterized protein YtxO	143	1-143
+SEQ_00329	P06224	SIGA_BACSU	sigA	371	RNA polymerase sigma factor SigA	189	1-108,235-315
+SEQ_00330	P96667	YDEJ_BACSU	ydeJ	219	Uncharacterized lipoprotein YdeJ	115	1-115
+SEQ_00331	P54159	DYNA_BACSU	dynA	1193	Dynamin-like protein A	83	514-596
+SEQ_00332	O32062	SAFA_BACSU	safA	387	Spore coat morphogenetic protein SafA	369	19-387
+SEQ_00333	P94517	YSCB_BACSU	yscB	221	Uncharacterized protein YscB	221	1-221
+SEQ_00334	Q7WY63	ANTE_BACSU	antE	98	Protein AntE	98	1-98
+SEQ_00335	C0H3T2	YCZK_BACSU	yczK	58	Uncharacterized protein YczK	58	1-58
+SEQ_00336	A0A2K4Z9M5	A0A2K4Z9M5_BACSU	BSU_32539	45	Uncharacterized protein	45	1-45
+SEQ_00337	P54427	YBXI_BACSU	ybxI	267	Probable beta-lactamase YbxI	69	1-69
+SEQ_00338	P39151	SP2R_BACSU	spoIIR	224	Signaling protein SpoIIR	134	1-58,149-224
+SEQ_00339	O31745	YLQG_BACSU	ylqG	576	Uncharacterized protein YlqG	102	215-316
+SEQ_00340	P80870	GS13_BACSU	yugI	130	General stress protein 13	79	52-130
+SEQ_00341	P35153	YPUE_BACSU	ypuE	50	Uncharacterized protein YpuE	50	1-50
+SEQ_00342	O31978	YOMG_BACSU	yomG	875	SPbeta prophage-derived uncharacterized protein YomG	94	704-797
+SEQ_00343	P54514	YQHP_BACSU	yqhP	131	Uncharacterized protein YqhP	84	48-131
+SEQ_00344	P40768	YTKA_BACSU	ytkA	145	Uncharacterized protein YtkA	60	1-60
+SEQ_00345	P54941	YXEB_BACSU	yxeB	321	Iron(3+)-hydroxamate-binding protein YxeB	69	1-69
+SEQ_00346	O31580	YFHL_BACSU	yfhL	110	Uncharacterized protein YfhL	68	1-68
+SEQ_00347	P71031	SSPO_BACSU	sspO	48	Small, acid-soluble spore protein O	48	1-48
+SEQ_00348	P39620	GERQ_BACSU	gerQ	181	Spore coat protein GerQ	116	1-116
+SEQ_00349	P45913	YQAP_BACSU	yqaP	309	Uncharacterized protein YqaP	59	251-309
+SEQ_00350	P96645	CWLT_BACSU	cwlT	329	Bifunctional muramidase/DL-endopeptidase CwlT	75	1-75
+SEQ_00351	C0H3Z1	YJZG_BACSU	yjzG	57	Uncharacterized protein YjzG	57	1-57
+SEQ_00352	P39778	CLPY_BACSU	clpY	467	ATP-dependent protease ATPase subunit ClpY	150	112-261
+SEQ_00353	P29141	SUBV_BACSU	vpr	806	Minor extracellular protease Vpr	117	1-117
+SEQ_00354	P54475	CSHB_BACSU	cshB	438	DEAD-box ATP-dependent RNA helicase CshB	85	354-438
+SEQ_00355	P37483	YYCA_BACSU	yycA	685	Putative mannosyltransferase YycA	241	204-381,623-685
+SEQ_00356	P37947	DEGA_BACSU	degA	337	HTH-type transcriptional regulator DegA	72	266-337
+SEQ_00357	P54334	XKDO_BACSU	xkdO	1332	Phage-like element PBSX protein XkdO	636	169-255,258-506,811-1026,1225-1308
+SEQ_00358	P94500	YRDK_BACSU	yrdK	105	Uncharacterized protein YrdK	105	1-105
+SEQ_00359	O31864	YOZE_BACSU	yozE	74	UPF0346 protein YozE	74	1-74
+SEQ_00360	P40872	PKSM_BACSU	pksM	4262	Polyketide synthase PksM	174	2246-2339,3896-3975
+SEQ_00361	A0A2K4Z9L6	A0A2K4Z9L6_BACSU	BSU_27035	55	Uncharacterized protein	55	1-55
+SEQ_00362	P17889	IF2_BACSU	infB	716	Translation initiation factor IF-2	139	25-163
+SEQ_00363	P54341	XKDV_BACSU	xkdV	687	Phage-like element PBSX protein XkdV	213	1-129,256-339
+SEQ_00364	C0H3T6	YXZL_BACSU	yxzL	54	Uncharacterized protein YxzL	54	1-54
+SEQ_00365	P54423	WPRA_BACSU	wprA	894	Cell wall-associated protease	73	1-73
+SEQ_00366	O31975	YOMJ_BACSU	yomJ	227	SPbeta prophage-derived uncharacterized membrane protein YomJ	90	91-180
+SEQ_00367	P39596	EFEM_BACSU	efeM	385	Iron uptake system component EfeM	65	1-65
+SEQ_00368	P39824	BLAC_BACSU	penP	306	Beta-lactamase	63	1-63
+SEQ_00369	A0A2K4Z9L0	A0A2K4Z9L0_BACSU	BSU_27085	46	Uncharacterized protein	46	1-46
+SEQ_00370	Q794W0	YYCH_BACSU	yycH	455	Two-component system WalR/WalK regulatory protein YycH	68	1-68
+SEQ_00371	Q01960	FLHF_BACSU	flhF	366	Flagellar biosynthesis protein FlhF	92	34-125
+SEQ_00372	O32269	TUAF_BACSU	tuaF	226	Teichuronic acid biosynthesis protein TuaF	74	153-226
+SEQ_00373	O32200	LIAG_BACSU	liaG	290	Protein LiaG	77	1-77
+SEQ_00374	P94563	YSND_BACSU	ysnD	111	Uncharacterized protein YsnD	111	1-111
+SEQ_00375	O34418	YFKI_BACSU	yfkI	106	Uncharacterized protein YfkI	72	1-72
+SEQ_00376	A0A2K4Z9L4	A0A2K4Z9L4_BACSU	BSU_26399	38	Uncharacterized protein	38	1-38
+SEQ_00377	P54603	SRTD_BACSU	srtD	198	Sortase D	100	1-100
+SEQ_00378	A0A6M3ZIH2	A0A6M3ZIH2_BACSU	BSU_11909	52	Uncharacterized protein	52	1-52
+SEQ_00379	P42061	APPA_BACSU	appA	543	Oligopeptide-binding protein AppA	70	1-70
+SEQ_00380	O32160	YURS_BACSU	yurS	91	Uncharacterized protein YurS	56	1-56
+SEQ_00381	Q45070	XYNC_BACSU	xynC	422	Glucuronoxylanase XynC	55	1-55
+SEQ_00382	O31488	YDAN_BACSU	ydaN	703	Uncharacterized protein YdaN	151	1-59,612-703
+SEQ_00383	C0H409	YKZV_BACSU	ykzV	52	Uncharacterized membrane protein YkzV	52	1-52
+SEQ_00384	O34967	RL31B_BACSU	rpmE2	82	Large ribosomal subunit protein bL31B	82	1-82
+SEQ_00385	O35002	CTPB_BACSU	ctpB	480	Carboxy-terminal processing protease CtpB	68	1-68
+SEQ_00386	P37562	PKN1_BACSU	yabT	338	Serine/threonine-protein kinase YabT	96	243-338
+SEQ_00387	Q7WY69	SSPN_BACSU	sspN	48	Small, acid-soluble spore protein N	48	1-48
+SEQ_00388	P96657	YDDT_BACSU	yddT	228	Uncharacterized protein YddT	145	1-64,67-147
+SEQ_00389	O34503	YTZD_BACSU	ytzD	44	Uncharacterized protein YtzD	44	1-44
+SEQ_00390	P54587	YHCC_BACSU	yhcC	124	Uncharacterized protein YhcC	124	1-124
+SEQ_00391	P37870	RPOB_BACSU	rpoB	1193	DNA-directed RNA polymerase subunit beta	70	1124-1193
+SEQ_00392	O31422	SKFA_BACSU	skfA	55	Sporulation killing factor	55	1-55
+SEQ_00393	O32276	USD_BACSU	usd	36	Protein usd	36	1-36
+SEQ_00394	A0A2K4Z9F4	A0A2K4Z9F4_BACSU	BSU_04345	67	Uncharacterized protein	67	1-67
+SEQ_00395	P94492	YNCB_BACSU	yncB	211	Endonuclease YncB	87	1-87
+SEQ_00396	O31836	YOBB_BACSU	yobB	87	Uncharacterized protein YobB	57	1-57
+SEQ_00397	O34574	YEFB_BACSU	yefB	300	Uncharacterized protein YefB	92	1-92
+SEQ_00398	O34313	NTPES_BACSU	yfkN	1462	Trifunctional nucleotide phosphoesterase protein YfkN	203	1-67,1327-1462
+SEQ_00399	O35025	YDIR_BACSU	ydiR	313	Type II restriction enzyme BsuMI component YdiR	59	255-313
+SEQ_00400	O31908	YORF_BACSU	yorF	304	SPbeta prophage-derived uncharacterized protein YorF	59	246-304
+SEQ_00401	P94421	YCLQ_BACSU	yclQ	317	Petrobactin-binding protein YclQ	73	1-73
+SEQ_00402	Q9R9I1	HTRB_BACSU	htrB	458	Serine protease Do-like HtrB	194	1-194
+SEQ_00403	C0SP86	SFTA_BACSU	sftA	952	DNA translocase SftA	521	1-521
+SEQ_00404	P56849	RL331_BACSU	rpmG1	49	Large ribosomal subunit protein bL33A	49	1-49
+SEQ_00405	O31489	YDCI_BACSU	ydcI	719	Uncharacterized protein YdcI	89	87-175
+SEQ_00406	O32013	YPZD_BACSU	ypzD	70	Spore germination protein-like protein YpzD	70	1-70
+SEQ_00407	C0H429	YOYB_BACSU	yoyB	75	Uncharacterized protein YoyB	75	1-75
+SEQ_00408	O34735	YVPB_BACSU	yvpB	250	Uncharacterized protein YvpB	82	1-82
+SEQ_00409	P42199	TCYA_BACSU	tcyA	268	L-cystine-binding protein TcyA	59	1-59
+SEQ_00410	P39650	RSFA_BACSU	rsfA	258	Prespore-specific transcriptional regulator RsfA	110	56-165
+SEQ_00411	P54429	YRKB_BACSU	yrkB	48	Uncharacterized protein YrkB	48	1-48
+SEQ_00412	P70964	CSBD_BACSU	csbD	62	Stress response protein CsbD	62	1-62
+SEQ_00413	P40949	TAPA_BACSU	tapA	253	TasA anchoring/assembly protein	92	162-253
+SEQ_00414	P49851	YKHA_BACSU	ykhA	172	Uncharacterized acyl-CoA thioester hydrolase YkhA	57	1-57
+SEQ_00415	P37539	YAAR_BACSU	yaaR	146	Uncharacterized protein YaaR	56	1-56
+SEQ_00416	Q45060	TLP_BACSU	tlp	83	Small, acid-soluble spore protein Tlp	83	1-83
+SEQ_00417	O31635	YJCM_BACSU	yjcM	409	Uncharacterized protein YjcM	232	1-65,114-280
+SEQ_00418	P54545	DPO41_BACSU	dinB1	414	DNA polymerase IV 1	58	357-414
+SEQ_00419	O32007	YPZA_BACSU	ypzA	89	Uncharacterized protein YpzA	89	1-89
+SEQ_00420	O35012	YKOJ_BACSU	ykoJ	170	Uncharacterized protein YkoJ	78	1-78
+SEQ_00421	O31861	YOJB_BACSU	yojB	78	Uncharacterized protein YojB	78	1-78
+SEQ_00422	O07634	YLAJ_BACSU	ylaJ	209	Probable spore germination lipoprotein YlaJ	151	1-80,139-209
+SEQ_00423	P02394	RL7_BACSU	rplL	123	Large ribosomal subunit protein bL12	81	1-81
+SEQ_00424	Q45606	YYCP_BACSU	yycP	387	Uncharacterized protein YycP	64	1-64
+SEQ_00425	Q08310	COTW_BACSU	cotW	105	Spore coat protein W	58	48-105
+SEQ_00426	P39752	FLHO_BACSU	flhO	270	Flagellar hook-basal body complex protein FlhO	260	1-260
+SEQ_00427	O31506	YEEF_BACSU	yeeF	669	Toxin YeeF	260	352-529,532-613
+SEQ_00428	O07009	GANS_BACSU	ganS	421	Galactooligosaccharide-binding protein	175	1-62,309-421
+SEQ_00429	Q7WY65	SSPM_BACSU	sspM	34	Small, acid-soluble spore protein M	34	1-34
+SEQ_00430	O31773	PBPX_BACSU	pbpX	391	Putative penicillin-binding protein PbpX	102	1-102
+SEQ_00431	P37968	SP2P_BACSU	spoIIP	401	Stage II sporulation protein P	202	1-202
+SEQ_00432	P37582	GLNR_BACSU	glnR	135	HTH-type transcriptional regulator GlnR	78	58-135
+SEQ_00433	A0A2K4Z9L5	A0A2K4Z9L5_BACSU	BSU_27185	52	Uncharacterized protein	52	1-52
+SEQ_00434	C0H3Y8	YJCZ_BACSU	yjcZ	49	Sporulation protein YjcZ	49	1-49
+SEQ_00435	P94476	YEBA_BACSU	yebA	737	Uncharacterized protein YebA	112	530-641
+SEQ_00436	P39848	LYTD_BACSU	lytD	880	Beta-N-acetylglucosaminidase	231	1-71,288-447
+SEQ_00437	P39792	RECU_BACSU	recU	206	Holliday junction resolvase RecU	61	1-61
+SEQ_00438	O32167	METQ_BACSU	metQ	274	Methionine-binding lipoprotein MetQ	56	1-56
+SEQ_00439	Q59192	PARE_BACSU	parE	655	DNA topoisomerase 4 subunit B	90	366-455
+SEQ_00440	P24141	OPPA_BACSU	oppA	545	Oligopeptide-binding protein OppA	62	1-62
+SEQ_00441	Q45462	OPUBC_BACSU	opuBC	306	Choline-binding protein	55	1-55
+SEQ_00442	O32295	PHRG_BACSU	phrG	38	RapG inhibitor	38	1-38
+SEQ_00443	A0A2K4Z9K9	A0A2K4Z9K9_BACSU	BSU_26569	58	Uncharacterized protein	58	1-58
+SEQ_00444	A0A2K4Z9M8	A0A2K4Z9M8_BACSU	BSU_36575	43	Uncharacterized protein	43	1-43
+SEQ_00445	P20278	RL36_BACSU	rpmJ	37	Large ribosomal subunit protein bL36	37	1-37
+SEQ_00446	O31491	YDDB_BACSU	yddB	354	Uncharacterized protein YddB	118	1-118
+SEQ_00447	O32131	FISB_BACSU	fisB	254	Fission protein B	58	197-254
+SEQ_00448	O34917	YTFI_BACSU	ytfI	226	Uncharacterized protein YtfI	81	34-114
+SEQ_00449	O34852	TCYK_BACSU	tcyK	270	L-cystine-binding protein TcyK	57	1-57
+SEQ_00450	O34669	YOCH_BACSU	yocH	287	Cell wall-binding protein YocH	125	98-222
+SEQ_00451	O05512	MANB_BACSU	gmuG	362	Mannan endo-1,4-beta-mannosidase	59	1-59
+SEQ_00452	O32189	YUSW_BACSU	yusW	145	Uncharacterized protein YusW	64	1-64
+SEQ_00453	A0A2K4Z9F9	A0A2K4Z9F9_BACSU	BSU_04849	42	Uncharacterized protein	42	1-42
+SEQ_00454	O34828	YRZB_BACSU	yrzB	93	UPF0473 protein YrzB	70	24-93
+SEQ_00455	O34966	ZNUA_BACSU	znuA	319	High-affinity zinc uptake system protein ZnuA	58	1-58
+SEQ_00456	P45915	YQAS_BACSU	yqaS	239	Uncharacterized protein YqaS	103	20-122
+SEQ_00457	P26907	GSIB_BACSU	gsiB	123	Glucose starvation-inducible protein B	123	1-123
+SEQ_00458	O31966	YOMR_BACSU	yomR	405	SPbeta prophage-derived uncharacterized protein YomR	148	37-184
+SEQ_00459	P40806	PKSJ_BACSU	pksJ	5043	Polyketide synthase PksJ	162	3265-3358,4976-5043
+SEQ_00460	O35015	YNGK_BACSU	yngK	510	Glycosyl hydrolase YngK	55	1-55
+SEQ_00461	O05503	YDHK_BACSU	ydhK	205	Uncharacterized protein YdhK	104	1-104
+SEQ_00462	P26904	DPPC_BACSU	dppC	320	Dipeptide transport system permease protein DppC	67	1-67
+SEQ_00463	A0A2K4Z9N4	A0A2K4Z9N4_BACSU	BSU_40576	61	Uncharacterized protein	61	1-61
+SEQ_00464	O32031	RAGB_BACSU	ragB	233	Regulatory protein RagB	181	1-181
+SEQ_00465	P21884	YKYA_BACSU	ykyA	223	Uncharacterized lipoprotein YkyA	69	1-69
+SEQ_00466	C0H3U7	YCZL_BACSU	yczL	61	Uncharacterized protein YczL	61	1-61
+SEQ_00467	P96614	CSHA_BACSU	cshA	494	DEAD-box ATP-dependent RNA helicase CshA	92	403-494
+SEQ_00468	O05257	YUFS_BACSU	yufS	71	Uncharacterized protein YufS	55	1-55
+SEQ_00469	O07575	YHDF_BACSU	yhdF	289	Uncharacterized oxidoreductase YhdF	62	1-62
+SEQ_00470	P24073	FLIY_BACSU	fliY	378	Flagellar motor switch phosphatase FliY	220	1-107,196-308
+SEQ_00471	Q7WY58	SSPJ_BACSU	sspJ	46	Small, acid-soluble spore protein J	46	1-46
+SEQ_00472	O06720	GERPB_BACSU	gerPB	77	Probable spore germination protein GerPB	77	1-77
+SEQ_00473	O07621	HEMAT_BACSU	hemAT	432	Heme-based aerotactic transducer HemAT	85	197-281
+SEQ_00474	P71042	YWNG_BACSU	ywnG	172	Uncharacterized protein YwnG	63	1-63
+SEQ_00475	C0H3W2	YDZR_BACSU	ydzR	76	Spore germination protein-like protein YdzR	76	1-76
+SEQ_00476	O31659	YKZE_BACSU	ykzE	58	Uncharacterized protein YkzE	58	1-58
+SEQ_00477	O07532	LYTF_BACSU	lytF	488	Peptidoglycan endopeptidase LytF	269	1-269
+SEQ_00478	P68573	DBH2_BACSU	hup2	92	SPbeta prophage-derived DNA-binding protein HU 2	57	36-92
+SEQ_00479	P45908	YQAK_BACSU	yqaK	284	Uncharacterized protein YqaK	133	1-55,207-284
+SEQ_00480	P49850	MUTL_BACSU	mutL	627	DNA mismatch repair protein MutL	161	301-461
+SEQ_00481	O32020	SPO3L_BACSU	spoIIIL	59	Forespore factor SpoIIIL	59	1-59
+SEQ_00482	O34579	YFKD_BACSU	yfkD	264	Uncharacterized protein YfkD	78	1-78
+SEQ_00483	P04833	SSPD_BACSU	sspD	64	Small, acid-soluble spore protein D	64	1-64
+SEQ_00484	P35161	RESB_BACSU	resB	542	Cytochrome c biogenesis protein ResB	73	1-73
+SEQ_00485	Q7WY66	SSPL_BACSU	sspL	42	Small, acid-soluble spore protein L	42	1-42
+SEQ_00486	O31467	TATAD_BACSU	tatAd	70	Sec-independent protein translocase protein TatAd	70	1-70
+SEQ_00487	P96729	YWSB_BACSU	ywsB	178	Cell wall-binding protein YwsB	58	1-58
+SEQ_00488	O34445	YLBN_BACSU	ylbN	172	Uncharacterized protein YlbN	103	70-172
+SEQ_00489	C0H3Z8	XKZB_BACSU	xkzB	49	Uncharacterized protein XkzB	49	1-49
+SEQ_00490	P45931	YQBO_BACSU	yqbO	1585	Phage tape measure protein-like protein YqbO	1073	70-249,406-1298
+SEQ_00491	Q07868	PBP2B_BACSU	pbpB	713	Penicillin-binding protein 2B	82	559-640
+SEQ_00492	P71050	YVEK_BACSU	yveK	234	Uncharacterized protein YveK	55	180-234
+SEQ_00493	O31926	YOPL_BACSU	yopL	41	SPbeta prophage-derived uncharacterized protein YopL	41	1-41
+SEQ_00494	O31608	CWLQ_BACSU	cwlQ	181	Bifunctional muramidase/lytic transglycosylase CwlQ	148	1-148
+SEQ_00495	O31496	YDZH_BACSU	ydzH	78	Uncharacterized protein YdzH	78	1-78
+SEQ_00496	C0H3R0	YUZL_BACSU	yuzL	48	Uncharacterized protein YuzL	48	1-48
+SEQ_00497	O32005	YOKB_BACSU	yokB	236	SPbeta prophage-derived uncharacterized lipoprotein YokB	186	1-127,178-236
+SEQ_00498	C0SP94	YHFQ_BACSU	yhfQ	323	Putative ABC transporter substrate-binding lipoprotein YhfQ	63	1-63
+SEQ_00499	P45919	YQBC_BACSU	yqbC	217	Uncharacterized protein YqbC	92	40-131
+SEQ_00500	P96499	TAGV_BACSU	tagV	391	Polyisoprenyl-teichoic acid--peptidoglycan teichoic acid transferase TagV	87	305-391
+SEQ_00501	O31919	YOQT_BACSU	yoqT	49	SPbeta prophage-derived uncharacterized protein YoqT	49	1-49
+SEQ_00502	P35166	RSIX_BACSU	rsiX	368	Anti-sigma-X factor RsiX	88	44-131
+SEQ_00503	P36949	RBSB_BACSU	rbsB	305	Ribose import binding protein RbsB	58	1-58
+SEQ_00504	O34551	YKOI_BACSU	ykoI	226	Uncharacterized membrane protein YkoI	81	133-213
+SEQ_00505	O34629	YERH_BACSU	yerH	396	Uncharacterized lipoprotein YerH	67	1-67
+SEQ_00506	O34405	YKZD_BACSU	ykzD	45	Uncharacterized protein YkzD	45	1-45
+SEQ_00507	P54474	YQFQ_BACSU	yqfQ	247	Uncharacterized protein YqfQ	247	1-247
+SEQ_00508	O32247	YVBJ_BACSU	yvbJ	605	Uncharacterized membrane protein YvbJ	77	1-77
+SEQ_00509	P70960	YWMC_BACSU	ywmC	227	Uncharacterized protein YwmC	56	1-56
+SEQ_00510	P23451	FLIK_BACSU	fliK	487	Probable flagellar hook-length control protein	339	1-76,111-191,250-352,409-487
+SEQ_00511	O34659	CDAR_BACSU	cdaR	483	CdaA regulatory protein CdaR	178	1-74,380-483
+SEQ_00512	P71001	PHRF_BACSU	phrF	39	RapF inhibitor	39	1-39
+SEQ_00513	P54421	LYTE_BACSU	lytE	334	Probable peptidoglycan endopeptidase LytE	245	1-245
+SEQ_00514	P28264	FTSA_BACSU	ftsA	440	Cell division protein FtsA	70	371-440
+SEQ_00515	O31925	YOQM_BACSU	yoqM	92	SPbeta prophage-derived uncharacterized protein YoqM	56	1-56
+SEQ_00516	O31605	PEPF_BACSU	pepF	670	Oligopeptidase PepF	106	1-106
+SEQ_00517	O34784	YOBI_BACSU	yobI	1201	Uncharacterized membrane protein YobI	93	1-93
+SEQ_00518	P42307	YXIP_BACSU	yxiP	226	Uncharacterized protein YxiP	75	1-75
+SEQ_00519	A0A2K4Z9J9	A0A2K4Z9J9_BACSU	BSU_21925	48	Uncharacterized protein	48	1-48
+SEQ_00520	A0AAT9J472	A0AAT9J472_BACSU	yzzQ	38	Uncharacterized protein	38	1-38
+SEQ_00521	O31685	YKVT_BACSU	ykvT	208	Uncharacterized protein YkvT	119	1-119
+SEQ_00522	O05497	YDHF_BACSU	ydhF	236	Uncharacterized protein YdhF	88	1-88
+SEQ_00523	Q45492	YKPC_BACSU	ykpC	44	Uncharacterized protein YkpC	44	1-44
+SEQ_00524	O31771	YMFM_BACSU	ymfM	288	Uncharacterized membrane protein YmfM	118	94-211
+SEQ_00525	O31802	COTU_BACSU	cotU	86	Spore coat protein U	86	1-86
+SEQ_00526	O06751	YITP_BACSU	yitP	178	Uncharacterized protein YitP	71	1-71
+SEQ_00527	A0A2K4Z9J0	A0A2K4Z9J0_BACSU	BSU_18275	57	Uncharacterized protein	57	1-57
+SEQ_00528	O31973	YOML_BACSU	yomL	228	SPbeta prophage-derived uncharacterized protein YomL	61	1-61
+SEQ_00529	P45942	YQCG_BACSU	yqcG	531	Toxin YqcG	276	256-531
+SEQ_00530	P23455	YLXG_BACSU	ylxG	140	FlaA locus uncharacterized protein YlxG	56	1-56
+SEQ_00531	P45870	RACA_BACSU	racA	184	Chromosome-anchoring protein RacA	55	130-184
+SEQ_00532	O31655	RSGI_BACSU	rsgI	381	Anti-sigma-I factor RsgI	294	1-82,170-381
+SEQ_00533	O31789	YMAC_BACSU	ymaC	235	UPF0714 protein YmaC	78	1-78
+SEQ_00534	A0A2K4Z9K3	A0A2K4Z9K3_BACSU	BSU_25565	49	Uncharacterized protein	49	1-49
+SEQ_00535	P23789	XRE_BACSU	xre	113	HTH-type transcriptional regulator Xre	61	1-61
+SEQ_00536	P96699	YDGA_BACSU	ydgA	80	Uncharacterized protein YdgA	80	1-80
+SEQ_00537	P71044	SP2Q_BACSU	spoIIQ	283	Stage II sporulation protein Q	188	25-120,192-283
+SEQ_00538	Q07833	WAPA_BACSU	wapA	2334	tRNA nuclease WapA	243	1-102,2194-2334
+SEQ_00539	P37560	YABR_BACSU	yabR	128	Uncharacterized protein YabR	80	49-128
+SEQ_00540	P50739	SLEB_BACSU	sleB	305	Spore cortex-lytic enzyme	100	109-208
+SEQ_00541	O31808	YNDD_BACSU	yndD	520	Uncharacterized membrane protein YndD	59	1-59
+SEQ_00542	Q795Q5	YTTA_BACSU	yttA	248	Uncharacterized membrane protein YttA	178	71-248
+SEQ_00543	O07593	YHDX_BACSU	yhdX	35	Uncharacterized protein YhdX	35	1-35
+SEQ_00544	O34859	KU_BACSU	ku	311	Non-homologous end joining protein Ku	88	224-311
+SEQ_00545	Q45599	YYDC_BACSU	yydC	132	Uncharacterized protein YydC	84	1-84
+SEQ_00546	P07784	SSPE_BACSU	sspE	84	Small, acid-soluble spore protein gamma-type	84	1-84
+SEQ_00547	O32218	BDBD_BACSU	bdbD	222	Disulfide bond formation protein D	172	1-73,124-222
+SEQ_00548	O31779	YMCA_BACSU	ymcA	143	Uncharacterized protein YmcA	59	85-143
+SEQ_00549	P42251	PPBD_BACSU	phoD	583	Alkaline phosphatase D	61	523-583
+SEQ_00550	P54719	YFIC_BACSU	yfiC	604	Uncharacterized ABC transporter ATP-binding protein YfiC	56	1-56
+SEQ_00551	P96644	YDDG_BACSU	yddG	815	Uncharacterized membrane protein YddG	453	1-68,431-815
+SEQ_00552	O34857	ROK_BACSU	rok	191	Repressor Rok	123	21-143
+SEQ_00553	P94446	COXA_BACSU	coxA	198	Sporulation cortex protein CoxA	144	1-144
+SEQ_00554	C0H461	YRZQ_BACSU	yrzQ	43	Uncharacterized protein YrzQ	43	1-43
+SEQ_00555	P54469	YQFD_BACSU	yqfD	398	Uncharacterized protein YqfD	106	1-106
+SEQ_00556	P54172	YPJP_BACSU	ypjP	203	Uncharacterized protein YpjP	93	1-93
+SEQ_00557	P42923	RL10_BACSU	rplJ	166	Large ribosomal subunit protein uL10	103	43-145
+SEQ_00558	P96502	YVIE_BACSU	yviE	191	Uncharacterized protein YviE	191	1-191
+SEQ_00559	O34870	YKUE_BACSU	ykuE	286	Metallophosphoesterase YkuE	64	1-64
+SEQ_00560	O32291	YXNA_BACSU	yxnA	356	Uncharacterized oxidoreductase YxnA	83	274-356
+SEQ_00561	P68736	NPRE_BACSU	nprE	521	Bacillolysin	64	1-64
+SEQ_00562	P40767	CWLO_BACSU	cwlO	473	Peptidoglycan DL-endopeptidase CwlO	294	1-118,210-385
+SEQ_00563	O32083	LYTG_BACSU	lytG	282	Exo-glucosaminidase LytG	67	1-67
+SEQ_00564	P35538	FLHB_BACSU	flhB	360	Flagellar biosynthetic protein FlhB	61	1-61
+SEQ_00565	P80872	G16O_BACSU	yocK	163	General stress protein 16O	77	1-77
+SEQ_00566	O34563	GLNH_BACSU	glnH	273	ABC transporter glutamine-binding protein GlnH	62	1-62
+SEQ_00567	P42311	YXIT_BACSU	yxiT	80	Uncharacterized protein YxiT	67	1-67
+SEQ_00568	O34800	SP2SB_BACSU	spoIISB	56	Stage II sporulation protein SB	56	1-56
+SEQ_00569	Q45594	YYDH_BACSU	yydH	252	Putative peptide zinc metalloprotease protein YydH	60	1-60
+SEQ_00570	C0SP89	YOAH_BACSU	yoaH	561	Putative methyl-accepting chemotaxis protein YoaH	74	488-561
+SEQ_00571	P24812	YQXI_BACSU	yqxI	159	Uncharacterized protein YqxI	97	1-97
+SEQ_00572	O07004	YVEF_BACSU	yveF	30	Uncharacterized protein YveF	30	1-30
+SEQ_00573	P39899	NPRB_BACSU	nprB	538	Neutral protease B	65	1-65
+SEQ_00574	O31700	CSE15_BACSU	cse15	321	Sporulation protein cse15	121	201-321
+SEQ_00575	P49784	SP3AG_BACSU	spoIIIAG	229	Stage III sporulation protein AG	198	1-198
+SEQ_00576	P71032	SSPP_BACSU	sspP	48	Small, acid-soluble spore protein P	48	1-48
+SEQ_00577	P40407	NAMZ_BACSU	namZ	414	Peptidoglycan beta-N-acetylmuramidase NamZ	63	1-63
+SEQ_00578	Q796P5	YITY_BACSU	yitY	476	Uncharacterized FAD-linked oxidoreductase YitY	65	1-65
+SEQ_00579	P37572	RADA_BACSU	radA	458	DNA repair protein RadA	82	21-102
+SEQ_00580	P97028	YGAN_BACSU	ygaN	178	Uncharacterized protein YgaN	98	81-178
+SEQ_00581	P42400	YCKB_BACSU	yckB	287	Probable ABC transporter extracellular-binding protein YckB	57	1-57
+SEQ_00582	P49786	BCCP_BACSU	accB	159	Biotin carboxyl carrier protein of acetyl-CoA carboxylase	100	13-112
+SEQ_00583	O34336	YOPP_BACSU	yopP	358	SPbeta prophage-derived probable integrase/recombinase YopP	75	1-75
+SEQ_00584	P54588	YHCD_BACSU	yhcD	51	Uncharacterized protein YhcD	51	1-51
+SEQ_00585	P45920	YQBD_BACSU	yqbD	322	Uncharacterized protein YqbD	201	122-322
+SEQ_00586	P96727	YWQO_BACSU	ywqO	73	Uncharacterized protein YwqO	73	1-73
+SEQ_00587	O34789	YDJI_BACSU	ydjI	323	SPFH domain-containing protein YdjI	103	221-323
+SEQ_00588	O32001	YOKF_BACSU	yokF	296	SPbeta prophage-derived endonuclease YokF	199	1-90,188-296
+SEQ_00589	O32041	YRVJ_BACSU	yrvJ	518	Putative N-acetylmuramoyl-L-alanine amidase YrvJ	60	1-60
+SEQ_00590	C0H443	YPZF_BACSU	ypzF	48	Uncharacterized protein YpzF	48	1-48
+SEQ_00591	P53556	BIOF2_BACSU	bioF	389	8-amino-7-oxononanoate synthase 2	63	1-63
+SEQ_00592	A0A2K4Z9N3	A0A2K4Z9N3_BACSU	BSU_36739	46	Uncharacterized protein	46	1-46
+SEQ_00593	P96739	YWTC_BACSU	ywtC	55	Uncharacterized protein YwtC	55	1-55
+SEQ_00594	P39632	BSLB_BACSU	bslB	154	Probable biofilm-surface layer protein B	60	1-60
+SEQ_00595	P46332	YXCA_BACSU	yxcA	83	Uncharacterized protein YxcA	83	1-83
+SEQ_00596	P21472	RS12_BACSU	rpsL	138	Small ribosomal subunit protein uS12	73	1-73
+SEQ_00597	O32023	YQZC_BACSU	yqzC	154	Uncharacterized protein YqzC	110	1-110
+SEQ_00598	P94459	PPSD_BACSU	ppsD	3603	Plipastatin synthase subunit D	131	3473-3603
+SEQ_00599	P50621	RIR2_BACSU	nrdF	329	Ribonucleoside-diphosphate reductase subunit beta	57	273-329
+SEQ_00600	P37942	ODB2_BACSU	bfmBB	424	Lipoamide acyltransferase component of branched-chain alpha-keto acid dehydrogenase complex	173	54-226
+SEQ_00601	P28366	SECA_BACSU	secA	841	Protein translocase subunit SecA	80	762-841
+SEQ_00602	P37455	SSBA_BACSU	ssbA	172	Single-stranded DNA-binding protein A	95	78-172
+SEQ_00603	A0A6M3Z8W1	A0A6M3Z8W1_BACSU	BSU_07165	164	Transporter	121	1-121
+SEQ_00604	P12464	RPOE_BACSU	rpoE	173	DNA-directed RNA polymerase subunit delta	114	60-173
+SEQ_00605	P38492	YPFB_BACSU	ypfB	58	Uncharacterized protein YpfB	58	1-58
+SEQ_00606	P42954	TAGH_BACSU	tagH	527	Teichoic acids export ATP-binding protein TagH	132	227-358
+SEQ_00607	O31625	SPVIF_BACSU	spoVIF	84	Sporulation-specific transcription factor SpoVIF	84	1-84
+SEQ_00608	P54598	YHCN_BACSU	yhcN	189	Probable spore germination lipoprotein YhcN	113	1-113
+SEQ_00609	O05402	YRHL_BACSU	yrhL	634	Putative peptidoglycan O-acetyltransferase YrhL	131	378-508
+SEQ_00610	O31941	YONT_BACSU	yonT	58	SPbeta prophage-derived uncharacterized protein YonT	58	1-58
+SEQ_00611	P17896	SP4B_BACSU	spoIVB	426	SpoIVB peptidase	83	1-83
+SEQ_00612	P94405	YCLC_BACSU	bsdC	473	Phenolic acid decarboxylase	62	412-473

@@ -1,0 +1,47 @@
+{
+  "total_idr_mixed_families": 1942,
+  "positive_proteins_before": 1506,
+  "positive_proteins_after": 1398,
+  "quarantined_proteins_dropped": 108,
+  "pass_families": 1795,
+  "quarantine_families": 147,
+  "pass_pct": 92.43,
+  "quarantine_pct": 7.57,
+  "conserved_match_modes": {
+    "strict": 1051,
+    "tol_chain": 388,
+    "anchor_core": 39
+  },
+  "tiers": {
+    "PASS_CONSERVED_DROSOPHILA_GENUS": 1079,
+    "QUARANTINE_UNCONSERVED_MEDIUM": 107,
+    "PASS_MELANOGASTER_SUBGROUP_EXPANSION": 134,
+    "PASS_CONSERVED_DEEP_INSECT": 399,
+    "PASS_DMEL_LINEAGE_EXPANSION": 183,
+    "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 40
+  },
+  "by_confidence": {
+    "high": {
+      "pass": 1368,
+      "quarantine": 40
+    },
+    "medium": {
+      "pass": 427,
+      "quarantine": 107
+    }
+  },
+  "by_spacing": {
+    "dispersed": {
+      "pass": 1186,
+      "quarantine": 102
+    },
+    "tandem": {
+      "pass": 553,
+      "quarantine": 45
+    },
+    "periodic": {
+      "pass": 56,
+      "quarantine": 0
+    }
+  }
+}

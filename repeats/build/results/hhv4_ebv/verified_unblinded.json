@@ -1,0 +1,2596 @@
+[
+  {
+    "seq_id": "SEQ_00001",
+    "model": "carbon",
+    "seq_length": 570,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 86,
+    "uniprot": {
+      "accession": "P03233",
+      "entry_name": "CVC2_EBVB9",
+      "gene_name": "CVC2",
+      "length": 570,
+      "description": "Capsid vertex component 2",
+      "retained_aa": 86,
+      "segs": "76-161"
+    }
+  },
+  {
+    "seq_id": "SEQ_00002",
+    "model": "carbon",
+    "seq_length": 607,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 241,
+    "uniprot": {
+      "accession": "P03177",
+      "entry_name": "KITH_EBVB9",
+      "gene_name": "TK",
+      "length": 607,
+      "description": "Thymidine kinase",
+      "retained_aa": 241,
+      "segs": "1-241"
+    }
+  },
+  {
+    "seq_id": "SEQ_00003",
+    "model": "carbon",
+    "seq_length": 404,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 136,
+    "uniprot": {
+      "accession": "P30119",
+      "entry_name": "BTRF1_EBVB9",
+      "gene_name": "BTRF1",
+      "length": 404,
+      "description": "Uncharacterized protein BTRF1",
+      "retained_aa": 136,
+      "segs": "95-230"
+    }
+  },
+  {
+    "seq_id": "SEQ_00004",
+    "model": "carbon",
+    "seq_length": 479,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "A[PT]Rx[PN]R",
+        "unit_length": 6,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "APRAPR",
+          "APRVPR",
+          "APRSPR",
+          "APRSNR",
+          "ATRGPR"
+        ],
+        "rationale": "Five head-to-tail tandem 6-aa copies in a proline/arginine-rich disordered segment featuring invariant A1, R3, and R6 anchors and conserved prolines at positions 2 and 5 (alternating A[PT]R and [AVSG][PN]R sub-triplets).",
+        "verified_instances": [
+          {
+            "subsequence": "APRAPR",
+            "verified": true,
+            "start": 153,
+            "end": 158,
+            "length": 6,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "APRVPR",
+            "verified": true,
+            "start": 159,
+            "end": 164,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "APRSPR",
+            "verified": true,
+            "start": 165,
+            "end": 170,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "APRSNR",
+            "verified": true,
+            "start": 171,
+            "end": 176,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "ATRGPR",
+            "verified": true,
+            "start": 177,
+            "end": 182,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 235,
+    "uniprot": {
+      "accession": "Q04360",
+      "entry_name": "ICP27_EBVB9",
+      "gene_name": "BMLF1",
+      "length": 479,
+      "description": "mRNA export factor ICP27 homolog",
+      "retained_aa": 235,
+      "segs": "1-235"
+    }
+  },
+  {
+    "seq_id": "SEQ_00005",
+    "model": "carbon",
+    "seq_length": 605,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 383,
+    "uniprot": {
+      "accession": "P03209",
+      "entry_name": "BRLF1_EBVB9",
+      "gene_name": "BRLF1",
+      "length": 605,
+      "description": "Replication and transcription activator",
+      "retained_aa": 383,
+      "segs": "211-593"
+    }
+  },
+  {
+    "seq_id": "SEQ_00006",
+    "model": "carbon",
+    "seq_length": 75,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 75,
+    "uniprot": {
+      "accession": "P0CK51",
+      "entry_name": "CEP3_EBVB9",
+      "gene_name": "BBLF1",
+      "length": 75,
+      "description": "Cytoplasmic envelopment protein 3",
+      "retained_aa": 75,
+      "segs": "1-75"
+    }
+  },
+  {
+    "seq_id": "SEQ_00007",
+    "model": "carbon",
+    "seq_length": 98,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 84,
+    "uniprot": {
+      "accession": "Q8AZJ3",
+      "entry_name": "BNL2B_EBVB9",
+      "gene_name": "BNLF2b",
+      "length": 98,
+      "description": "Uncharacterized protein BNLF2b",
+      "retained_aa": 84,
+      "segs": "1-84"
+    }
+  },
+  {
+    "seq_id": "SEQ_00008",
+    "model": "carbon",
+    "seq_length": 383,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PxxPGQPEGPRQPGRxxxPψPxPφ",
+        "unit_length": 24,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PRVPGQPEGPRQPGRPQRPVPRPF",
+          "PGPPGQPEGPRQPGRVAFPLPWPL"
+        ],
+        "rationale": "Internal 24-aa duplication in a proline-rich disordered region anchored by an exact 12-residue identical core (PGQPEGPRQPGR) flanked by conserved N-terminal P and C-terminal PψPxPφ motifs separated by a 75-aa linker.",
+        "verified_instances": [
+          {
+            "subsequence": "PRVPGQPEGPRQPGRPQRPVPRPF",
+            "verified": true,
+            "start": 155,
+            "end": 178,
+            "length": 24,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PGPPGQPEGPRQPGRVAFPLPWPL",
+            "verified": true,
+            "start": 253,
+            "end": 276,
+            "length": 24,
+            "status": "in_order",
+            "linker_from_prev": 74
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 383,
+    "uniprot": {
+      "accession": "Q8AZK8",
+      "entry_name": "Q8AZK8_EBVB9",
+      "gene_name": "BCRF2",
+      "length": 383,
+      "description": "Uncharacterized protein (Fragment)",
+      "retained_aa": 383,
+      "segs": "1-383"
+    }
+  },
+  {
+    "seq_id": "SEQ_00009",
+    "model": "carbon",
+    "seq_length": 429,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 57,
+    "uniprot": {
+      "accession": "P0C725",
+      "entry_name": "LF2_EBVB9",
+      "gene_name": "LF2",
+      "length": 429,
+      "description": "Protein LF2",
+      "retained_aa": 57,
+      "segs": "1-57"
+    }
+  },
+  {
+    "seq_id": "SEQ_00010",
+    "model": "carbon",
+    "seq_length": 60,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 60,
+    "uniprot": {
+      "accession": "P0C739",
+      "entry_name": "BNL2A_EBVB9",
+      "gene_name": "BNLF2a",
+      "length": 60,
+      "description": "Protein BNLF2a",
+      "retained_aa": 60,
+      "segs": "1-60"
+    }
+  },
+  {
+    "seq_id": "SEQ_00011",
+    "model": "carbon",
+    "seq_length": 487,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "P[PL]RPTxPTxL[PS]P",
+        "unit_length": 12,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PLRPTAPTILSP",
+          "PPRPTPPTPLPP",
+          "PPRPTRPTTLPP"
+        ],
+        "rationale": "Three copies of a 12-aa proline/threonine-rich motif in the central disordered region sharing eight invariant anchor positions (PxRPTxPTxLxP) and two constrained positions ([PL] and [PS]), separated by 14-aa and 5-aa linkers.",
+        "verified_instances": [
+          {
+            "subsequence": "PLRPTAPTILSP",
+            "verified": true,
+            "start": 171,
+            "end": 182,
+            "length": 12,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PPRPTPPTPLPP",
+            "verified": true,
+            "start": 197,
+            "end": 208,
+            "length": 12,
+            "status": "in_order",
+            "linker_from_prev": 14
+          },
+          {
+            "subsequence": "PPRPTRPTTLPP",
+            "verified": true,
+            "start": 214,
+            "end": 225,
+            "length": 12,
+            "status": "in_order",
+            "linker_from_prev": 5
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 457,
+    "uniprot": {
+      "accession": "P12978",
+      "entry_name": "EBNA2_EBVB9",
+      "gene_name": "EBNA2",
+      "length": 487,
+      "description": "Epstein-Barr nuclear antigen 2",
+      "retained_aa": 457,
+      "segs": "31-487"
+    }
+  },
+  {
+    "seq_id": "SEQ_00012",
+    "model": "carbon",
+    "seq_length": 176,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 128,
+    "uniprot": {
+      "accession": "P14348",
+      "entry_name": "SCP_EBVB9",
+      "gene_name": "SCP",
+      "length": 176,
+      "description": "Small capsomere-interacting protein",
+      "retained_aa": 128,
+      "segs": "49-176"
+    }
+  },
+  {
+    "seq_id": "SEQ_00013",
+    "model": "carbon",
+    "seq_length": 420,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 271,
+    "uniprot": {
+      "accession": "P03225",
+      "entry_name": "BDLF2_EBVB9",
+      "gene_name": "BDLF2",
+      "length": 420,
+      "description": "Protein BDLF2",
+      "retained_aa": 271,
+      "segs": "1-202,352-420"
+    }
+  },
+  {
+    "seq_id": "SEQ_00014",
+    "model": "carbon",
+    "seq_length": 575,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 255,
+    "uniprot": {
+      "accession": "P25215",
+      "entry_name": "UL87_EBVB9",
+      "gene_name": "BcRF1",
+      "length": 575,
+      "description": "Late gene expression regulator BcRF1",
+      "retained_aa": 255,
+      "segs": "1-255"
+    }
+  },
+  {
+    "seq_id": "SEQ_00015",
+    "model": "carbon",
+    "seq_length": 690,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 57,
+    "uniprot": {
+      "accession": "P03219",
+      "entry_name": "TRM3_EBVB9",
+      "gene_name": "TRM3",
+      "length": 690,
+      "description": "Tripartite terminase subunit 3",
+      "retained_aa": 57,
+      "segs": "1-57"
+    }
+  },
+  {
+    "seq_id": "SEQ_00016",
+    "model": "carbon",
+    "seq_length": 234,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 205,
+    "uniprot": {
+      "accession": "P03224",
+      "entry_name": "BDLF3_EBVB9",
+      "gene_name": "BDLF3",
+      "length": 234,
+      "description": "Glycoprotein BDLF3",
+      "retained_aa": 205,
+      "segs": "1-205"
+    }
+  },
+  {
+    "seq_id": "SEQ_00017",
+    "model": "carbon",
+    "seq_length": 907,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PT[PSL][NAG][AVK]T[ST]",
+        "unit_length": 7,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "STSPVTT",
+          "PTPNATS",
+          "PTPAVTT",
+          "PTPNATS",
+          "PTPAVTT",
+          "PTPNATS",
+          "PTLGKTS",
+          "PTSAVTT",
+          "PTPNATS",
+          "PTLGKTS",
+          "PTSAVTT",
+          "PTPNATS",
+          "PTLGKTS",
+          "PTSAVTT",
+          "PTPNATG",
+          "PTVGETS",
+          "PQANATN",
+          "HTLGGTS",
+          "PTPVVTS",
+          "QPKNATS"
+        ],
+        "rationale": "Contiguous 20-copy head-to-tail tandem array of 7-aa mucin-like repeats anchored by conserved Pro1, Thr2, Thr6, and C-terminal Ser/Thr7, organized into higher-order 14-aa (PTPAVTTPTPNATS) and 21-aa (PTLGKTSPTSAVTTPTPNATS) super-repeats.",
+        "verified_instances": [
+          {
+            "subsequence": "STSPVTT",
+            "verified": true,
+            "start": 509,
+            "end": 515,
+            "length": 7,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PTPNATS",
+            "verified": true,
+            "start": 516,
+            "end": 522,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPAVTT",
+            "verified": true,
+            "start": 523,
+            "end": 529,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPNATS",
+            "verified": true,
+            "start": 530,
+            "end": 536,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPAVTT",
+            "verified": true,
+            "start": 537,
+            "end": 543,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPNATS",
+            "verified": true,
+            "start": 544,
+            "end": 550,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTLGKTS",
+            "verified": true,
+            "start": 551,
+            "end": 557,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTSAVTT",
+            "verified": true,
+            "start": 558,
+            "end": 564,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPNATS",
+            "verified": true,
+            "start": 565,
+            "end": 571,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTLGKTS",
+            "verified": true,
+            "start": 572,
+            "end": 578,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTSAVTT",
+            "verified": true,
+            "start": 579,
+            "end": 585,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPNATS",
+            "verified": true,
+            "start": 586,
+            "end": 592,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTLGKTS",
+            "verified": true,
+            "start": 593,
+            "end": 599,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTSAVTT",
+            "verified": true,
+            "start": 600,
+            "end": 606,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPNATG",
+            "verified": true,
+            "start": 607,
+            "end": 613,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTVGETS",
+            "verified": true,
+            "start": 614,
+            "end": 620,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PQANATN",
+            "verified": true,
+            "start": 621,
+            "end": 627,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "HTLGGTS",
+            "verified": true,
+            "start": 628,
+            "end": 634,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PTPVVTS",
+            "verified": true,
+            "start": 635,
+            "end": 641,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "QPKNATS",
+            "verified": true,
+            "start": 642,
+            "end": 648,
+            "length": 7,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 512,
+    "uniprot": {
+      "accession": "P03200",
+      "entry_name": "GP350_EBVB9",
+      "gene_name": "BLLF1",
+      "length": 907,
+      "description": "Envelope glycoprotein GP350",
+      "retained_aa": 512,
+      "segs": "396-907"
+    }
+  },
+  {
+    "seq_id": "SEQ_00018",
+    "model": "carbon",
+    "seq_length": 944,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[PH]Q[QP]PMEGP[LW]VPEQ[QW]MF[PQ]GA[PA][FLP]SQ",
+        "unit_length": 23,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PQQPMEGPLVPEQQMFPGAPFSQ",
+          "PQQPMEGPLVPEQWMFPGAALSQ",
+          "HQPPMEGPWVPEQWMFQGAPPSQ"
+        ],
+        "rationale": "Three highly conserved 23-aa dispersed repeats sharing invariant Q, PMEGP, VPEQ, MF, GA, and SQ anchors across an extended proline/glutamine-rich disordered segment.",
+        "verified_instances": [
+          {
+            "subsequence": "PQQPMEGPLVPEQQMFPGAPFSQ",
+            "verified": true,
+            "start": 627,
+            "end": 649,
+            "length": 23,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PQQPMEGPLVPEQWMFPGAALSQ",
+            "verified": true,
+            "start": 721,
+            "end": 743,
+            "length": 23,
+            "status": "in_order",
+            "linker_from_prev": 71
+          },
+          {
+            "subsequence": "HQPPMEGPWVPEQWMFQGAPPSQ",
+            "verified": true,
+            "start": 774,
+            "end": 796,
+            "length": 23,
+            "status": "in_order",
+            "linker_from_prev": 30
+          }
+        ],
+        "all_verified": true
+      },
+      {
+        "consensus": "Q[PS]QYFDψPL[IT][QE]PI[SN][QH]GA[PS][VA]A[PH]φ[LR]",
+        "unit_length": 23,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "QPQYFDLPLIQPISQGAPVAPLR",
+          "QPQYFDIPLTEPINQGASAAHFL",
+          "QSQYFDLPLTQPINHGAPAAHFL"
+        ],
+        "rationale": "Three strongly conserved 23-aa dispersed repeats anchored by N-terminal QxQYFDψPL, central PI, and C-terminal GAxxA[PH]φ motifs that alternate with the PMEGPxVPEQxMF repeats.",
+        "verified_instances": [
+          {
+            "subsequence": "QPQYFDLPLIQPISQGAPVAPLR",
+            "verified": true,
+            "start": 663,
+            "end": 685,
+            "length": 23,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "QPQYFDIPLTEPINQGASAAHFL",
+            "verified": true,
+            "start": 698,
+            "end": 720,
+            "length": 23,
+            "status": "in_order",
+            "linker_from_prev": 12
+          },
+          {
+            "subsequence": "QSQYFDLPLTQPINHGAPAAHFL",
+            "verified": true,
+            "start": 751,
+            "end": 773,
+            "length": 23,
+            "status": "in_order",
+            "linker_from_prev": 30
+          }
+        ],
+        "all_verified": true
+      },
+      {
+        "consensus": "E[AV]LDLSIHGRP[CR]P[QR][AT]PEWPVQ[EG]EGGQ[DN][AV]T",
+        "unit_length": 29,
+        "spacing": "tandem",
+        "sequence_context": "mixed",
+        "confidence": "high",
+        "instances": [
+          "EALDLSIHGRPCPQAPEWPVQEEGGQDAT",
+          "EVLDLSIHGRPRPRTPEWPVQGEGGQNVT"
+        ],
+        "rationale": "Head-to-tail 29-aa tandem internal duplication near the C-terminus with 22 of 29 positions identical, including invariant LDLSIHGRP, PEWPVQ, and EGGQ motifs.",
+        "verified_instances": [
+          {
+            "subsequence": "EALDLSIHGRPCPQAPEWPVQEEGGQDAT",
+            "verified": true,
+            "start": 856,
+            "end": 884,
+            "length": 29,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "EVLDLSIHGRPRPRTPEWPVQGEGGQNVT",
+            "verified": true,
+            "start": 885,
+            "end": 913,
+            "length": 29,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 755,
+    "uniprot": {
+      "accession": "P12977",
+      "entry_name": "EBNA3_EBVB9",
+      "gene_name": "EBNA3",
+      "length": 944,
+      "description": "Epstein-Barr nuclear antigen 3",
+      "retained_aa": 755,
+      "segs": "1-113,303-944"
+    }
+  },
+  {
+    "seq_id": "SEQ_00019",
+    "model": "carbon",
+    "seq_length": 383,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PGQPEGPRQPGR[PV][QA][RF]PψP[RW]Pφ",
+        "unit_length": 21,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PGQPEGPRQPGRPQRPVPRPF",
+          "PGQPEGPRQPGRVAFPLPWPL"
+        ],
+        "rationale": "Dispersed 21-aa internal duplication separated by a 77-aa linker, featuring an identical 12-residue N-terminal core (PGQPEGPRQPGR) followed by a conserved PψP[RW]Pφ proline-hydrophobic tail.",
+        "verified_instances": [
+          {
+            "subsequence": "PGQPEGPRQPGRPQRPVPRPF",
+            "verified": true,
+            "start": 158,
+            "end": 178,
+            "length": 21,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PGQPEGPRQPGRVAFPLPWPL",
+            "verified": true,
+            "start": 256,
+            "end": 276,
+            "length": 21,
+            "status": "in_order",
+            "linker_from_prev": 77
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 383,
+    "uniprot": {
+      "accession": "A0ACM8RH27",
+      "entry_name": "A0ACM8RH27_EBVB9",
+      "gene_name": "BWRF1",
+      "length": 383,
+      "description": "Uncharacterized protein (Fragment)",
+      "retained_aa": 383,
+      "segs": "1-383"
+    }
+  },
+  {
+    "seq_id": "SEQ_00020",
+    "model": "carbon",
+    "seq_length": 223,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 80,
+    "uniprot": {
+      "accession": "P03205",
+      "entry_name": "GP42_EBVB9",
+      "gene_name": "BZLF2",
+      "length": 223,
+      "description": "Glycoprotein 42",
+      "retained_aa": 80,
+      "segs": "1-80"
+    }
+  },
+  {
+    "seq_id": "SEQ_00021",
+    "model": "carbon",
+    "seq_length": 613,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 178,
+    "uniprot": {
+      "accession": "P03213",
+      "entry_name": "PORTL_EBVB9",
+      "gene_name": "BBRF1",
+      "length": 613,
+      "description": "Portal protein",
+      "retained_aa": 178,
+      "segs": "382-493,548-613"
+    }
+  },
+  {
+    "seq_id": "SEQ_00022",
+    "model": "carbon",
+    "seq_length": 497,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 146,
+    "uniprot": {
+      "accession": "P13285",
+      "entry_name": "LMP2_EBVB9",
+      "gene_name": "LMP2",
+      "length": 497,
+      "description": "Latent membrane protein 2",
+      "retained_aa": 146,
+      "segs": "1-146"
+    }
+  },
+  {
+    "seq_id": "SEQ_00023",
+    "model": "carbon",
+    "seq_length": 162,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 157,
+    "uniprot": {
+      "accession": "P03197",
+      "entry_name": "BLRF2_EBVB9",
+      "gene_name": "BLRF2",
+      "length": 162,
+      "description": "Tegument protein BLRF2",
+      "retained_aa": 157,
+      "segs": "1-88,94-162"
+    }
+  },
+  {
+    "seq_id": "SEQ_00024",
+    "model": "carbon",
+    "seq_length": 217,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "R[AGT]xAP[PR]RPP[AP]P",
+        "unit_length": 11,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "RTRAPPRPPAP",
+          "RASAPPRPPAP",
+          "RGPAPRRPPPP"
+        ],
+        "rationale": "Three dispersed 11-aa proline/arginine-rich motif copies in the C-terminal disordered region sharing seven invariant anchor positions (R..AP.RPP.P) and constrained small/proline/basic substitutions at the remaining sites, separated by 5-aa and 18-aa linkers.",
+        "verified_instances": [
+          {
+            "subsequence": "RTRAPPRPPAP",
+            "verified": true,
+            "start": 134,
+            "end": 144,
+            "length": 11,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "RASAPPRPPAP",
+            "verified": true,
+            "start": 150,
+            "end": 160,
+            "length": 11,
+            "status": "in_order",
+            "linker_from_prev": 5
+          },
+          {
+            "subsequence": "RGPAPRRPPPP",
+            "verified": true,
+            "start": 179,
+            "end": 189,
+            "length": 11,
+            "status": "in_order",
+            "linker_from_prev": 18
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 217,
+    "uniprot": {
+      "accession": "P30117",
+      "entry_name": "BKRF4_EBVB9",
+      "gene_name": "BKRF4",
+      "length": 217,
+      "description": "Tegument protein BKRF4",
+      "retained_aa": 217,
+      "segs": "1-217"
+    }
+  },
+  {
+    "seq_id": "SEQ_00025",
+    "model": "carbon",
+    "seq_length": 103,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 103,
+    "uniprot": {
+      "accession": "Q9Q2P0",
+      "entry_name": "RPMS1_EBVB9",
+      "gene_name": "RPMS1",
+      "length": 103,
+      "description": "Uncharacterized protein RPMS1",
+      "retained_aa": 103,
+      "segs": "1-103"
+    }
+  },
+  {
+    "seq_id": "SEQ_00026",
+    "model": "carbon",
+    "seq_length": 1239,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PPPφx[IM]xxxxxL",
+        "unit_length": 12,
+        "spacing": "dispersed",
+        "sequence_context": "mixed",
+        "confidence": "medium",
+        "instances": [
+          "PPPVFIPAPRRL",
+          "PPPLSMDDILYL",
+          "PPPFRILPAKKL"
+        ],
+        "rationale": "Three dispersed 12-aa motifs in the second retained segment share an N-terminal PPP tract followed by hydrophobic position 4 (V/L/F), aliphatic I/M at position 6, and a conserved C-terminal L at position 12, with copies 1 and 3 further sharing a PA + dibasic (RR/KK) submotif before the terminal Leu.",
+        "verified_instances": [
+          {
+            "subsequence": "PPPVFIPAPRRL",
+            "verified": true,
+            "start": 963,
+            "end": 974,
+            "length": 12,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PPPLSMDDILYL",
+            "verified": true,
+            "start": 982,
+            "end": 993,
+            "length": 12,
+            "status": "in_order",
+            "linker_from_prev": 7
+          },
+          {
+            "subsequence": "PPPFRILPAKKL",
+            "verified": true,
+            "start": 1071,
+            "end": 1082,
+            "length": 12,
+            "status": "in_order",
+            "linker_from_prev": 77
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 395,
+    "uniprot": {
+      "accession": "P03189",
+      "entry_name": "ITP_EBVB9",
+      "gene_name": "BOLF1",
+      "length": 1239,
+      "description": "Inner tegument protein",
+      "retained_aa": 395,
+      "segs": "644-735,937-1239"
+    }
+  },
+  {
+    "seq_id": "SEQ_00027",
+    "model": "carbon",
+    "seq_length": 3149,
+    "has_repeat": true,
+    "flags": [
+      "charged_helical_rod"
+    ],
+    "repeats": [
+      {
+        "consensus": "QQQP[PTL][PQ]SA[AT][PR]AP[SP]P[LA][LPQ][PQ]",
+        "unit_length": 17,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "QQQPPQSAAPAPSPLLP",
+          "QQQPTPSAAPAPSPLLP",
+          "QQQPPPSAARAPSPLPP",
+          "QQQPLPSATPAPPPAQQ"
+        ],
+        "rationale": "Four head-to-tail 17-aa tandem repeats in a Pro/Gln/Ser-rich disordered segment anchored by invariant QQQP, SA, AP, and P motifs with tightly constrained substitutions at remaining positions.",
+        "verified_instances": [
+          {
+            "subsequence": "QQQPPQSAAPAPSPLLP",
+            "verified": true,
+            "start": 542,
+            "end": 558,
+            "length": 17,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "QQQPTPSAAPAPSPLLP",
+            "verified": true,
+            "start": 559,
+            "end": 575,
+            "length": 17,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "QQQPPPSAARAPSPLPP",
+            "verified": true,
+            "start": 576,
+            "end": 592,
+            "length": 17,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "QQQPLPSATPAPPPAQQ",
+            "verified": true,
+            "start": 593,
+            "end": 609,
+            "length": 17,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      },
+      {
+        "consensus": "PASAA",
+        "unit_length": 5,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "PASAA",
+          "PASAA",
+          "PASAA",
+          "PASAA",
+          "PASAA",
+          "PASAA",
+          "PASAA",
+          "PASAA"
+        ],
+        "rationale": "Eight exact head-to-tail 5-aa PASAA repeats forming a 40-residue periodic array in the N-terminal disordered region upstream of the 17-aa tandem repeat array.",
+        "verified_instances": [
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 335,
+            "end": 339,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 340,
+            "end": 344,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 345,
+            "end": 349,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 350,
+            "end": 354,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 355,
+            "end": 359,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 360,
+            "end": 364,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 365,
+            "end": 369,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PASAA",
+            "verified": true,
+            "start": 370,
+            "end": 374,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 1517,
+    "uniprot": {
+      "accession": "P03186",
+      "entry_name": "LTP_EBVB9",
+      "gene_name": "BPLF1",
+      "length": 3149,
+      "description": "Large tegument protein deneddylase",
+      "retained_aa": 1517,
+      "segs": "241-756,1107-1192,1385-1491,1494-1710,2543-3133"
+    }
+  },
+  {
+    "seq_id": "SEQ_00028",
+    "model": "carbon",
+    "seq_length": 126,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 126,
+    "uniprot": {
+      "accession": "A0A1P7U1U3",
+      "entry_name": "A0A1P7U1U3_EBVB9",
+      "gene_name": "A73",
+      "length": 126,
+      "description": "A73 protein",
+      "retained_aa": 126,
+      "segs": "1-126"
+    }
+  },
+  {
+    "seq_id": "SEQ_00029",
+    "model": "carbon",
+    "seq_length": 826,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 97,
+    "uniprot": {
+      "accession": "P03190",
+      "entry_name": "RIR1_EBVB9",
+      "gene_name": "RIR1",
+      "length": 826,
+      "description": "Ribonucleoside-diphosphate reductase large subunit",
+      "retained_aa": 97,
+      "segs": "720-816"
+    }
+  },
+  {
+    "seq_id": "SEQ_00030",
+    "model": "carbon",
+    "seq_length": 148,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 148,
+    "uniprot": {
+      "accession": "P03199",
+      "entry_name": "BLLF2_EBVB9",
+      "gene_name": "BLLF2",
+      "length": 148,
+      "description": "Uncharacterized protein BLLF2",
+      "retained_aa": 148,
+      "segs": "1-148"
+    }
+  },
+  {
+    "seq_id": "SEQ_00031",
+    "model": "carbon",
+    "seq_length": 405,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 97,
+    "uniprot": {
+      "accession": "P03215",
+      "entry_name": "GM_EBVB9",
+      "gene_name": "gM",
+      "length": 405,
+      "description": "Envelope glycoprotein M",
+      "retained_aa": 97,
+      "segs": "309-405"
+    }
+  },
+  {
+    "seq_id": "SEQ_00032",
+    "model": "carbon",
+    "seq_length": 938,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[RG]APTP[MT][SP]PP[EQ]V[PL]P[VT]P",
+        "unit_length": 15,
+        "spacing": "periodic",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "RAPTPMSPPEVPPVP",
+          "GAPTPTPPPQVPPVP",
+          "GAPTPTPPPQVLPTP"
+        ],
+        "rationale": "Three highly conserved 15-aa proline/threonine-rich repeat units sharing 9 invariant anchors (xAPTPxxPPxVxPxP) and 6 tightly constrained two-choice positions, separated by identical 5-aa (RQRPR) basic linkers in a disordered proline-rich region.",
+        "verified_instances": [
+          {
+            "subsequence": "RAPTPMSPPEVPPVP",
+            "verified": true,
+            "start": 699,
+            "end": 713,
+            "length": 15,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "GAPTPTPPPQVPPVP",
+            "verified": true,
+            "start": 719,
+            "end": 733,
+            "length": 15,
+            "status": "in_order",
+            "linker_from_prev": 5
+          },
+          {
+            "subsequence": "GAPTPTPPPQVLPTP",
+            "verified": true,
+            "start": 739,
+            "end": 753,
+            "length": 15,
+            "status": "in_order",
+            "linker_from_prev": 5
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 749,
+    "uniprot": {
+      "accession": "P03203",
+      "entry_name": "EBNA4_EBVB9",
+      "gene_name": "EBNA4",
+      "length": 938,
+      "description": "Epstein-Barr nuclear antigen 4",
+      "retained_aa": 749,
+      "segs": "1-122,312-938"
+    }
+  },
+  {
+    "seq_id": "SEQ_00033",
+    "model": "carbon",
+    "seq_length": 135,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 77,
+    "uniprot": {
+      "accession": "A0A1P7U110",
+      "entry_name": "A0A1P7U110_EBVB9",
+      "gene_name": "BFRF1A",
+      "length": 135,
+      "description": "Tripartite terminase subunit 2",
+      "retained_aa": 77,
+      "segs": "1-77"
+    }
+  },
+  {
+    "seq_id": "SEQ_00034",
+    "model": "carbon",
+    "seq_length": 874,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 64,
+    "uniprot": {
+      "accession": "P03193",
+      "entry_name": "PRIM_EBVB9",
+      "gene_name": "BSLF1",
+      "length": 874,
+      "description": "DNA primase",
+      "retained_aa": 64,
+      "segs": "811-874"
+    }
+  },
+  {
+    "seq_id": "SEQ_00035",
+    "model": "carbon",
+    "seq_length": 506,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGP[RL]",
+        "unit_length": 66,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+          "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPL"
+        ],
+        "rationale": "Seven head-to-tail 66-aa tandem repeats spanning residues 2-463 with near-100% sequence identity across all positions (varying only at position 66 between R in copies 1-6 and L in copy 7).",
+        "verified_instances": [
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+            "verified": true,
+            "start": 2,
+            "end": 67,
+            "length": 66,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+            "verified": true,
+            "start": 68,
+            "end": 133,
+            "length": 66,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+            "verified": true,
+            "start": 134,
+            "end": 199,
+            "length": 66,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+            "verified": true,
+            "start": 200,
+            "end": 265,
+            "length": 66,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+            "verified": true,
+            "start": 266,
+            "end": 331,
+            "length": 66,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPR",
+            "verified": true,
+            "start": 332,
+            "end": 397,
+            "length": 66,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GDRSEGPGPTRPGPPGIGPEGPLGQLLRRHRSPSPTRGGQEPRRVRRRVLVQQEEEVVSGSPSGPL",
+            "verified": true,
+            "start": 398,
+            "end": 463,
+            "length": 66,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 506,
+    "uniprot": {
+      "accession": "Q8AZK7",
+      "entry_name": "EBNA5_EBVB9",
+      "gene_name": "EBNA-LP",
+      "length": 506,
+      "description": "Epstein-Barr nuclear antigen leader protein",
+      "retained_aa": 506,
+      "segs": "1-506"
+    }
+  },
+  {
+    "seq_id": "SEQ_00036",
+    "model": "carbon",
+    "seq_length": 218,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 70,
+    "uniprot": {
+      "accession": "P0CK49",
+      "entry_name": "TEG7_EBVB9",
+      "gene_name": "BSRF1",
+      "length": 218,
+      "description": "Tegument protein UL51 homolog",
+      "retained_aa": 70,
+      "segs": "149-218"
+    }
+  },
+  {
+    "seq_id": "SEQ_00037",
+    "model": "carbon",
+    "seq_length": 507,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 191,
+    "uniprot": {
+      "accession": "P03222",
+      "entry_name": "CVC1_EBVB9",
+      "gene_name": "CVC1",
+      "length": 507,
+      "description": "Capsid vertex component 1",
+      "retained_aa": 191,
+      "segs": "112-302"
+    }
+  },
+  {
+    "seq_id": "SEQ_00038",
+    "model": "carbon",
+    "seq_length": 1128,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 78,
+    "uniprot": {
+      "accession": "P03227",
+      "entry_name": "DNBI_EBVB9",
+      "gene_name": "DBP",
+      "length": 1128,
+      "description": "Major DNA-binding protein",
+      "retained_aa": 78,
+      "segs": "1051-1128"
+    }
+  },
+  {
+    "seq_id": "SEQ_00039",
+    "model": "carbon",
+    "seq_length": 924,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+        "unit_length": 34,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+          "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT"
+        ],
+        "rationale": "Exact 24-copy head-to-tail tandem array of a 34-aa proline/arginine/alanine-rich disordered repeat unit (followed immediately by a partial 19-aa C-terminal copy PRRSGAADPADPVGHPAAP) with 100% sequence identity across all positions.",
+        "verified_instances": [
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 22,
+            "end": 55,
+            "length": 34,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 56,
+            "end": 89,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 90,
+            "end": 123,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 124,
+            "end": 157,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 158,
+            "end": 191,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 192,
+            "end": 225,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 226,
+            "end": 259,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 260,
+            "end": 293,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 294,
+            "end": 327,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 328,
+            "end": 361,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 362,
+            "end": 395,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 396,
+            "end": 429,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 430,
+            "end": 463,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 464,
+            "end": 497,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 498,
+            "end": 531,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 532,
+            "end": 565,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 566,
+            "end": 599,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 600,
+            "end": 633,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 634,
+            "end": 667,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 668,
+            "end": 701,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 702,
+            "end": 735,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 736,
+            "end": 769,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 770,
+            "end": 803,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PRRSGAADPADPVGHPAAPRAPGPEPRTRLQPAT",
+            "verified": true,
+            "start": 804,
+            "end": 837,
+            "length": 34,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 883,
+    "uniprot": {
+      "accession": "P0C727",
+      "entry_name": "LF3_EBVB9",
+      "gene_name": "LF3",
+      "length": 924,
+      "description": "Uncharacterized protein LF3",
+      "retained_aa": 883,
+      "segs": "1-883"
+    }
+  },
+  {
+    "seq_id": "SEQ_00040",
+    "model": "carbon",
+    "seq_length": 336,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 173,
+    "uniprot": {
+      "accession": "P03185",
+      "entry_name": "NEC2_EBVB9",
+      "gene_name": "NEC2",
+      "length": 336,
+      "description": "Nuclear egress protein 2",
+      "retained_aa": 173,
+      "segs": "164-336"
+    }
+  },
+  {
+    "seq_id": "SEQ_00041",
+    "model": "carbon",
+    "seq_length": 591,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 100,
+    "uniprot": {
+      "accession": "P14347",
+      "entry_name": "BFRF2_EBVB9",
+      "gene_name": "BFRF2",
+      "length": 591,
+      "description": "Late gene expression regulator BFRF2",
+      "retained_aa": 100,
+      "segs": "45-144"
+    }
+  },
+  {
+    "seq_id": "SEQ_00042",
+    "model": "carbon",
+    "seq_length": 469,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 171,
+    "uniprot": {
+      "accession": "Q8AZJ5",
+      "entry_name": "LF1_EBVB9",
+      "gene_name": "LF1",
+      "length": 469,
+      "description": "Uncharacterized LF1 protein",
+      "retained_aa": 171,
+      "segs": "108-278"
+    }
+  },
+  {
+    "seq_id": "SEQ_00043",
+    "model": "carbon",
+    "seq_length": 404,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 130,
+    "uniprot": {
+      "accession": "P03191",
+      "entry_name": "EAD_EBVB9",
+      "gene_name": "BMRF1",
+      "length": 404,
+      "description": "DNA polymerase processivity factor BMRF1",
+      "retained_aa": 130,
+      "segs": "275-404"
+    }
+  },
+  {
+    "seq_id": "SEQ_00044",
+    "model": "carbon",
+    "seq_length": 102,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 71,
+    "uniprot": {
+      "accession": "P03196",
+      "entry_name": "GN_EBVB9",
+      "gene_name": "gN",
+      "length": 102,
+      "description": "Envelope glycoprotein N",
+      "retained_aa": 71,
+      "segs": "1-71"
+    }
+  },
+  {
+    "seq_id": "SEQ_00045",
+    "model": "carbon",
+    "seq_length": 685,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 82,
+    "uniprot": {
+      "accession": "P25939",
+      "entry_name": "TRM1_EBVB9",
+      "gene_name": "TRM1",
+      "length": 685,
+      "description": "Tripartite terminase subunit 1",
+      "retained_aa": 82,
+      "segs": "204-285"
+    }
+  },
+  {
+    "seq_id": "SEQ_00046",
+    "model": "carbon",
+    "seq_length": 245,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 196,
+    "uniprot": {
+      "accession": "P03206",
+      "entry_name": "BZLF1_EBVB9",
+      "gene_name": "BZLF1",
+      "length": 245,
+      "description": "Lytic switch protein BZLF1",
+      "retained_aa": 196,
+      "segs": "1-196"
+    }
+  },
+  {
+    "seq_id": "SEQ_00047",
+    "model": "carbon",
+    "seq_length": 318,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 106,
+    "uniprot": {
+      "accession": "P0CK47",
+      "entry_name": "NEC1_EBVB9",
+      "gene_name": "NEC1",
+      "length": 318,
+      "description": "Nuclear egress protein 1",
+      "retained_aa": 106,
+      "segs": "1-106"
+    }
+  },
+  {
+    "seq_id": "SEQ_00048",
+    "model": "carbon",
+    "seq_length": 660,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+        "unit_length": 125,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+          "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+          "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+          "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR"
+        ],
+        "rationale": "Four 100%-identical 125-aa head-to-tail tandem repeats (residues 149-648, followed by a 12-aa C-terminal partial repeat SARNPGCPRTWR at 649-660) in a proline/alanine/glycine/arginine-rich disordered region.",
+        "verified_instances": [
+          {
+            "subsequence": "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+            "verified": true,
+            "start": 149,
+            "end": 273,
+            "length": 125,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+            "verified": true,
+            "start": 274,
+            "end": 398,
+            "length": 125,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+            "verified": true,
+            "start": 399,
+            "end": 523,
+            "length": 125,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "SARNPGCPRTWRRRSGAQRGHPPPGAGQRPSGPTGGRPAAPGAPGTPAAPGPGGGAAVPSGATPHPERGSGPADPPAAARLPPERQEPRLPQDLAAAQRCPAGPPPTRSGAAAQRTHRRPPGCPR",
+            "verified": true,
+            "start": 524,
+            "end": 648,
+            "length": 125,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 660,
+    "uniprot": {
+      "accession": "P03181",
+      "entry_name": "BHLF1_EBVB9",
+      "gene_name": "BHLF1",
+      "length": 660,
+      "description": "Uncharacterized protein BHLF1",
+      "retained_aa": 660,
+      "segs": "1-660"
+    }
+  },
+  {
+    "seq_id": "SEQ_00049",
+    "model": "carbon",
+    "seq_length": 248,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 84,
+    "uniprot": {
+      "accession": "P03232",
+      "entry_name": "UL24_EBVB9",
+      "gene_name": "BXRF1",
+      "length": 248,
+      "description": "Protein UL24 homolog",
+      "retained_aa": 84,
+      "segs": "165-248"
+    }
+  },
+  {
+    "seq_id": "SEQ_00050",
+    "model": "carbon",
+    "seq_length": 641,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "GRGRGGSG",
+        "unit_length": 8,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "GRGRGGSG",
+          "GRGRGGSG",
+          "GRGRGGSG"
+        ],
+        "rationale": "Three exact head-to-tail tandem 8-aa copies of GRGRGGSG with fixed Arg and Ser positions, distinct from the adjacent unanchored Gly-Ala and Gly-Arg compositional-bias tracts.",
+        "verified_instances": [
+          {
+            "subsequence": "GRGRGGSG",
+            "verified": true,
+            "start": 328,
+            "end": 335,
+            "length": 8,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "GRGRGGSG",
+            "verified": true,
+            "start": 336,
+            "end": 343,
+            "length": 8,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GRGRGGSG",
+            "verified": true,
+            "start": 344,
+            "end": 351,
+            "length": 8,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 503,
+    "uniprot": {
+      "accession": "P03211",
+      "entry_name": "EBNA1_EBVB9",
+      "gene_name": "EBNA1",
+      "length": 641,
+      "description": "Epstein-Barr nuclear antigen 1",
+      "retained_aa": 503,
+      "segs": "1-503"
+    }
+  },
+  {
+    "seq_id": "SEQ_00051",
+    "model": "carbon",
+    "seq_length": 471,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 121,
+    "uniprot": {
+      "accession": "Q8AZJ4",
+      "entry_name": "Q8AZJ4_EBVB9",
+      "gene_name": "BARF0",
+      "length": 471,
+      "description": "BARF0 protein (Fragment)",
+      "retained_aa": 121,
+      "segs": "219-339"
+    }
+  },
+  {
+    "seq_id": "SEQ_00052",
+    "model": "carbon",
+    "seq_length": 605,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 400,
+    "uniprot": {
+      "accession": "P03234",
+      "entry_name": "SCAF_EBVB9",
+      "gene_name": "BVRF2/BdRF1",
+      "length": 605,
+      "description": "Capsid scaffolding protein",
+      "retained_aa": 400,
+      "segs": "206-605"
+    }
+  },
+  {
+    "seq_id": "SEQ_00053",
+    "model": "carbon",
+    "seq_length": 278,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 61,
+    "uniprot": {
+      "accession": "P03195",
+      "entry_name": "DUT_EBVB9",
+      "gene_name": "DUT",
+      "length": 278,
+      "description": "Deoxyuridine 5'-triphosphate nucleotidohydrolase",
+      "retained_aa": 61,
+      "segs": "218-278"
+    }
+  },
+  {
+    "seq_id": "SEQ_00054",
+    "model": "carbon",
+    "seq_length": 992,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "P[AP]PQAPYQGYQEP",
+        "unit_length": 13,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PAPQAPYQGYQEP",
+          "PAPQAPYQGYQEP",
+          "PPPQAPYQGYQEP"
+        ],
+        "rationale": "Three head-to-tail 13-aa tandem repeats in a Pro/Gln/Tyr-rich disordered region sharing 12 of 13 identical positions, anchored by conserved Pro, Tyr-Gln-Gly-Tyr-Gln, and Glu-Pro motifs.",
+        "verified_instances": [
+          {
+            "subsequence": "PAPQAPYQGYQEP",
+            "verified": true,
+            "start": 741,
+            "end": 753,
+            "length": 13,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PAPQAPYQGYQEP",
+            "verified": true,
+            "start": 754,
+            "end": 766,
+            "length": 13,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PPPQAPYQGYQEP",
+            "verified": true,
+            "start": 767,
+            "end": 779,
+            "length": 13,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      },
+      {
+        "consensus": "GPPA[AV]",
+        "unit_length": 5,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "GPPAV",
+          "GPPAA",
+          "GPPAA",
+          "GPPAA",
+          "GPPAA",
+          "GPPAA",
+          "GPPAA",
+          "GPPAA"
+        ],
+        "rationale": "Eight copies of a strict 5-aa GPPA[AV] pentapeptide motif arranged as a 7-copy head-to-tail tandem array followed by an 8th copy after a 10-aa linker.",
+        "verified_instances": [
+          {
+            "subsequence": "GPPAV",
+            "verified": true,
+            "start": 560,
+            "end": 564,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 565,
+            "end": 569,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 570,
+            "end": 574,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 575,
+            "end": 579,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 580,
+            "end": 584,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 585,
+            "end": 589,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 590,
+            "end": 594,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "GPPAA",
+            "verified": true,
+            "start": 605,
+            "end": 609,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 10
+          }
+        ],
+        "all_verified": true
+      },
+      {
+        "consensus": "P[HR]Iψ[AT]P[LP][SV][AV]",
+        "unit_length": 9,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "PRILAPLSA",
+          "PHIVTPPSA",
+          "PRIMAPPVV"
+        ],
+        "rationale": "Three closely spaced non-overlapping 9-aa repeats immediately downstream of and interleaved with the GPPA[AV] tract, anchored by invariant P1, I3, large aliphatic ψ4 (L/V/M), and P6.",
+        "verified_instances": [
+          {
+            "subsequence": "PRILAPLSA",
+            "verified": true,
+            "start": 596,
+            "end": 604,
+            "length": 9,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PHIVTPPSA",
+            "verified": true,
+            "start": 611,
+            "end": 619,
+            "length": 9,
+            "status": "in_order",
+            "linker_from_prev": 6
+          },
+          {
+            "subsequence": "PRIMAPPVV",
+            "verified": true,
+            "start": 621,
+            "end": 629,
+            "length": 9,
+            "status": "in_order",
+            "linker_from_prev": 1
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 807,
+    "uniprot": {
+      "accession": "P03204",
+      "entry_name": "EBNA6_EBVB9",
+      "gene_name": "EBNA6",
+      "length": 992,
+      "description": "Epstein-Barr nuclear antigen 6",
+      "retained_aa": 807,
+      "segs": "1-121,307-992"
+    }
+  },
+  {
+    "seq_id": "SEQ_00055",
+    "model": "carbon",
+    "seq_length": 537,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "TSPAV[PS]PVCPI[AV]S[LP][AT]ASx[AS]KQxxG",
+        "unit_length": 24,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "TSPAVPPVCPIVSLTASGAKQNRG",
+          "TSPAVSPVCPIASPAASRSKQHCG"
+        ],
+        "rationale": "High-conservation 24-aa internal duplication separated by a 12-aa linker, sharing 16 of 24 identical residues including invariant TSPAV, PVCPI, AS, KQ, and C-terminal G anchors.",
+        "verified_instances": [
+          {
+            "subsequence": "TSPAVPPVCPIVSLTASGAKQNRG",
+            "verified": true,
+            "start": 360,
+            "end": 383,
+            "length": 24,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "TSPAVSPVCPIASPAASRSKQHCG",
+            "verified": true,
+            "start": 396,
+            "end": 419,
+            "length": 24,
+            "status": "in_order",
+            "linker_from_prev": 12
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 245,
+    "uniprot": {
+      "accession": "P03210",
+      "entry_name": "BRRF2_EBVB9",
+      "gene_name": "BRRF2",
+      "length": 537,
+      "description": "Tegument protein BRRF2",
+      "retained_aa": 245,
+      "segs": "293-537"
+    }
+  },
+  {
+    "seq_id": "SEQ_00056",
+    "model": "carbon",
+    "seq_length": 709,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 85,
+    "uniprot": {
+      "accession": "P30118",
+      "entry_name": "HEPA_EBVB9",
+      "gene_name": "BBLF2/BBLF3",
+      "length": 709,
+      "description": "DNA helicase/primase complex-associated protein",
+      "retained_aa": 85,
+      "segs": "116-200"
+    }
+  },
+  {
+    "seq_id": "SEQ_00057",
+    "model": "carbon",
+    "seq_length": 857,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 306,
+    "uniprot": {
+      "accession": "P03188",
+      "entry_name": "GB_EBVB9",
+      "gene_name": "gB",
+      "length": 857,
+      "description": "Envelope glycoprotein B",
+      "retained_aa": 306,
+      "segs": "1-66,368-481,732-857"
+    }
+  },
+  {
+    "seq_id": "SEQ_00058",
+    "model": "carbon",
+    "seq_length": 386,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PQDPDNTDDNG",
+        "unit_length": 11,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PQDPDNTDDNG",
+          "PQDPDNTDDNG",
+          "PQDPDNTDDNG",
+          "PQDPDNTDDNG"
+        ],
+        "rationale": "Four identical 11-aa copies of PQDPDNTDDNG in a P/D/N/G-rich disordered segment, arranged as two tandem pairs separated by a 5-aa PHDPL linker (together forming a 27-aa higher-order tandem duplication).",
+        "verified_instances": [
+          {
+            "subsequence": "PQDPDNTDDNG",
+            "verified": true,
+            "start": 253,
+            "end": 263,
+            "length": 11,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PQDPDNTDDNG",
+            "verified": true,
+            "start": 264,
+            "end": 274,
+            "length": 11,
+            "status": "in_order",
+            "linker_from_prev": 0
+          },
+          {
+            "subsequence": "PQDPDNTDDNG",
+            "verified": true,
+            "start": 280,
+            "end": 290,
+            "length": 11,
+            "status": "in_order",
+            "linker_from_prev": 5
+          },
+          {
+            "subsequence": "PQDPDNTDDNG",
+            "verified": true,
+            "start": 291,
+            "end": 301,
+            "length": 11,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 223,
+    "uniprot": {
+      "accession": "P03230",
+      "entry_name": "LMP1_EBVB9",
+      "gene_name": "LMP1",
+      "length": 386,
+      "description": "Latent membrane protein 1",
+      "retained_aa": 223,
+      "segs": "164-386"
+    }
+  },
+  {
+    "seq_id": "SEQ_00059",
+    "model": "carbon",
+    "seq_length": 248,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 112,
+    "uniprot": {
+      "accession": "P03218",
+      "entry_name": "BILF2_EBVB9",
+      "gene_name": "BILF2",
+      "length": 248,
+      "description": "Glycoprotein BILF2",
+      "retained_aa": 112,
+      "segs": "119-230"
+    }
+  }
+]

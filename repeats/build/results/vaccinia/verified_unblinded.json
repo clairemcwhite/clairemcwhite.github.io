@@ -1,0 +1,1148 @@
+[
+  {
+    "seq_id": "SEQ_00001",
+    "model": "carbon",
+    "seq_length": 164,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 65,
+    "uniprot": {
+      "accession": "P68611",
+      "entry_name": "RP19_VACCW",
+      "gene_name": "OPG131",
+      "length": 164,
+      "description": "DNA-directed RNA polymerase 19 kDa subunit",
+      "retained_aa": 65,
+      "segs": "1-65"
+    }
+  },
+  {
+    "seq_id": "SEQ_00002",
+    "model": "carbon",
+    "seq_length": 725,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 114,
+    "uniprot": {
+      "accession": "P24759",
+      "entry_name": "ATI_VACCW",
+      "gene_name": "VACWR148",
+      "length": 725,
+      "description": "A-type inclusion protein A25",
+      "retained_aa": 114,
+      "segs": "298-411"
+    }
+  },
+  {
+    "seq_id": "SEQ_00003",
+    "model": "carbon",
+    "seq_length": 110,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 61,
+    "uniprot": {
+      "accession": "P11258",
+      "entry_name": "PG154_VACCW",
+      "gene_name": "OPG154",
+      "length": 110,
+      "description": "Protein OPG154",
+      "retained_aa": 61,
+      "segs": "1-61"
+    }
+  },
+  {
+    "seq_id": "SEQ_00004",
+    "model": "carbon",
+    "seq_length": 341,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 81,
+    "uniprot": {
+      "accession": "P21606",
+      "entry_name": "PG067_VACCW",
+      "gene_name": "OPG067",
+      "length": 341,
+      "description": "Protein OPG067",
+      "retained_aa": 81,
+      "segs": "1-81"
+    }
+  },
+  {
+    "seq_id": "SEQ_00005",
+    "model": "carbon",
+    "seq_length": 377,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 87,
+    "uniprot": {
+      "accession": "P16710",
+      "entry_name": "PG143_VACCW",
+      "gene_name": "OPG143",
+      "length": 377,
+      "description": "Virion membrane protein OPG143",
+      "retained_aa": 87,
+      "segs": "291-377"
+    }
+  },
+  {
+    "seq_id": "SEQ_00006",
+    "model": "carbon",
+    "seq_length": 61,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 61,
+    "uniprot": {
+      "accession": "Q805P6",
+      "entry_name": "TCRM_VACCW",
+      "gene_name": "VACWR002",
+      "length": 61,
+      "description": "Truncated Cytokine response-modifying protein B",
+      "retained_aa": 61,
+      "segs": "1-61"
+    }
+  },
+  {
+    "seq_id": "SEQ_00007",
+    "model": "carbon",
+    "seq_length": 288,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 55,
+    "uniprot": {
+      "accession": "P68720",
+      "entry_name": "VTF3S_VACCW",
+      "gene_name": "OPG134",
+      "length": 288,
+      "description": "Intermediate transcription factor 3 small subunit",
+      "retained_aa": 55,
+      "segs": "1-55"
+    }
+  },
+  {
+    "seq_id": "SEQ_00008",
+    "model": "carbon",
+    "seq_length": 317,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 60,
+    "uniprot": {
+      "accession": "Q01227",
+      "entry_name": "PG190_VACCW",
+      "gene_name": "OPG190",
+      "length": 317,
+      "description": "Protein OPG190",
+      "retained_aa": 60,
+      "segs": "1-60"
+    }
+  },
+  {
+    "seq_id": "SEQ_00009",
+    "model": "carbon",
+    "seq_length": 318,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 294,
+    "uniprot": {
+      "accession": "Q80HV8",
+      "entry_name": "PG137_VACCW",
+      "gene_name": "OPG137",
+      "length": 318,
+      "description": "Protein OPG137",
+      "retained_aa": 294,
+      "segs": "1-228,253-318"
+    }
+  },
+  {
+    "seq_id": "SEQ_00010",
+    "model": "carbon",
+    "seq_length": 314,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[AE]TPEPITD(x){1,2}EDHT(x){0,2}DTV[ST]YT[ST](x){0,5}VS[AT]SSG(x){1,5}STTD",
+        "unit_length": 37,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "ATPEPITDNVEDHTDTVTYTSDSINTVSASSGESTTD",
+          "ETPEPITDKEDHTVTDTVSYTTVSTSSGIVTTKSTTD"
+        ],
+        "rationale": "Head-to-tail 37-aa tandem internal duplication in a S/T/D/E/P-rich disordered region anchored by conserved TPEPITD, EDHT, DTV[ST]YT[ST], VS[AT]SSG, and C-terminal STTD blocks across both copies.",
+        "verified_instances": [
+          {
+            "subsequence": "ATPEPITDNVEDHTDTVTYTSDSINTVSASSGESTTD",
+            "verified": true,
+            "start": 169,
+            "end": 205,
+            "length": 37,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "ETPEPITDKEDHTVTDTVSYTTVSTSSGIVTTKSTTD",
+            "verified": true,
+            "start": 206,
+            "end": 242,
+            "length": 37,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 206,
+    "uniprot": {
+      "accession": "Q01218",
+      "entry_name": "HEMA_VACCW",
+      "gene_name": "OPG185",
+      "length": 314,
+      "description": "Protein OPG185",
+      "retained_aa": 206,
+      "segs": "93-298"
+    }
+  },
+  {
+    "seq_id": "SEQ_00011",
+    "model": "carbon",
+    "seq_length": 643,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 112,
+    "uniprot": {
+      "accession": "P06440",
+      "entry_name": "PG129_VACCW",
+      "gene_name": "OPG129",
+      "length": 643,
+      "description": "Major core protein OPG129",
+      "retained_aa": 112,
+      "segs": "1-112"
+    }
+  },
+  {
+    "seq_id": "SEQ_00012",
+    "model": "carbon",
+    "seq_length": 493,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 57,
+    "uniprot": {
+      "accession": "P16712",
+      "entry_name": "PG145_VACCW",
+      "gene_name": "OPG145",
+      "length": 493,
+      "description": "Transcript termination protein OPG145",
+      "retained_aa": 57,
+      "segs": "437-493"
+    }
+  },
+  {
+    "seq_id": "SEQ_00013",
+    "model": "carbon",
+    "seq_length": 500,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 125,
+    "uniprot": {
+      "accession": "P24758",
+      "entry_name": "PG153_VACCW",
+      "gene_name": "OPG153",
+      "length": 500,
+      "description": "Envelope protein OPG153",
+      "retained_aa": 125,
+      "segs": "317-441"
+    }
+  },
+  {
+    "seq_id": "SEQ_00014",
+    "model": "carbon",
+    "seq_length": 333,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "P07617",
+      "entry_name": "MCE_VACCW",
+      "gene_name": "OPG102",
+      "length": 333,
+      "description": "Cap-specific mRNA (nucleoside-2'-O-)-methyltransferase",
+      "retained_aa": 62,
+      "segs": "272-333"
+    }
+  },
+  {
+    "seq_id": "SEQ_00015",
+    "model": "carbon",
+    "seq_length": 37,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 37,
+    "uniprot": {
+      "accession": "P0CK26",
+      "entry_name": "V2045_VACCW",
+      "gene_name": "VACWR204.5",
+      "length": 37,
+      "description": "Uncharacterized protein VACWR204.5",
+      "retained_aa": 37,
+      "segs": "1-37"
+    }
+  },
+  {
+    "seq_id": "SEQ_00016",
+    "model": "carbon",
+    "seq_length": 65,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "PQ[LI]xEYQTSxSxV",
+        "unit_length": 13,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "PQLSEYQTSVSQV",
+          "PQIFEYQTSDSIV"
+        ],
+        "rationale": "Strongly conserved 2-copy internal duplication sharing 9 of 13 identical residues (PQ, EYQTS, S, and V) plus a conserved aliphatic [LI] position, separated by a 10-aa proline-rich linker in a polar/proline-enriched disordered sequence.",
+        "verified_instances": [
+          {
+            "subsequence": "PQLSEYQTSVSQV",
+            "verified": true,
+            "start": 7,
+            "end": 19,
+            "length": 13,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PQIFEYQTSDSIV",
+            "verified": true,
+            "start": 30,
+            "end": 42,
+            "length": 13,
+            "status": "in_order",
+            "linker_from_prev": 10
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 65,
+    "uniprot": {
+      "accession": "P21117",
+      "entry_name": "ATI3_VACCW",
+      "gene_name": "VACWR145",
+      "length": 65,
+      "description": "7 kDa A-type inclusion protein",
+      "retained_aa": 65,
+      "segs": "1-65"
+    }
+  },
+  {
+    "seq_id": "SEQ_00017",
+    "model": "carbon",
+    "seq_length": 737,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 74,
+    "uniprot": {
+      "accession": "P21604",
+      "entry_name": "PG064_VACCW",
+      "gene_name": "OPG064",
+      "length": 737,
+      "description": "Protein OPG064",
+      "retained_aa": 74,
+      "segs": "664-737"
+    }
+  },
+  {
+    "seq_id": "SEQ_00018",
+    "model": "carbon",
+    "seq_length": 281,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[TI][TVS]CT[TPQ]",
+        "unit_length": 5,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "medium",
+        "instances": [
+          "TTCTQ",
+          "ISCTT",
+          "TVCTP",
+          "TVCTT"
+        ],
+        "rationale": "Four copies of a cysteine-threonine anchored 5-aa motif ([TI][TVS]CT[TPQ]) within a Ser/Thr/Pro-rich disordered region, arranged as two symmetric 15-aa dyads (TTCTQQSDGNISCTT and TVCTPTPTGGTVCTT) separated by a 12-aa Pro-rich linker.",
+        "verified_instances": [
+          {
+            "subsequence": "TTCTQ",
+            "verified": true,
+            "start": 169,
+            "end": 173,
+            "length": 5,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "ISCTT",
+            "verified": true,
+            "start": 179,
+            "end": 183,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 5
+          },
+          {
+            "subsequence": "TVCTP",
+            "verified": true,
+            "start": 196,
+            "end": 200,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 12
+          },
+          {
+            "subsequence": "TVCTT",
+            "verified": true,
+            "start": 206,
+            "end": 210,
+            "length": 5,
+            "status": "in_order",
+            "linker_from_prev": 5
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 250,
+    "uniprot": {
+      "accession": "P29191",
+      "entry_name": "PG130_VACCW",
+      "gene_name": "OPG130",
+      "length": 281,
+      "description": "39kDa core protein OPG130",
+      "retained_aa": 250,
+      "segs": "1-250"
+    }
+  },
+  {
+    "seq_id": "SEQ_00019",
+    "model": "carbon",
+    "seq_length": 154,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[PG][SI][VTS]-V[TAE]",
+        "unit_length": 6,
+        "spacing": "tandem",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "GSVEVA",
+          "PSTDVT",
+          "PISDVT",
+          "PSVDVE"
+        ],
+        "rationale": "Four tandem 6-aa repeats (0-1 aa inter-copy gaps) in the C-terminal disordered tail anchored by an invariant acidic-valine (-V) core and predominantly Pro-Ser N-terminal cap.",
+        "verified_instances": [
+          {
+            "subsequence": "GSVEVA",
+            "verified": true,
+            "start": 122,
+            "end": 127,
+            "length": 6,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "PSTDVT",
+            "verified": true,
+            "start": 129,
+            "end": 134,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 1
+          },
+          {
+            "subsequence": "PISDVT",
+            "verified": true,
+            "start": 136,
+            "end": 141,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 1
+          },
+          {
+            "subsequence": "PSVDVE",
+            "verified": true,
+            "start": 142,
+            "end": 147,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 0
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_001",
+    "retained_aa": 92,
+    "uniprot": {
+      "accession": "Q80HV0",
+      "entry_name": "ATI2_VACCW",
+      "gene_name": "VACWR146",
+      "length": 154,
+      "description": "17 kDa A-type inclusion protein",
+      "retained_aa": 92,
+      "segs": "63-154"
+    }
+  },
+  {
+    "seq_id": "SEQ_00020",
+    "model": "carbon",
+    "seq_length": 140,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "P01136",
+      "entry_name": "VGF_VACCW",
+      "gene_name": "OPG019",
+      "length": 140,
+      "description": "Pro-Viral epidermal growth factor",
+      "retained_aa": 62,
+      "segs": "1-62"
+    }
+  },
+  {
+    "seq_id": "SEQ_00021",
+    "model": "carbon",
+    "seq_length": 64,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 64,
+    "uniprot": {
+      "accession": "Q805H2",
+      "entry_name": "VA006_VACCW",
+      "gene_name": "VACWR006",
+      "length": 64,
+      "description": "Uncharacterized protein VACWR006",
+      "retained_aa": 64,
+      "segs": "1-64"
+    }
+  },
+  {
+    "seq_id": "SEQ_00022",
+    "model": "carbon",
+    "seq_length": 350,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 88,
+    "uniprot": {
+      "accession": "P07614",
+      "entry_name": "PG097_VACCW",
+      "gene_name": "OPG097",
+      "length": 350,
+      "description": "Protein OPG097",
+      "retained_aa": 88,
+      "segs": "1-88"
+    }
+  },
+  {
+    "seq_id": "SEQ_00023",
+    "model": "carbon",
+    "seq_length": 65,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 65,
+    "uniprot": {
+      "accession": "P24360",
+      "entry_name": "PG052_VACCW",
+      "gene_name": "OPG052",
+      "length": 65,
+      "description": "Protein OPG052",
+      "retained_aa": 65,
+      "segs": "1-65"
+    }
+  },
+  {
+    "seq_id": "SEQ_00024",
+    "model": "carbon",
+    "seq_length": 62,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "Q80HU3",
+      "entry_name": "A375_VACCW",
+      "gene_name": "A37.5",
+      "length": 62,
+      "description": "Uncharacterized protein A37.5",
+      "retained_aa": 62,
+      "segs": "1-62"
+    }
+  },
+  {
+    "seq_id": "SEQ_00025",
+    "model": "carbon",
+    "seq_length": 77,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 77,
+    "uniprot": {
+      "accession": "P68596",
+      "entry_name": "PG157_VACCW",
+      "gene_name": "OPG157",
+      "length": 77,
+      "description": "Protein OPG157",
+      "retained_aa": 77,
+      "segs": "1-77"
+    }
+  },
+  {
+    "seq_id": "SEQ_00026",
+    "model": "carbon",
+    "seq_length": 108,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 61,
+    "uniprot": {
+      "accession": "Q85320",
+      "entry_name": "PG135_VACCW",
+      "gene_name": "OPG135",
+      "length": 108,
+      "description": "Virion membrane protein OPG135",
+      "retained_aa": 61,
+      "segs": "48-108"
+    }
+  },
+  {
+    "seq_id": "SEQ_00027",
+    "model": "carbon",
+    "seq_length": 192,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 192,
+    "uniprot": {
+      "accession": "Q80HV7",
+      "entry_name": "PG138_VACCW",
+      "gene_name": "OPG138",
+      "length": 192,
+      "description": "25 kDa core protein OPG138",
+      "retained_aa": 192,
+      "segs": "1-192"
+    }
+  },
+  {
+    "seq_id": "SEQ_00028",
+    "model": "carbon",
+    "seq_length": 269,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "P12923",
+      "entry_name": "PG079_VACCW",
+      "gene_name": "OPG079",
+      "length": 269,
+      "description": "Protein OPG079",
+      "retained_aa": 62,
+      "segs": "208-269"
+    }
+  },
+  {
+    "seq_id": "SEQ_00029",
+    "model": "carbon",
+    "seq_length": 322,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 92,
+    "uniprot": {
+      "accession": "P24358",
+      "entry_name": "PG049_VACCW",
+      "gene_name": "OPG049",
+      "length": 322,
+      "description": "Protein OPG049",
+      "retained_aa": 92,
+      "segs": "218-309"
+    }
+  },
+  {
+    "seq_id": "SEQ_00030",
+    "model": "carbon",
+    "seq_length": 67,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 67,
+    "uniprot": {
+      "accession": "P68629",
+      "entry_name": "YVAS_VACCW",
+      "gene_name": "SALFC",
+      "length": 67,
+      "description": "Uncharacterized 7.5 kDa protein",
+      "retained_aa": 67,
+      "segs": "1-67"
+    }
+  },
+  {
+    "seq_id": "SEQ_00031",
+    "model": "carbon",
+    "seq_length": 53,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 53,
+    "uniprot": {
+      "accession": "Q80HT6",
+      "entry_name": "VA202_VACCW",
+      "gene_name": "VACWR202",
+      "length": 53,
+      "description": "Uncharacterized protein VACWR202",
+      "retained_aa": 53,
+      "segs": "1-53"
+    }
+  },
+  {
+    "seq_id": "SEQ_00032",
+    "model": "carbon",
+    "seq_length": 348,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_001",
+    "retained_aa": 75,
+    "uniprot": {
+      "accession": "Q80HX7",
+      "entry_name": "PG055_VACCW",
+      "gene_name": "OPG055",
+      "length": 348,
+      "description": "Protein OPG055",
+      "retained_aa": 75,
+      "segs": "1-75"
+    }
+  },
+  {
+    "seq_id": "SEQ_00033",
+    "model": "carbon",
+    "seq_length": 62,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 62,
+    "uniprot": {
+      "accession": "Q805K3",
+      "entry_name": "P28B_VACCW",
+      "gene_name": "VACWR012",
+      "length": 62,
+      "description": "Zinc finger-containing protein P28b",
+      "retained_aa": 62,
+      "segs": "1-62"
+    }
+  },
+  {
+    "seq_id": "SEQ_00034",
+    "model": "carbon",
+    "seq_length": 351,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 72,
+    "uniprot": {
+      "accession": "P25213",
+      "entry_name": "PG204_VACCW",
+      "gene_name": "OPG204",
+      "length": 351,
+      "description": "Soluble interferon alpha/beta receptor OPG204",
+      "retained_aa": 72,
+      "segs": "1-72"
+    }
+  },
+  {
+    "seq_id": "SEQ_00035",
+    "model": "carbon",
+    "seq_length": 107,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 107,
+    "uniprot": {
+      "accession": "P68472",
+      "entry_name": "YVBA_VACCW",
+      "gene_name": "B",
+      "length": 107,
+      "description": "Uncharacterized 11.8 kDa protein",
+      "retained_aa": 107,
+      "segs": "1-107"
+    }
+  },
+  {
+    "seq_id": "SEQ_00036",
+    "model": "carbon",
+    "seq_length": 56,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 56,
+    "uniprot": {
+      "accession": "Q80HT7",
+      "entry_name": "VA201_VACCW",
+      "gene_name": "VACWR201",
+      "length": 56,
+      "description": "Uncharacterized protein VACWR201",
+      "retained_aa": 56,
+      "segs": "1-56"
+    }
+  },
+  {
+    "seq_id": "SEQ_00037",
+    "model": "carbon",
+    "seq_length": 101,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 101,
+    "uniprot": {
+      "accession": "P07396",
+      "entry_name": "PG062_VACCW",
+      "gene_name": "OPG062",
+      "length": 101,
+      "description": "Phosphoprotein OPG062",
+      "retained_aa": 101,
+      "segs": "1-101"
+    }
+  },
+  {
+    "seq_id": "SEQ_00038",
+    "model": "carbon",
+    "seq_length": 78,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 64,
+    "uniprot": {
+      "accession": "Q80HU0",
+      "entry_name": "PG173_VACCW",
+      "gene_name": "OPG173",
+      "length": 78,
+      "description": "Protein OPG173",
+      "retained_aa": 64,
+      "segs": "15-78"
+    }
+  },
+  {
+    "seq_id": "SEQ_00039",
+    "model": "carbon",
+    "seq_length": 60,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 60,
+    "uniprot": {
+      "accession": "P17356",
+      "entry_name": "PG024_VACCW",
+      "gene_name": "OPG024",
+      "length": 60,
+      "description": "OPG024 protein",
+      "retained_aa": 60,
+      "segs": "1-60"
+    }
+  },
+  {
+    "seq_id": "SEQ_00040",
+    "model": "carbon",
+    "seq_length": 259,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 164,
+    "uniprot": {
+      "accession": "P21603",
+      "entry_name": "RP30_VACCW",
+      "gene_name": "OPG066",
+      "length": 259,
+      "description": "DNA-directed RNA polymerase 30 kDa polypeptide",
+      "retained_aa": 164,
+      "segs": "30-114,181-259"
+    }
+  },
+  {
+    "seq_id": "SEQ_00041",
+    "model": "carbon",
+    "seq_length": 244,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 156,
+    "uniprot": {
+      "accession": "Q805H7",
+      "entry_name": "PG001_VACCW",
+      "gene_name": "OPG001",
+      "length": 244,
+      "description": "Inactive chemokine-binding protein",
+      "retained_aa": 156,
+      "segs": "1-156"
+    }
+  },
+  {
+    "seq_id": "SEQ_00042",
+    "model": "carbon",
+    "seq_length": 226,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 59,
+    "uniprot": {
+      "accession": "P24356",
+      "entry_name": "PG045_VACCW",
+      "gene_name": "OPG045",
+      "length": 226,
+      "description": "Apoptosis regulator OPG045",
+      "retained_aa": 59,
+      "segs": "1-59"
+    }
+  },
+  {
+    "seq_id": "SEQ_00043",
+    "model": "carbon",
+    "seq_length": 221,
+    "has_repeat": true,
+    "flags": [],
+    "repeats": [
+      {
+        "consensus": "[SY]x[SN]NPF",
+        "unit_length": 6,
+        "spacing": "dispersed",
+        "sequence_context": "disordered_like",
+        "confidence": "high",
+        "instances": [
+          "YSSNPF",
+          "SKSNPF",
+          "SENNPF"
+        ],
+        "rationale": "Three closely spaced copies of an invariant NPF tripeptide motif preceded by conserved [SY] and [SN] polar positions (separated by 9-aa and 8-aa linkers) within the polar C-terminal disordered region.",
+        "verified_instances": [
+          {
+            "subsequence": "YSSNPF",
+            "verified": true,
+            "start": 158,
+            "end": 163,
+            "length": 6,
+            "status": "in_order"
+          },
+          {
+            "subsequence": "SKSNPF",
+            "verified": true,
+            "start": 173,
+            "end": 178,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 9
+          },
+          {
+            "subsequence": "SENNPF",
+            "verified": true,
+            "start": 187,
+            "end": 192,
+            "length": 6,
+            "status": "in_order",
+            "linker_from_prev": 8
+          }
+        ],
+        "all_verified": true
+      }
+    ],
+    "source_wave": "wave_002",
+    "retained_aa": 204,
+    "uniprot": {
+      "accession": "P68619",
+      "entry_name": "PG164_VACCW",
+      "gene_name": "OPG164",
+      "length": 221,
+      "description": "Protein OPG164",
+      "retained_aa": 204,
+      "segs": "18-221"
+    }
+  },
+  {
+    "seq_id": "SEQ_00044",
+    "model": "carbon",
+    "seq_length": 185,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 82,
+    "uniprot": {
+      "accession": "P68617",
+      "entry_name": "PG161_VACCW",
+      "gene_name": "OPG161",
+      "length": 185,
+      "description": "Protein OPG161",
+      "retained_aa": 82,
+      "segs": "41-122"
+    }
+  },
+  {
+    "seq_id": "SEQ_00045",
+    "model": "carbon",
+    "seq_length": 263,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 56,
+    "uniprot": {
+      "accession": "P68638",
+      "entry_name": "VCP_VACCW",
+      "gene_name": "VACWR025",
+      "length": 263,
+      "description": "Complement control protein C3",
+      "retained_aa": 56,
+      "segs": "1-56"
+    }
+  },
+  {
+    "seq_id": "SEQ_00046",
+    "model": "carbon",
+    "seq_length": 70,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 70,
+    "uniprot": {
+      "accession": "Q76ZQ4",
+      "entry_name": "PG139_VACCW",
+      "gene_name": "OPG139",
+      "length": 70,
+      "description": "Virion membrane protein OPG139",
+      "retained_aa": 70,
+      "segs": "1-70"
+    }
+  },
+  {
+    "seq_id": "SEQ_00047",
+    "model": "carbon",
+    "seq_length": 203,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 157,
+    "uniprot": {
+      "accession": "P07242",
+      "entry_name": "PG110_VACCW",
+      "gene_name": "OPG110",
+      "length": 203,
+      "description": "Late transcription elongation factor OPG110",
+      "retained_aa": 157,
+      "segs": "1-157"
+    }
+  },
+  {
+    "seq_id": "SEQ_00048",
+    "model": "carbon",
+    "seq_length": 203,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 76,
+    "uniprot": {
+      "accession": "P68593",
+      "entry_name": "PG144_VACCW",
+      "gene_name": "OPG144",
+      "length": 203,
+      "description": "Virion membrane protein OPG144 precursor",
+      "retained_aa": 76,
+      "segs": "1-76"
+    }
+  },
+  {
+    "seq_id": "SEQ_00049",
+    "model": "carbon",
+    "seq_length": 88,
+    "has_repeat": false,
+    "flags": [],
+    "repeats": [],
+    "source_wave": "wave_002",
+    "retained_aa": 88,
+    "uniprot": {
+      "accession": "P68625",
+      "entry_name": "YVAL_VACCW",
+      "gene_name": "SALLA",
+      "length": 88,
+      "description": "Uncharacterized 9.9 kDa protein",
+      "retained_aa": 88,
+      "segs": "1-88"
+    }
+  }
+]

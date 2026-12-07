@@ -1,0 +1,47 @@
+{
+  "total_idr_mixed_families": 2594,
+  "positive_proteins_before": 2072,
+  "positive_proteins_after": 1979,
+  "quarantined_proteins_dropped": 93,
+  "pass_families": 2475,
+  "quarantine_families": 119,
+  "pass_pct": 95.41,
+  "quarantine_pct": 4.59,
+  "conserved_match_modes": {
+    "strict": 1536,
+    "tol_chain": 405,
+    "anchor_core": 45
+  },
+  "tiers": {
+    "PASS_CONSERVED_DEEP_VERTEBRATE": 982,
+    "PASS_CONSERVED_PLACENTAL_MAMMAL": 1004,
+    "QUARANTINE_UNCONSERVED_MEDIUM": 97,
+    "PASS_PRIMATE_EXPANSION": 196,
+    "PASS_HUMAN_LINEAGE_EXPANSION": 293,
+    "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 22
+  },
+  "by_confidence": {
+    "high": {
+      "pass": 1864,
+      "quarantine": 22
+    },
+    "medium": {
+      "pass": 611,
+      "quarantine": 97
+    }
+  },
+  "by_spacing": {
+    "dispersed": {
+      "pass": 1398,
+      "quarantine": 85
+    },
+    "tandem": {
+      "pass": 941,
+      "quarantine": 32
+    },
+    "periodic": {
+      "pass": 136,
+      "quarantine": 2
+    }
+  }
+}

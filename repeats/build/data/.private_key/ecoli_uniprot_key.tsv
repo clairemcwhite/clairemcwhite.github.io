@@ -1,0 +1,547 @@
+seq_id	accession	entry_name	gene_name	length	description	retained_aa	segs
+SEQ_00001	P69739	MBHS_ECOLI	hyaA	372	Hydrogenase-1 small chain	80	293-372
+SEQ_00002	P77374	YNFE_ECOLI	ynfE	808	Putative dimethyl sulfoxide reductase chain YnfE	71	1-71
+SEQ_00003	P42641	OBG_ECOLI	obgE	390	GTPase ObgE/CgtA	78	313-390
+SEQ_00004	P0AAJ8	HYBA_ECOLI	hybA	328	Hydrogenase-2 operon protein HybA	58	1-58
+SEQ_00005	P36560	ASR_ECOLI	asr	102	Acid shock protein	102	1-102
+SEQ_00006	P10384	FADL_ECOLI	fadL	446	Long-chain fatty acid transport protein	76	1-76
+SEQ_00007	P62522	LPID_ECOLI	ilvL	32	ilv operon leader peptide	32	1-32
+SEQ_00008	P36677	YHDN_ECOLI	yhdN	122	Uncharacterized protein YhdN	58	1-58
+SEQ_00009	P32717	LPAKS_ECOLI	yjcS	661	Linear primary-alkylsulfatase	57	1-57
+SEQ_00010	P76612	YPJB_ECOLI	ypjB	263	Protein YpjB	60	204-263
+SEQ_00011	P29009	YDFB_ECOLI	ydfB	42	Uncharacterized protein YdfB	42	1-42
+SEQ_00012	P14176	PROW_ECOLI	proW	354	Glycine betaine/proline betaine transport system permease protein ProW	74	1-74
+SEQ_00013	P77184	LOMR_ECOLI	lomR	51	Putative protein LomR	51	1-51
+SEQ_00014	P64493	YOAF_ECOLI	yoaF	84	Uncharacterized protein YoaF	68	1-68
+SEQ_00015	O52982	YFJS_ECOLI	yfjS	147	Lipoprotein YfjS	60	1-60
+SEQ_00016	P0ABX8	FLIL_ECOLI	fliL	154	Flagellar protein FliL	71	1-71
+SEQ_00017	P0AGC5	MLTF_ECOLI	mltF	518	Membrane-bound lytic murein transglycosylase F	73	446-518
+SEQ_00018	P69741	MBHT_ECOLI	hybO	372	Hydrogenase-2 small chain	155	1-70,288-372
+SEQ_00019	P69425	TATB_ECOLI	tatB	171	Sec-independent protein translocase protein TatB	102	70-171
+SEQ_00020	P56262	DLHH_ECOLI	ysgA	271	Putative carboxymethylenebutenolidase	66	1-66
+SEQ_00021	P19636	EUTC_ECOLI	eutC	295	Ethanolamine ammonia-lyase small subunit	65	1-65
+SEQ_00022	P36659	CBPA_ECOLI	cbpA	306	Curved DNA-binding protein	92	49-140
+SEQ_00023	P21361	YCIG_ECOLI	yciG	59	Uncharacterized protein YciG	59	1-59
+SEQ_00024	P31827	YDDB_ECOLI	yddB	790	Uncharacterized protein YddB	86	29-114
+SEQ_00025	P25888	RHLE_ECOLI	rhlE	454	ATP-dependent RNA helicase RhlE	102	353-454
+SEQ_00026	P76017	YCGV_ECOLI	ycgV	955	Probable autotransporter YcgV	160	1-73,596-682
+SEQ_00027	P37327	YFDC_ECOLI	yfdC	310	Inner membrane protein YfdC	64	1-64
+SEQ_00028	P03004	DNAA_ECOLI	dnaA	467	Chromosomal replication initiator protein DnaA	101	53-153
+SEQ_00029	P71296	YAGM_ECOLI	yagM	284	Uncharacterized protein YagM	68	1-68
+SEQ_00030	P77423	HYFH_ECOLI	hyfH	181	Hydrogenase-4 component H	56	1-56
+SEQ_00031	P0DSG8	YHIY_ECOLI	yhiY	37	Protein YhiY	37	1-37
+SEQ_00032	P75885	GFCA_ECOLI	gfcA	101	Threonine-rich inner membrane protein GfcA	101	1-101
+SEQ_00033	P0AE98	CSGF_ECOLI	csgF	138	Curli production assembly/transport component CsgF	56	1-56
+SEQ_00034	P25907	YDBD_ECOLI	ydbD	768	Uncharacterized protein YdbD	56	1-56
+SEQ_00035	Q46845	YGHU_ECOLI	yghU	288	Disulfide-bond oxidoreductase YghU	56	233-288
+SEQ_00036	P52645	YDBH_ECOLI	ydbH	879	Probable phospholipid transport protein YdbH	72	1-72
+SEQ_00037	P69428	TATA_ECOLI	tatA	89	Sec-independent protein translocase protein TatA	74	16-89
+SEQ_00038	P0ADM6	YIDX_ECOLI	yidX	218	Uncharacterized protein YidX	75	1-75
+SEQ_00039	P75617	YAAW_ECOLI	yaaW	237	UPF0174 protein YaaW	69	169-237
+SEQ_00040	P76239	YOAI_ECOLI	yoaI	34	Uncharacterized protein YoaI	34	1-34
+SEQ_00041	P68191	SRA_ECOLI	sra	45	Stationary-phase-induced ribosome-associated protein	45	1-45
+SEQ_00042	P39349	YJGX_ECOLI	yjgX	119	Putative phosphoethanolamine transferase YjgX	85	24-108
+SEQ_00043	P0AAA9	ZRAP_ECOLI	zraP	141	Signaling pathway modulator ZraP	66	1-66
+SEQ_00044	P33129	HTRE_ECOLI	htrE	865	Outer membrane usher protein HtrE	56	1-56
+SEQ_00045	P0A7Y8	RNPA_ECOLI	rnpA	119	Ribonuclease P protein component	82	1-82
+SEQ_00046	P27297	BAX_ECOLI	bax	274	Protein bax	109	1-109
+SEQ_00047	Q9Z3A0	YJGW_ECOLI	yjgW	111	Putative uncharacterized protein YjgW	111	1-111
+SEQ_00048	P0AES4	GYRA_ECOLI	gyrA	875	DNA gyrase subunit A	61	815-875
+SEQ_00049	P76162	YDFU_ECOLI	ydfU	349	Uncharacterized protein YdfU	86	195-280
+SEQ_00050	P0CF53	INSD1_ECOLI	insD1	301	Transposase InsD for insertion element IS2A	58	1-58
+SEQ_00051	P76543	YFFL_ECOLI	yffL	213	Uncharacterized protein YffL	120	1-120
+SEQ_00052	P07021	YFIB_ECOLI	yfiB	160	Putative lipoprotein YfiB	59	102-160
+SEQ_00053	P0AB38	LPOB_ECOLI	lpoB	213	Penicillin-binding protein activator LpoB	97	1-97
+SEQ_00054	P39165	YCHO_ECOLI	ychO	464	Uncharacterized protein YchO	78	1-78
+SEQ_00055	P0AFX9	RSEB_ECOLI	rseB	318	Sigma-E factor regulatory protein RseB	119	200-318
+SEQ_00056	C1P620	YSHB_ECOLI	yshB	36	Uncharacterized protein YshB	36	1-36
+SEQ_00057	P60723	RL4_ECOLI	rplD	201	Large ribosomal subunit protein uL4	84	18-101
+SEQ_00058	C1P5Z9	YMIB_ECOLI	ymiB	34	Putative protein YmiB	34	1-34
+SEQ_00059	P76236	CDGI_ECOLI	cdgI	491	Probable diguanylate cyclase CdgI	72	1-72
+SEQ_00060	P0A6X7	IHFA_ECOLI	ihfA	99	Integration host factor subunit alpha	73	27-99
+SEQ_00061	P39295	YJFM_ECOLI	yjfM	212	Uncharacterized protein YjfM	89	124-212
+SEQ_00062	P37665	YIAD_ECOLI	yiaD	219	Probable lipoprotein YiaD	124	1-124
+SEQ_00063	P37624	RBBA_ECOLI	rbbA	911	Ribosome-associated ATPase	81	491-571
+SEQ_00064	P0A6S0	FLGH_ECOLI	flgH	232	Flagellar L-ring protein	71	1-71
+SEQ_00065	P76023	YCHS_ECOLI	ychS	91	Protein YchS	91	1-91
+SEQ_00066	P77375	YDHX_ECOLI	ydhX	222	Uncharacterized ferredoxin-like protein YdhX	56	1-56
+SEQ_00067	P77338	MSCK_ECOLI	mscK	1120	Mechanosensitive channel MscK	72	1-72
+SEQ_00068	P0ABD8	BCCP_ECOLI	accB	156	Biotin carboxyl carrier protein of acetyl-CoA carboxylase	106	1-106
+SEQ_00069	P45757	GSPC_ECOLI	gspC	271	Putative type II secretion system protein C	112	1-112
+SEQ_00070	P0AEL6	FEPB_ECOLI	fepB	318	Ferric enterobactin-binding periplasmic protein FepB	60	1-60
+SEQ_00071	P39317	YTFI_ECOLI	ytfI	312	Uncharacterized protein YtfI	58	1-58
+SEQ_00072	P76547	YFFP_ECOLI	yffP	197	Uncharacterized protein YffP	63	135-197
+SEQ_00073	P0ADT2	YGIB_ECOLI	ygiB	223	UPF0441 protein YgiB	223	1-223
+SEQ_00074	Q47268	YLCH_ECOLI	ylcH	33	Uncharacterized protein YlcH	33	1-33
+SEQ_00075	P77717	YBAY_ECOLI	ybaY	190	Uncharacterized lipoprotein YbaY	145	1-75,121-190
+SEQ_00076	P0ADM4	YIDQ_ECOLI	yidQ	110	Uncharacterized protein YidQ	110	1-110
+SEQ_00077	P64588	YQJI_ECOLI	yqjI	207	Transcriptional regulator YqjI	84	1-84
+SEQ_00078	P0CF88	INSI1_ECOLI	insI1	383	Transposase InsI for insertion sequence element IS30A	147	122-268
+SEQ_00079	P11866	TDCR_ECOLI	tdcR	72	Threonine dehydratase operon activator protein	72	1-72
+SEQ_00080	P0A8R7	YCJF_ECOLI	ycjF	353	UPF0283 membrane protein YcjF	83	1-83
+SEQ_00081	P0ACW2	YDBJ_ECOLI	ydbJ	88	Uncharacterized protein YdbJ	66	1-66
+SEQ_00082	A5A615	YNCL_ECOLI	yncL	31	Uncharacterized protein YncL	31	1-31
+SEQ_00083	P32176	FDOG_ECOLI	fdoG	1015	Formate dehydrogenase-O major subunit	55	1-55
+SEQ_00084	P75616	YAAX_ECOLI	yaaX	98	Uncharacterized protein YaaX	55	44-98
+SEQ_00085	P0AAJ1	YNFG_ECOLI	ynfG	205	Probable anaerobic dimethyl sulfoxide reductase chain YnfG	59	147-205
+SEQ_00086	P15032	RECE_ECOLI	recE	866	Exodeoxyribonuclease 8	271	341-611
+SEQ_00087	P31545	EFEB_ECOLI	efeB	423	Deferrochelatase	77	1-77
+SEQ_00088	P10121	FTSY_ECOLI	ftsY	497	Signal recognition particle receptor FtsY	222	1-222
+SEQ_00089	A8DYQ1	YTHA_ECOLI	ythA	41	Uncharacterized protein YthA	41	1-41
+SEQ_00090	P39351	YJGZ_ECOLI	yjgZ	109	Uncharacterized protein YjgZ	109	1-109
+SEQ_00091	P21507	SRMB_ECOLI	srmB	444	ATP-dependent RNA helicase SrmB	91	354-444
+SEQ_00092	P45464	LPOA_ECOLI	lpoA	678	Penicillin-binding protein activator LpoA	186	1-65,261-381
+SEQ_00093	P37325	YBCH_ECOLI	ybcH	296	Uncharacterized protein YbcH	55	1-55
+SEQ_00094	P31600	NFRA_ECOLI	nfrA	990	Bacteriophage adsorption protein A	58	1-58
+SEQ_00095	P37659	BCSG_ECOLI	bcsG	559	Cellulose biosynthesis protein BcsG	93	136-228
+SEQ_00096	P10100	RLPA_ECOLI	rlpA	362	Endolytic peptidoglycan transglycosylase RlpA	206	1-57,171-319
+SEQ_00097	P0ABF1	PCNB_ECOLI	pcnB	465	Poly(A) polymerase I	118	1-56,404-465
+SEQ_00098	P23865	PRC_ECOLI	prc	682	Tail-specific protease	56	1-56
+SEQ_00099	P75971	YMFH_ECOLI	ymfH	103	Putative protein YmfH	64	1-64
+SEQ_00100	P75783	YBIO_ECOLI	ybiO	741	Moderate conductance mechanosensitive channel YbiO	114	1-114
+SEQ_00101	P75917	YMDA_ECOLI	ymdA	103	Uncharacterized protein YmdA	62	1-62
+SEQ_00102	P69434	PGAA_ECOLI	pgaA	807	Poly-beta-1,6-N-acetyl-D-glucosamine export protein	55	1-55
+SEQ_00103	P0ADB4	ECNA_ECOLI	ecnA	41	Entericidin A	41	1-41
+SEQ_00104	P77239	CUSB_ECOLI	cusB	407	Cation efflux system protein CusB	68	1-68
+SEQ_00105	P37197	CCP_ECOLI	ccp	465	Cytochrome c peroxidase Ccp	67	1-67
+SEQ_00106	P0AGE0	SSB_ECOLI	ssb	178	Single-stranded DNA-binding protein	93	86-178
+SEQ_00107	P77515	STFQ_ECOLI	stfQ	320	Prophage side tail fiber protein homolog StfQ	193	128-320
+SEQ_00108	P26648	FTSP_ECOLI	ftsP	470	Cell division protein FtsP	64	1-64
+SEQ_00109	P02358	RS6_ECOLI	rpsF	135	Small ribosomal subunit protein bS6	63	73-135
+SEQ_00110	P62395	SECM_ECOLI	secM	170	Secretion monitor	80	1-80
+SEQ_00111	P0A6P5	DER_ECOLI	der	490	GTPase Der	180	1-96,142-225
+SEQ_00112	P16869	FHUE_ECOLI	fhuE	729	Hydroxamate siderophore receptor FhuE	99	1-99
+SEQ_00113	P76220	YDJY_ECOLI	ydjY	225	Uncharacterized protein YdjY	62	1-62
+SEQ_00114	P28307	CSGA_ECOLI	csgA	151	Major curlin subunit	151	1-151
+SEQ_00115	P37629	YHIL_ECOLI	yhiL	535	Putative uncharacterized protein YhiL	134	1-69,471-535
+SEQ_00116	P10423	IAP_ECOLI	iap	345	Alkaline phosphatase isozyme conversion protein	55	1-55
+SEQ_00117	P09549	DEDD_ECOLI	dedD	220	Cell division protein DedD	161	1-161
+SEQ_00118	P18775	DMSA_ECOLI	dmsA	814	Dimethyl sulfoxide reductase DmsA	69	1-69
+SEQ_00119	P27840	YIGE_ECOLI	yigE	254	Uncharacterized protein YigE	59	1-59
+SEQ_00120	P75836	YCAN_ECOLI	ycaN	302	Uncharacterized HTH-type transcriptional regulator YcaN	58	1-58
+SEQ_00121	P64567	YQGB_ECOLI	yqgB	43	Uncharacterized protein YqgB	43	1-43
+SEQ_00122	P0AAY4	YBJH_ECOLI	ybjH	94	Uncharacterized protein YbjH	94	1-94
+SEQ_00123	P76578	A2MG_ECOLI	yfhM	1653	Alpha-2-macroglobulin	80	1-80
+SEQ_00124	P75748	YBGO_ECOLI	ybgO	353	Uncharacterized protein YbgO	63	1-63
+SEQ_00125	P77468	SFMD_ECOLI	sfmD	867	Outer membrane usher protein SfmD	63	1-63
+SEQ_00126	P0AFM4	PSIF_ECOLI	psiF	106	Phosphate starvation-inducible protein PsiF	106	1-106
+SEQ_00127	P77611	RSXC_ECOLI	rsxC	740	Ion-translocating oxidoreductase complex subunit C	264	477-740
+SEQ_00128	P77359	DJLC_ECOLI	djlC	483	Co-chaperone protein DjlC	78	406-483
+SEQ_00129	P06710	DPO3X_ECOLI	dnaX	643	DNA polymerase III subunit tau	182	341-522
+SEQ_00130	P76063	YDAS_ECOLI	ydaS	98	Putative transcriptional regulator YdaS	98	1-98
+SEQ_00131	P45565	AIS_ECOLI	ais	200	Lipopolysaccharide core heptose(II)-phosphate phosphatase	58	1-58
+SEQ_00132	P36682	YACH_ECOLI	yacH	617	Uncharacterized protein YacH	546	1-89,161-617
+SEQ_00133	P06971	FHUA_ECOLI	fhuA	747	Ferrichrome outer membrane transporter/phage receptor	118	1-118
+SEQ_00134	P0AFH8	OSMY_ECOLI	osmY	201	Osmotically-inducible protein Y	79	1-79
+SEQ_00135	P0ACW8	YDFA_ECOLI	ydfA	51	Uncharacterized protein YdfA	51	1-51
+SEQ_00136	P77173	ZIPA_ECOLI	zipA	328	Cell division protein ZipA	212	1-212
+SEQ_00137	P64534	RCNB_ECOLI	rcnB	112	Nickel/cobalt homeostasis protein RcnB	55	1-55
+SEQ_00138	P0DSI0	YTHB_ECOLI	ythB	32	Protein YthB	32	1-32
+SEQ_00139	P0DPN1	YKIC_ECOLI	ykiC	39	Protein YkiC	39	1-39
+SEQ_00140	P0ADV1	LPTA_ECOLI	lptA	185	Lipopolysaccharide export system protein LptA	59	1-59
+SEQ_00141	P0CF89	INSI3_ECOLI	insI3	383	Transposase InsI for insertion sequence element IS30C	140	123-262
+SEQ_00142	P0AFZ3	SSPB_ECOLI	sspB	165	Stringent starvation protein B	86	80-165
+SEQ_00143	P0ADA7	OSMB_ECOLI	osmB	72	Osmotically-inducible lipoprotein B	72	1-72
+SEQ_00144	P37681	YIAT_ECOLI	yiaT	246	Putative outer membrane protein YiaT	55	1-55
+SEQ_00145	P33369	MDTQ_ECOLI	mdtQ	477	Putative multidrug resistance outer membrane protein MdtQ	66	1-66
+SEQ_00146	P76550	YFFS_ECOLI	yffS	269	Uncharacterized protein YffS	82	106-187
+SEQ_00147	P76227	YNJH_ECOLI	ynjH	90	Uncharacterized protein YnjH	61	1-61
+SEQ_00148	P77579	PTFC1_ECOLI	fryC	415	Fructose-like permease IIC component 1	56	1-56
+SEQ_00149	P0A7N4	RL32_ECOLI	rpmF	57	Large ribosomal subunit protein bL32	57	1-57
+SEQ_00150	P08957	T1MK_ECOLI	hsdM	529	Type I restriction enzyme EcoKI methylase subunit	118	387-504
+SEQ_00151	P61316	LOLA_ECOLI	lolA	203	Outer-membrane lipoprotein carrier protein	57	147-203
+SEQ_00152	P0AAR8	YBAV_ECOLI	ybaV	123	Uncharacterized protein YbaV	88	1-88
+SEQ_00153	P32715	MDTO_ECOLI	mdtO	683	Multidrug resistance protein MdtO	76	608-683
+SEQ_00154	P0C0V0	DEGP_ECOLI	degP	474	Periplasmic serine endoprotease DegP	71	1-71
+SEQ_00155	P60422	RL2_ECOLI	rplB	273	Large ribosomal subunit protein uL2	81	193-273
+SEQ_00156	A5A628	YJBT_ECOLI	yjbT	92	Uncharacterized protein YjbT	92	1-92
+SEQ_00157	P32125	MOBB_ECOLI	mobB	175	Molybdopterin-guanine dinucleotide biosynthesis adapter protein	81	1-81
+SEQ_00158	P0AG99	SECG_ECOLI	secG	110	Protein-export membrane protein SecG	110	1-110
+SEQ_00159	P76001	YCGJ_ECOLI	ycgJ	122	Uncharacterized protein YcgJ	55	1-55
+SEQ_00160	P0AF06	MOTB_ECOLI	motB	308	Motility protein B	147	37-126,252-308
+SEQ_00161	Q46797	YGEQ_ECOLI	ygeQ	264	Uncharacterized lipoprotein YgeQ	56	1-56
+SEQ_00162	Q2M7X4	YICS_ECOLI	yicS	97	Uncharacterized protein YicS	57	1-57
+SEQ_00163	P0A7Q6	RL361_ECOLI	rpmJ1	38	Large ribosomal subunit protein bL36A	38	1-38
+SEQ_00164	P37635	YHIS_ECOLI	yhiS	260	Putative uncharacterized protein YhiS	76	1-76
+SEQ_00165	P40711	ARFB_ECOLI	arfB	140	Peptidyl-tRNA hydrolase ArfB	63	78-140
+SEQ_00166	P75974	COHE_ECOLI	cohE	224	Prophage repressor CohE	78	1-78
+SEQ_00167	Q46790	PBL_ECOLI	pbl	158	Putative peptidoglycan-binding-like protein	55	1-55
+SEQ_00168	P76356	YOEA_ECOLI	yoeA	130	Protein YoeA	130	1-130
+SEQ_00169	P75992	YMGA_ECOLI	ymgA	90	Probable two-component-system connector protein YmgA	56	35-90
+SEQ_00170	P0ADW3	ZAPG_ECOLI	zapG	132	Z-ring associated protein G	77	56-132
+SEQ_00171	P0AAU7	YBFE_ECOLI	ybfE	97	Uncharacterized protein YbfE	55	1-55
+SEQ_00172	P08201	NIRB_ECOLI	nirB	847	Nitrite reductase (NADH) large subunit	62	786-847
+SEQ_00173	P00634	PPB_ECOLI	phoA	471	Alkaline phosphatase	56	1-56
+SEQ_00174	P09372	GRPE_ECOLI	grpE	197	Protein GrpE	64	1-64
+SEQ_00175	P0AAP1	DGCC_ECOLI	dgcC	371	Probable diguanylate cyclase DgcC	63	1-63
+SEQ_00176	Q46798	YGER_ECOLI	ygeR	251	Uncharacterized lipoprotein YgeR	142	1-60,62-143
+SEQ_00177	P0C0T5	MEPA_ECOLI	mepA	274	Penicillin-insensitive murein endopeptidase	72	203-274
+SEQ_00178	P0DPP2	YOAL_ECOLI	yoaL	52	Protein YoaL	52	1-52
+SEQ_00179	P0CF90	INSI4_ECOLI	insI4	383	Transposase InsI for insertion sequence element IS30D	140	123-262
+SEQ_00180	Q2EET0	YPDJ_ECOLI	ypdJ	46	Protein YpdJ	46	1-46
+SEQ_00181	P0DPO3	YNAL_ECOLI	ynaL	57	Protein YnaL	57	1-57
+SEQ_00182	P0ADX7	YHHA_ECOLI	yhhA	146	Uncharacterized protein YhhA	146	1-146
+SEQ_00183	P0A905	SLYB_ECOLI	slyB	155	Outer membrane lipoprotein SlyB	133	1-133
+SEQ_00184	P77136	YQEK_ECOLI	yqeK	141	Uncharacterized protein YqeK	141	1-141
+SEQ_00185	P78285	LYSD_ECOLI	rrrD	165	Lysozyme RrrD	60	1-60
+SEQ_00186	Q46898	CAS5_ECOLI	casD	224	CRISPR system Cascade subunit CasD	77	1-77
+SEQ_00187	P0ACD4	ISCU_ECOLI	iscU	128	Iron-sulfur cluster assembly scaffold protein IscU	62	1-62
+SEQ_00188	P0AFV4	MEPS_ECOLI	mepS	188	Murein DD-endopeptidase MepS/Murein LD-carboxypeptidase	78	1-78
+SEQ_00189	P31121	MARB_ECOLI	marB	72	Multiple antibiotic resistance protein MarB	72	1-72
+SEQ_00190	P45508	YFAL_ECOLI	yfaL	1250	Probable autotransporter YfaL	138	1-55,892-974
+SEQ_00191	P63389	YHES_ECOLI	yheS	637	Probable ATP-binding protein YheS	84	496-579
+SEQ_00192	P0CK95	ACFD_ECOLI	yghJ	1520	Putative lipoprotein AcfD homolog	123	1-123
+SEQ_00193	P77754	SPY_ECOLI	spy	161	Periplasmic chaperone Spy	74	1-74
+SEQ_00194	P0DSF5	YDGV_ECOLI	ydgV	33	Protein YdgV	33	1-33
+SEQ_00195	P26218	BGLH_ECOLI	bglH	538	Cryptic outer membrane porin BglH	130	1-130
+SEQ_00196	P76055	TTCA_ECOLI	ttcA	311	tRNA-cytidine(32) 2-sulfurtransferase	69	243-311
+SEQ_00197	P03061	LPIV_ECOLI	ivbL	32	ilv operon leader peptide	32	1-32
+SEQ_00198	P52143	YPJA_ECOLI	ypjA	1526	Probable autotransporter YpjA	166	1-70,1156-1251
+SEQ_00199	P75793	GRE2_ECOLI	ybiW	810	Probable dehydratase YbiW	90	636-725
+SEQ_00200	P64622	YHDV_ECOLI	yhdV	73	Uncharacterized protein YhdV	73	1-73
+SEQ_00201	P63883	AMIC_ECOLI	amiC	417	N-acetylmuramoyl-L-alanine amidase AmiC	63	1-63
+SEQ_00202	P64545	YFGG_ECOLI	yfgG	63	Protein YfgG	63	1-63
+SEQ_00203	P24188	TRHO_ECOLI	trhO	350	tRNA uridine(34) hydroxylase	60	291-350
+SEQ_00204	P0AES9	HDEA_ECOLI	hdeA	110	Acid stress chaperone HdeA	62	1-62
+SEQ_00205	Q46899	CASC_ECOLI	casC	363	CRISPR system Cascade subunit CasC	80	1-80
+SEQ_00206	P25736	END1_ECOLI	endA	235	Endonuclease-1	60	1-60
+SEQ_00207	P31130	YDEI_ECOLI	ydeI	130	Uncharacterized protein YdeI	66	1-66
+SEQ_00208	P08622	DNAJ_ECOLI	dnaJ	376	Chaperone protein DnaJ	146	46-135,321-376
+SEQ_00209	P0AAX6	MCBA_ECOLI	mcbA	86	Uncharacterized protein McbA	86	1-86
+SEQ_00210	P0A6X3	HFQ_ECOLI	hfq	102	RNA-binding protein Hfq	63	40-102
+SEQ_00211	P41052	MLTB_ECOLI	mltB	361	Membrane-bound lytic murein transglycosylase B	80	1-80
+SEQ_00212	P37676	YIAO_ECOLI	yiaO	328	2,3-diketo-L-gulonate-binding periplasmic protein YiaO	56	1-56
+SEQ_00213	P0CF54	INSD2_ECOLI	insD2	301	Transposase InsD for insertion element IS2D	58	1-58
+SEQ_00214	P0DPO1	YMIC_ECOLI	ymiC	31	Protein YmiC	31	1-31
+SEQ_00215	P58042	RZOR_ECOLI	rzoR	61	Prophage outer membrane lipoprotein RzoR	61	1-61
+SEQ_00216	P0CF58	INSD6_ECOLI	insD6	301	Transposase InsD for insertion element IS2K	58	1-58
+SEQ_00217	P64604	MLAD_ECOLI	mlaD	183	Intermembrane phospholipid transport system binding protein MlaD	56	128-183
+SEQ_00218	P06959	ODP2_ECOLI	aceF	630	Dihydrolipoyllysine-residue acetyltransferase component of pyruvate dehydrogenase complex	173	53-136,257-345
+SEQ_00219	P76481	YFBK_ECOLI	yfbK	575	Uncharacterized protein YfbK	65	1-65
+SEQ_00220	P37648	YHJJ_ECOLI	yhjJ	498	Protein YhjJ	55	1-55
+SEQ_00221	P0AAL6	YDHY_ECOLI	ydhY	208	Uncharacterized ferredoxin-like protein YdhY	75	1-75
+SEQ_00222	P64448	YNBE_ECOLI	ynbE	61	Outer membrane lipoprotein YnbE	61	1-61
+SEQ_00223	P0AAV6	YBGS_ECOLI	ybgS	126	Uncharacterized protein YbgS	126	1-126
+SEQ_00224	P0ADA3	NLPD_ECOLI	nlpD	379	Murein hydrolase activator NlpD	258	1-121,147-283
+SEQ_00225	P32160	YIIQ_ECOLI	yiiQ	199	Uncharacterized protein YiiQ	57	1-57
+SEQ_00226	P06974	FLIM_ECOLI	fliM	334	Flagellar motor switch protein FliM	62	1-62
+SEQ_00227	P76464	A2MGH_ECOLI	yfaS	1367	Putative alpha-2-macroglobulin homolog	76	1-76
+SEQ_00228	P0C054	IBPA_ECOLI	ibpA	137	Small heat shock protein IbpA	57	1-57
+SEQ_00229	P39297	BSMA_ECOLI	bsmA	109	Lipoprotein BsmA	75	1-75
+SEQ_00230	P0AAN3	HYPB_ECOLI	hypB	290	Hydrogenase maturation factor HypB	98	1-98
+SEQ_00231	P0A7P5	RL34_ECOLI	rpmH	46	Large ribosomal subunit protein bL34	46	1-46
+SEQ_00232	P0AAL3	NAPG_ECOLI	napG	231	Ferredoxin-type protein NapG	72	1-72
+SEQ_00233	P75688	Y309_ECOLI	b0309	70	Putative uncharacterized protein b0309	70	1-70
+SEQ_00234	P0AEM4	FLGM_ECOLI	flgM	97	Negative regulator of flagellin synthesis	79	1-79
+SEQ_00235	P76397	MDTA_ECOLI	mdtA	415	Multidrug resistance protein MdtA	87	1-87
+SEQ_00236	P0ABL1	NRFB_ECOLI	nrfB	188	Cytochrome c-type protein NrfB	64	1-64
+SEQ_00237	P0A6S3	FLGI_ECOLI	flgI	365	Flagellar P-ring protein	80	267-346
+SEQ_00238	P28697	MBIA_ECOLI	mbiA	161	Uncharacterized protein MbiA	161	1-161
+SEQ_00239	P77318	YDEN_ECOLI	ydeN	560	Uncharacterized sulfatase YdeN	57	1-57
+SEQ_00240	P32704	YJCF_ECOLI	yjcF	430	Uncharacterized protein YjcF	76	1-76
+SEQ_00241	P76425	RCNA_ECOLI	rcnA	274	Nickel/cobalt efflux system RcnA	89	95-183
+SEQ_00242	P13656	CHIA_ECOLI	chiA	897	Probable bifunctional chitinase/lysozyme	263	65-150,156-246,270-355
+SEQ_00243	P76190	MEPH_ECOLI	mepH	271	Murein DD-endopeptidase MepH	131	1-131
+SEQ_00244	P46846	GNTX_ECOLI	gntX	227	DNA utilization protein YhgH	64	1-64
+SEQ_00245	P75829	YBJX_ECOLI	ybjX	330	Uncharacterized protein YbjX	63	1-63
+SEQ_00246	P0DSE4	ARGL_ECOLI	argL	31	Putative translational regulatory protein ArgL	31	1-31
+SEQ_00247	P0DUM3	TIMP_ECOLI	timP	41	Putative toxic protein TimP	41	1-41
+SEQ_00248	P0ABB8	ATMA_ECOLI	mgtA	898	Magnesium-transporting ATPase, P-type 1	109	1-109
+SEQ_00249	P07017	MCP2_ECOLI	tar	553	Methyl-accepting chemotaxis protein II	64	490-553
+SEQ_00250	P0A9A2	FTNB_ECOLI	ftnB	167	Bacterial non-heme ferritin-like protein	69	1-69
+SEQ_00251	P76462	YFAP_ECOLI	yfaP	258	Uncharacterized protein YfaP	80	1-80
+SEQ_00252	P40120	OPGD_ECOLI	mdoD	551	Glucans biosynthesis protein D	61	1-61
+SEQ_00253	P32051	YDEK_ECOLI	ydeK	1325	Uncharacterized lipoprotein YdeK	91	1-91
+SEQ_00254	P0DSF3	MGTT_ECOLI	mgtT	34	Protein MgtT	34	1-34
+SEQ_00255	P0CF55	INSD3_ECOLI	insD3	301	Transposase InsD for insertion element IS2F	58	1-58
+SEQ_00256	P43319	YRAK_ECOLI	yraK	363	Uncharacterized fimbrial-like protein YraK	57	1-57
+SEQ_00257	P13482	TREA_ECOLI	treA	565	Periplasmic trehalase	61	1-61
+SEQ_00258	P76170	YNFB_ECOLI	ynfB	113	UPF0482 protein YnfB	64	1-64
+SEQ_00259	P0ABK9	NRFA_ECOLI	nrfA	478	Cytochrome c-552	61	1-61
+SEQ_00260	P02930	TOLC_ECOLI	tolC	493	Outer membrane protein TolC	79	415-493
+SEQ_00261	Q7DFV4	YMDE_ECOLI	ymdE	107	Putative uncharacterized protein YmdE	60	1-60
+SEQ_00262	P32714	MDTP_ECOLI	mdtP	488	Multidrug resistance outer membrane protein MdtP	63	1-63
+SEQ_00263	P46923	TORZ_ECOLI	torZ	809	Trimethylamine-N-oxide reductase 2	60	1-60
+SEQ_00264	P0AAI3	FTSH_ECOLI	ftsH	644	ATP-dependent zinc metalloprotease FtsH	76	569-644
+SEQ_00265	P0AFT8	YEIW_ECOLI	yeiW	84	UPF0153 protein YeiW	84	1-84
+SEQ_00266	P39342	YJGR_ECOLI	yjgR	500	Uncharacterized protein YjgR	99	402-500
+SEQ_00267	P71298	INTF_ECOLI	intF	466	Prophage integrase IntF	60	1-60
+SEQ_00268	P19934	TOLA_ECOLI	tolA	421	Tol-Pal system protein TolA	355	11-365
+SEQ_00269	P64499	YEBO_ECOLI	yebO	95	Uncharacterized protein YebO	59	37-95
+SEQ_00270	Q47151	YAFL_ECOLI	yafL	249	Probable endopeptidase YafL	56	1-56
+SEQ_00271	P64581	YQJD_ECOLI	yqjD	101	Uncharacterized protein YqjD	59	1-59
+SEQ_00272	P76402	YEGP_ECOLI	yegP	110	UPF0339 protein YegP	110	1-110
+SEQ_00273	P39221	YABQ_ECOLI	yabQ	52	Protein YabQ	52	1-52
+SEQ_00274	P39325	YTFQ_ECOLI	ytfQ	318	Galactofuranose-binding protein YtfQ	55	1-55
+SEQ_00275	P0AE06	ACRA_ECOLI	acrA	397	Multidrug efflux pump subunit AcrA	62	1-62
+SEQ_00276	P03841	MALM_ECOLI	malM	306	Maltose operon periplasmic protein	185	1-90,189-283
+SEQ_00277	P24255	RP54_ECOLI	rpoN	477	RNA polymerase sigma-54 factor	102	19-120
+SEQ_00278	P0A8T7	RPOC_ECOLI	rpoC	1407	DNA-directed RNA polymerase subunit beta'	59	1349-1407
+SEQ_00279	P0ABV6	TOLR_ECOLI	tolR	142	Tol-Pal system protein TolR	85	1-85
+SEQ_00280	P76549	YFFR_ECOLI	yffR	130	Uncharacterized protein YffR	73	1-73
+SEQ_00281	P64508	YOBF_ECOLI	yobF	47	Protein YobF	47	1-47
+SEQ_00282	P26365	AMIB_ECOLI	amiB	445	N-acetylmuramoyl-L-alanine amidase AmiB	111	106-216
+SEQ_00283	P39336	YJGL_ECOLI	yjgL	604	Uncharacterized protein YjgL	104	187-290
+SEQ_00284	P0DSG2	YQGG_ECOLI	yqgG	47	Protein YqgG	47	1-47
+SEQ_00285	P76096	MOKB_ECOLI	mokB	55	Regulatory protein MokB	55	1-55
+SEQ_00286	P0ABV2	EXBD_ECOLI	exbD	141	Biopolymer transport protein ExbD	86	1-86
+SEQ_00287	P0ABL3	NAPB_ECOLI	napB	149	Periplasmic nitrate reductase, electron transfer subunit	71	1-71
+SEQ_00288	P21513	RNE_ECOLI	rne	1061	Ribonuclease E	575	487-1061
+SEQ_00289	P25798	FLIF_ECOLI	fliF	552	Flagellar M-ring protein	133	251-383
+SEQ_00290	P45760	GSPI_ECOLI	gspI	125	Putative type II secretion system protein I	101	25-125
+SEQ_00291	P39099	DEGQ_ECOLI	degQ	455	Periplasmic pH-dependent serine endoprotease DegQ	63	1-63
+SEQ_00292	P77285	RSXG_ECOLI	rsxG	206	Ion-translocating oxidoreductase complex subunit G	57	1-57
+SEQ_00293	P46837	YHGF_ECOLI	yhgF	773	Protein YhgF	79	695-773
+SEQ_00294	P0AFX7	RSEA_ECOLI	rseA	216	Anti-sigma-E factor RseA	216	1-216
+SEQ_00295	P0AB35	YCFJ_ECOLI	ycfJ	179	Uncharacterized protein YcfJ	146	1-146
+SEQ_00296	P30015	LHR_ECOLI	lhr	1538	Lhr helicase/uracil glycosylase	85	1257-1341
+SEQ_00297	P0AGJ5	YFIF_ECOLI	yfiF	345	Uncharacterized tRNA/rRNA methyltransferase YfiF	121	1-121
+SEQ_00298	P17994	YFAA_ECOLI	yfaA	562	Uncharacterized protein YfaA	55	1-55
+SEQ_00299	P37636	MDTE_ECOLI	mdtE	385	Multidrug resistance protein MdtE	55	1-55
+SEQ_00300	P0ADB7	ECNB_ECOLI	ecnB	48	Entericidin B	48	1-48
+SEQ_00301	P08370	YGDB_ECOLI	ygdB	135	Uncharacterized protein YgdB	66	1-66
+SEQ_00302	P77774	BAMB_ECOLI	bamB	392	Outer membrane protein assembly factor BamB	55	1-55
+SEQ_00303	Q46942	YQEI_ECOLI	yqeI	269	Uncharacterized protein YqeI	83	83-165
+SEQ_00304	P0A9H9	CHEZ_ECOLI	cheZ	214	Protein phosphatase CheZ	68	147-214
+SEQ_00305	P42625	YHAL_ECOLI	yhaL	54	Uncharacterized protein YhaL	54	1-54
+SEQ_00306	P77339	YAFT_ECOLI	yafT	261	Uncharacterized lipoprotein YafT	77	1-77
+SEQ_00307	P0DPO0	YMGM_ECOLI	ymgM	67	Protein YmgM	67	1-67
+SEQ_00308	P00805	ASPG2_ECOLI	ansB	348	L-asparaginase 2	61	1-61
+SEQ_00309	P76072	STFR_ECOLI	stfR	1120	Prophage side tail fiber protein homolog StfR	603	91-528,936-1100
+SEQ_00310	C1P602	YOAK_ECOLI	yoaK	32	Uncharacterized membrane protein YoaK	32	1-32
+SEQ_00311	Q47536	YAIP_ECOLI	yaiP	398	Uncharacterized glycosyltransferase YaiP	56	343-398
+SEQ_00312	P58041	RZOD_ECOLI	rzoD	60	Prophage outer membrane lipoprotein RzoD	60	1-60
+SEQ_00313	P77365	YAFY_ECOLI	yafY	147	Lipoprotein YafY	81	1-81
+SEQ_00314	P06612	TOP1_ECOLI	topA	865	DNA topoisomerase 1	94	1-94
+SEQ_00315	Q59385	COPA_ECOLI	copA	834	Copper-exporting P-type ATPase	91	40-130
+SEQ_00316	P65290	YFGH_ECOLI	yfgH	172	Uncharacterized lipoprotein YfgH	137	1-137
+SEQ_00317	P36548	AMIA_ECOLI	amiA	289	N-acetylmuramoyl-L-alanine amidase AmiA	75	1-75
+SEQ_00318	P76520	YFDX_ECOLI	yfdX	211	Protein YfdX	64	1-64
+SEQ_00319	P0AET2	HDEB_ECOLI	hdeB	108	Acid stress chaperone HdeB	58	1-58
+SEQ_00320	P71229	HYFR_ECOLI	hyfR	670	DNA-binding transcriptional activator HyfR	56	615-670
+SEQ_00321	P0ADU5	YGIW_ECOLI	ygiW	130	Protein YgiW	72	1-72
+SEQ_00322	P46130	YBHC_ECOLI	ybhC	427	Putative acyl-CoA thioester hydrolase YbhC	68	1-68
+SEQ_00323	P18390	YJJA_ECOLI	yjjA	164	Uncharacterized protein YjjA	75	1-75
+SEQ_00324	P76164	YDFW_ECOLI	ydfW	49	Protein YdfW	49	1-49
+SEQ_00325	P76150	YNEK_ECOLI	yneK	371	Uncharacterized protein YneK	63	309-371
+SEQ_00326	P23909	MUTS_ECOLI	mutS	853	DNA mismatch repair protein MutS	82	772-853
+SEQ_00327	P0DXX6	XTPA_ECOLI	xtpA	60	Putative transcriptional regulator XtpA	60	1-60
+SEQ_00328	P77562	YAIW_ECOLI	yaiW	364	Uncharacterized protein YaiW	59	1-59
+SEQ_00329	P71244	WCAM_ECOLI	wcaM	464	Colanic acid biosynthesis protein WcaM	58	1-58
+SEQ_00330	C1P5Z8	YKGR_ECOLI	ykgR	33	Uncharacterized membrane protein YkgR	33	1-33
+SEQ_00331	P75946	YCFL_ECOLI	ycfL	125	Uncharacterized protein YcfL	89	1-89
+SEQ_00332	P77188	ECPB_ECOLI	ecpB	222	Probable fimbrial chaperone EcpB	62	1-62
+SEQ_00333	P13445	RPOS_ECOLI	rpoS	330	RNA polymerase sigma factor RpoS	70	1-70
+SEQ_00334	Q7DFV3	YMGG_ECOLI	ymgG	114	UPF0757 protein YmgG	114	1-114
+SEQ_00335	P77306	YQIK_ECOLI	yqiK	553	Flotillin family inner membrane protein YqiK	95	459-553
+SEQ_00336	P0AFS9	MEPM_ECOLI	mepM	440	Murein DD-endopeptidase MepM	115	1-115
+SEQ_00337	P0AFI2	PARC_ECOLI	parC	752	DNA topoisomerase 4 subunit A	68	685-752
+SEQ_00338	P19317	NARW_ECOLI	narW	231	Probable nitrate reductase molybdenum cofactor assembly chaperone NarW	94	138-231
+SEQ_00339	P37615	YHHM_ECOLI	yhhM	119	Uncharacterized protein YhhM	94	1-94
+SEQ_00340	P77783	YNFF_ECOLI	ynfF	807	Probable dimethyl sulfoxide reductase chain YnfF	72	1-72
+SEQ_00341	P0ABC7	HFLK_ECOLI	hflK	419	Modulator of FtsH protease HflK	191	1-102,331-419
+SEQ_00342	P32151	YIIG_ECOLI	yiiG	351	Uncharacterized protein YiiG	92	1-92
+SEQ_00343	A5A613	YCIY_ECOLI	yciY	57	Uncharacterized protein YciY	57	1-57
+SEQ_00344	P37902	GLTI_ECOLI	gltI	302	Glutamate/aspartate import solute-binding protein	56	1-56
+SEQ_00345	P0A8H6	YIHI_ECOLI	yihI	169	Der GTPase-activating protein YihI	121	1-121
+SEQ_00346	P37690	ENVC_ECOLI	envC	419	Murein hydrolase activator EnvC	97	229-325
+SEQ_00347	P75960	NPD_ECOLI	cobB	279	NAD-dependent protein deacylase	58	1-58
+SEQ_00348	P76119	YNCI_ECOLI	yncI	248	Putative transposase YncI	67	1-67
+SEQ_00349	P37750	WBBJ_ECOLI	wbbJ	196	Putative lipopolysaccharide biosynthesis O-acetyl transferase WbbJ	71	1-71
+SEQ_00350	P05825	FEPA_ECOLI	fepA	746	Ferrienterobactin receptor	57	1-57
+SEQ_00351	Q6BEX5	YJDP_ECOLI	yjdP	109	Uncharacterized protein YjdP	109	1-109
+SEQ_00352	P77211	CUSC_ECOLI	cusC	457	Cation efflux system protein CusC	56	1-56
+SEQ_00353	Q46820	UACF_ECOLI	uacF	639	Putative oxidoreductase UacF	85	126-210
+SEQ_00354	A5A616	MGTS_ECOLI	mgtS	31	Small protein MgtS	31	1-31
+SEQ_00355	P15286	FLK_ECOLI	flk	331	Flagellar regulator Flk	60	1-60
+SEQ_00356	P31068	FLIH_ECOLI	fliH	228	Flagellar assembly protein FliH	106	1-106
+SEQ_00357	P13029	KATG_ECOLI	katG	726	Catalase-peroxidase	55	1-55
+SEQ_00358	P0AEE1	DCRB_ECOLI	dcrB	185	Inner membrane lipoprotein DcrB	69	1-69
+SEQ_00359	P75818	YBJP_ECOLI	ybjP	171	Uncharacterized lipoprotein YbjP	63	1-63
+SEQ_00360	P23890	CADC_ECOLI	cadC	512	Transcriptional activator CadC	138	89-226
+SEQ_00361	P0DPN9	YMGL_ECOLI	ymgL	36	Protein YmgL	36	1-36
+SEQ_00362	P33666	YDBA_ECOLI	ydbA	852	Exported protein YdbA	245	1-165,284-363
+SEQ_00363	P0AAL9	YKGJ_ECOLI	ykgJ	109	Uncharacterized protein YkgJ	60	1-60
+SEQ_00364	P69411	RCSF_ECOLI	rcsF	134	Outer membrane lipoprotein RcsF	113	1-113
+SEQ_00365	P0A9K1	PHOH_ECOLI	phoH	354	Protein PhoH	107	1-107
+SEQ_00366	P0ADY1	PPID_ECOLI	ppiD	623	Periplasmic chaperone PpiD	72	1-72
+SEQ_00367	P0AB28	YCED_ECOLI	yceD	173	Large ribosomal RNA subunit accumulation protein YceD	102	72-173
+SEQ_00368	P18776	DMSB_ECOLI	dmsB	205	Anaerobic dimethyl sulfoxide reductase chain B	57	149-205
+SEQ_00369	P0A932	GFCE_ECOLI	gfcE	379	Putative polysaccharide export protein GfcE	59	1-59
+SEQ_00370	P76235	YEAH_ECOLI	yeaH	427	UPF0229 protein YeaH	141	1-141
+SEQ_00371	P36943	EAEH_ECOLI	eaeH	295	Putative attaching and effacing protein homolog	109	1-109
+SEQ_00372	P55140	YGCG_ECOLI	ygcG	290	UPF0603 protein YgcG	62	229-290
+SEQ_00373	P00579	RPOD_ECOLI	rpoD	613	RNA polymerase sigma factor RpoD	100	140-239
+SEQ_00374	P11864	YHAC_ECOLI	yhaC	395	Uncharacterized protein YhaC	164	1-65,297-395
+SEQ_00375	P10408	SECA_ECOLI	secA	901	Protein translocase subunit SecA	72	830-901
+SEQ_00376	P45523	FKBA_ECOLI	fkpA	270	FKBP-type peptidyl-prolyl cis-trans isomerase FkpA	66	1-66
+SEQ_00377	P52128	YFJM_ECOLI	yfjM	87	Uncharacterized protein YfjM	56	1-56
+SEQ_00378	P0AE85	CPXP_ECOLI	cpxP	166	Periplasmic protein CpxP	100	1-100
+SEQ_00379	P02413	RL15_ECOLI	rplO	144	Large ribosomal subunit protein uL15	76	1-76
+SEQ_00380	P0AD44	YFHG_ECOLI	yfhG	237	Uncharacterized protein YfhG	120	1-62,180-237
+SEQ_00381	P0DSF0	YMID_ECOLI	ymiD	42	Protein YmiD	42	1-42
+SEQ_00382	P64627	YHFL_ECOLI	yhfL	55	Uncharacterized protein YhfL	55	1-55
+SEQ_00383	P0DPO2	YMJE_ECOLI	ymjE	54	Protein YmjE	54	1-54
+SEQ_00384	P0AEE3	DEGS_ECOLI	degS	355	Serine endoprotease DegS	67	1-67
+SEQ_00385	P37056	YAEF_ECOLI	yaeF	274	Probable lipoprotein peptidase YaeF	55	1-55
+SEQ_00386	A0A385XJL2	YGDT_ECOLI	ygdT	48	Protein YgdT	48	1-48
+SEQ_00387	P02919	PBPB_ECOLI	mrcB	844	Penicillin-binding protein 1B	167	1-88,766-844
+SEQ_00388	P37147	FXSA_ECOLI	fxsA	158	UPF0716 protein FxsA	69	90-158
+SEQ_00389	P40710	NLPE_ECOLI	nlpE	236	Lipoprotein NlpE	60	1-60
+SEQ_00390	P15070	FLIN_ECOLI	fliN	137	Flagellar motor switch protein FliN	71	1-71
+SEQ_00391	P76352	YEEO_ECOLI	yeeO	547	Probable FMN/FAD exporter YeeO	110	1-110
+SEQ_00392	P32681	YJAH_ECOLI	yjaH	231	Uncharacterized protein YjaH	60	1-60
+SEQ_00393	P0AG82	PSTS_ECOLI	pstS	346	Phosphate-binding protein PstS	58	1-58
+SEQ_00394	P0DKB3	MNTS_ECOLI	mntS	42	Small protein MntS	42	1-42
+SEQ_00395	P77607	YAGL_ECOLI	yagL	232	Uncharacterized protein YagL	79	1-79
+SEQ_00396	Q46802	UACR_ECOLI	uacR	592	Putative uric acid sigma-54-dependent transcriptional regulator UacR	109	484-592
+SEQ_00397	P37387	XYLF_ECOLI	xylF	330	D-xylose-binding periplasmic protein	67	264-330
+SEQ_00398	P76163	YDFV_ECOLI	ydfV	101	Uncharacterized protein YdfV	101	1-101
+SEQ_00399	P11557	DAMX_ECOLI	damX	428	Cell division protein DamX	380	1-380
+SEQ_00400	P42591	YGJJ_ECOLI	ygjJ	356	Uncharacterized protein YgjJ	73	1-73
+SEQ_00401	P0DTV7	SPEFL_ECOLI	speFL	34	Leader peptide SpeFL	34	1-34
+SEQ_00402	P0AE22	APHA_ECOLI	aphA	237	Class B acid phosphatase	56	1-56
+SEQ_00403	P0A7J7	RL11_ECOLI	rplK	142	Large ribosomal subunit protein uL11	84	59-142
+SEQ_00404	P56614	YMDF_ECOLI	ymdF	57	Uncharacterized protein YmdF	57	1-57
+SEQ_00405	P0ABH9	CLPA_ECOLI	clpA	758	ATP-dependent Clp protease ATP-binding subunit ClpA	84	114-197
+SEQ_00406	P03825	GSPB_ECOLI	gspB	139	Putative general secretion pathway protein B	92	48-139
+SEQ_00407	P0ABW9	FLGB_ECOLI	flgB	138	Flagellar basal body rod protein FlgB	98	41-138
+SEQ_00408	P0AFZ5	SULA_ECOLI	sulA	169	Cell division inhibitor SulA	55	1-55
+SEQ_00409	C1P612	YQCG_ECOLI	yqcG	46	Uncharacterized protein YqcG	46	1-46
+SEQ_00410	P39308	YJFZ_ECOLI	yjfZ	264	Uncharacterized protein YjfZ	73	1-73
+SEQ_00411	P23482	HYFB_ECOLI	hyfB	672	Hydrogenase-4 component B	120	541-660
+SEQ_00412	P75857	ELFC_ECOLI	elfC	866	Probable outer membrane usher protein ElfC	62	1-62
+SEQ_00413	P39310	YTFB_ECOLI	ytfB	212	Cell division protein YtfB	149	1-149
+SEQ_00414	P75858	ELFG_ECOLI	elfG	356	Uncharacterized fimbrial-like protein ElfG	55	1-55
+SEQ_00415	P45581	STFP_ECOLI	stfP	209	Uncharacterized protein StfP	60	1-60
+SEQ_00416	P45577	PROQ_ECOLI	proQ	232	RNA chaperone ProQ	119	87-205
+SEQ_00417	P30130	FIMD_ECOLI	fimD	878	Outer membrane usher protein FimD	69	1-69
+SEQ_00418	P42915	YRAJ_ECOLI	yraJ	838	Outer membrane usher protein YraJ	64	1-64
+SEQ_00419	P39407	YJJU_ECOLI	yjjU	357	Uncharacterized protein YjjU	61	297-357
+SEQ_00420	P39286	RSGA_ECOLI	rsgA	350	Small ribosomal subunit biogenesis GTPase RsgA	63	1-63
+SEQ_00421	P0AG59	RS14_ECOLI	rpsN	101	Small ribosomal subunit protein uS14	75	27-101
+SEQ_00422	P75680	INSO1_ECOLI	insO1	141	Putative transposase InsO for insertion sequence element IS911A	141	1-141
+SEQ_00423	P0AGD1	SODC_ECOLI	sodC	173	Superoxide dismutase [Cu-Zn]	94	50-143
+SEQ_00424	P75966	RLUE_ECOLI	rluE	217	Ribosomal large subunit pseudouridine synthase E	63	1-63
+SEQ_00425	P0AD83	LPPY_ECOLI	pyrL	44	pyr operon leader peptide	44	1-44
+SEQ_00426	P17315	CIRA_ECOLI	cirA	663	Colicin I receptor	63	1-63
+SEQ_00427	P0A930	WZA_ECOLI	wza	379	Putative polysaccharide export protein Wza	63	1-63
+SEQ_00428	P0AF45	YJBE_ECOLI	yjbE	80	Uncharacterized protein YjbE	80	1-80
+SEQ_00429	P76177	YDGH_ECOLI	ydgH	314	Protein YdgH	55	1-55
+SEQ_00430	Q46834	YGHF_ECOLI	yghF	331	Putative type II secretion system C-type protein YghF	80	164-243
+SEQ_00431	P75737	YBFP_ECOLI	ybfP	164	Uncharacterized lipoprotein YbfP	56	1-56
+SEQ_00432	P45750	HOFP_ECOLI	hofP	134	DNA utilization protein HofP	60	75-134
+SEQ_00433	P29131	FTSN_ECOLI	ftsN	319	Cell division protein FtsN	269	1-269
+SEQ_00434	P0A9A6	FTSZ_ECOLI	ftsZ	383	Cell division protein FtsZ	66	318-383
+SEQ_00435	P46889	FTSK_ECOLI	ftsK	1329	DNA translocase FtsK	695	180-874
+SEQ_00436	P24180	ACRE_ECOLI	acrE	385	Multidrug export protein AcrE	58	1-58
+SEQ_00437	P76344	ZINT_ECOLI	zinT	216	Metal-binding protein ZinT	68	1-68
+SEQ_00438	P76172	YNFD_ECOLI	ynfD	101	Uncharacterized protein YnfD	101	1-101
+SEQ_00439	P08395	SPPA_ECOLI	sppA	618	Protease 4	84	1-84
+SEQ_00440	P76573	YFGI_ECOLI	yfgI	179	Uncharacterized protein YfgI	179	1-179
+SEQ_00441	P36675	ARFA_ECOLI	arfA	72	Alternative ribosome-rescue factor A	62	11-72
+SEQ_00442	P0A8G0	UVRC_ECOLI	uvrC	610	UvrABC system protein C	82	513-594
+SEQ_00443	P75679	INSN1_ECOLI	insN1	134	Putative transposase InsN for insertion sequence element IS911A	57	1-57
+SEQ_00444	P64614	YHCN_ECOLI	yhcN	87	Uncharacterized protein YhcN	73	1-73
+SEQ_00445	P77779	YBFO_ECOLI	ybfO	477	Putative uncharacterized protein YbfO	97	381-477
+SEQ_00446	P77214	CUSF_ECOLI	cusF	110	Cation efflux system protein CusF	63	1-63
+SEQ_00447	P0DPC5	YTID_ECOLI	ytiD	47	Protein YtiD	47	1-47
+SEQ_00448	P32684	RLUF_ECOLI	rluF	290	Dual-specificity RNA pseudouridine synthase RluF	76	215-290
+SEQ_00449	P39285	MSCM_ECOLI	mscM	1107	Miniconductance mechanosensitive channel MscM	63	1-63
+SEQ_00450	P75692	YAHM_ECOLI	yahM	81	Uncharacterized protein YahM	57	1-57
+SEQ_00451	P0ACX9	YDIE_ECOLI	ydiE	63	Uncharacterized protein YdiE	63	1-63
+SEQ_00452	P56976	BLR_ECOLI	blr	41	Divisome-associated membrane protein Blr	41	1-41
+SEQ_00453	P20343	CYSX_ECOLI	cysX	130	Putative protein CysX	77	1-77
+SEQ_00454	P76115	PQQU_ECOLI	pqqU	700	Pyrroloquinoline quinone transporter	56	1-56
+SEQ_00455	P0DSH4	YIBY_ECOLI	yibY	36	Protein YibY	36	1-36
+SEQ_00456	P39180	AG43_ECOLI	flu	1039	Antigen 43	81	1-81
+SEQ_00457	P71297	YAGN_ECOLI	yagN	146	Uncharacterized protein YagN	88	59-146
+SEQ_00458	P25549	ASLA_ECOLI	aslA	551	Putative sulfatase AslA	60	1-60
+SEQ_00459	P14294	TOP3_ECOLI	topB	653	DNA topoisomerase 3	66	588-653
+SEQ_00460	P11289	YFIL_ECOLI	yfiL	121	Uncharacterized protein YfiL	57	1-57
+SEQ_00461	C1P601	RZOQ_ECOLI	rzoQ	84	Putative lipoprotein RzoQ	84	1-84
+SEQ_00462	P0A9P6	DEAD_ECOLI	deaD	629	ATP-dependent RNA helicase DeaD	200	414-512,529-629
+SEQ_00463	P0ADF3	LPRH_ECOLI	rhoL	33	rho operon leader peptide	33	1-33
+SEQ_00464	P0DPC4	YTIC_ECOLI	ytiC	33	Protein YtiC	33	1-33
+SEQ_00465	P23840	DIND_ECOLI	dinD	274	DNA damage-inducible protein D	128	147-274
+SEQ_00466	P46883	AMO_ECOLI	tynA	757	Primary amine oxidase	57	1-57
+SEQ_00467	P0CF56	INSD4_ECOLI	insD4	301	Transposase InsD for insertion element IS2H	58	1-58
+SEQ_00468	P27434	RODZ_ECOLI	rodZ	337	Cytoskeleton protein RodZ	153	121-273
+SEQ_00469	P0AA57	YOBA_ECOLI	yobA	124	Copper-binding protein YobA	60	1-60
+SEQ_00470	P0ADN6	LPTM_ECOLI	lptM	67	LPS-assembly lipoprotein LptM	67	1-67
+SEQ_00471	P13036	FECA_ECOLI	fecA	774	Fe(3+) dicitrate transport protein FecA	61	1-61
+SEQ_00472	P0AB40	BHSA_ECOLI	bhsA	85	Multiple stress resistance protein BhsA	73	1-73
+SEQ_00473	P77554	YAHJ_ECOLI	yahJ	460	Uncharacterized protein YahJ	64	1-64
+SEQ_00474	P0AAX3	YBIJ_ECOLI	ybiJ	86	Uncharacterized protein YbiJ	86	1-86
+SEQ_00475	P75780	FIU_ECOLI	fiu	760	Catecholate siderophore receptor Fiu	69	1-69
+SEQ_00476	Q46789	YGEI_ECOLI	ygeI	72	Uncharacterized protein YgeI	59	1-59
+SEQ_00477	P0AFI5	PBP7_ECOLI	pbpG	310	D-alanyl-D-alanine endopeptidase	63	1-63
+SEQ_00478	P0AC30	FTSX_ECOLI	ftsX	352	Cell division protein FtsX	75	1-75
+SEQ_00479	A5A612	YMGJ_ECOLI	ymgJ	61	Uncharacterized protein YmgJ	61	1-61
+SEQ_00480	P37617	ZNTA_ECOLI	zntA	732	Zinc/cadmium/lead-transporting P-type ATPase	75	1-75
+SEQ_00481	Q46861	YGIQ_ECOLI	ygiQ	739	UPF0313 protein YgiQ	165	221-307,662-739
+SEQ_00482	P62066	YCEQ_ECOLI	yceQ	106	Uncharacterized protein YceQ	106	1-106
+SEQ_00483	P64596	DOLP_ECOLI	dolP	191	Outer membrane lipoprotein DolP	67	1-67
+SEQ_00484	P65292	YGDI_ECOLI	ygdI	75	Uncharacterized lipoprotein YgdI	75	1-75
+SEQ_00485	P36649	CUEO_ECOLI	cueO	516	Multicopper oxidase CueO	55	1-55
+SEQ_00486	P0AG71	RMUC_ECOLI	rmuC	475	DNA recombination protein RmuC	61	415-475
+SEQ_00487	P0A705	IF2_ECOLI	infB	890	Translation initiation factor IF-2	312	20-331
+SEQ_00488	P0A9K9	SLYD_ECOLI	slyD	196	FKBP-type peptidyl-prolyl cis-trans isomerase SlyD	74	123-196
+SEQ_00489	P25738	MSYB_ECOLI	msyB	124	Acidic protein MsyB	85	40-124
+SEQ_00490	P22525	YCBB_ECOLI	ycbB	615	Probable L,D-transpeptidase YcbB	194	1-97,242-338
+SEQ_00491	P52614	FLIK_ECOLI	fliK	375	Flagellar hook-length control protein	351	1-264,289-375
+SEQ_00492	P0AAS3	YBBJ_ECOLI	ybbJ	152	Inner membrane protein YbbJ	86	67-152
+SEQ_00493	A0A385XJK5	YPAB_ECOLI	ypaB	47	Protein YpaB	47	1-47
+SEQ_00494	P0AB31	YCEK_ECOLI	yceK	75	Uncharacterized protein YceK	60	1-60
+SEQ_00495	P09127	HEMX_ECOLI	hemX	393	Protein HemX	60	1-60
+SEQ_00496	P0AA91	YEAY_ECOLI	yeaY	193	Uncharacterized lipoprotein YeaY	125	1-59,128-193
+SEQ_00497	P77381	DJLB_ECOLI	djlB	475	J domain-containing protein DjlB	70	406-475
+SEQ_00498	P66948	BEPA_ECOLI	bepA	487	Beta-barrel assembly-enhancing protease	70	1-70
+SEQ_00499	P37127	AEGA_ECOLI	aegA	659	Putative oxidoreductase AegA	80	138-217
+SEQ_00500	P0AB06	MEPK_ECOLI	mepK	182	Peptidoglycan L,D-endopeptidase MepK	57	1-57
+SEQ_00501	P0AEZ7	MLTD_ECOLI	mltD	452	Membrane-bound lytic murein transglycosylase D	67	1-67
+SEQ_00502	P0DUW2	YNHH_ECOLI	ynhH	64	Protein YnhH	64	1-64
+SEQ_00503	P58094	YCIX_ECOLI	yciX	55	Uncharacterized protein YciX	55	1-55
+SEQ_00504	P0AFG6	ODO2_ECOLI	sucB	405	Dihydrolipoyllysine-residue succinyltransferase component of 2-oxoglutarate dehydrogenase complex	156	48-203
+SEQ_00505	P25748	GALS_ECOLI	galS	346	HTH-type transcriptional regulator GalS	59	288-346
+SEQ_00506	P76106	HICA_ECOLI	hicA	58	Probable mRNA interferase toxin HicA	58	1-58
+SEQ_00507	P37642	YHJD_ECOLI	yhjD	337	Inner membrane protein YhjD	69	1-69
+SEQ_00508	P0A6Y8	DNAK_ECOLI	dnaK	638	Chaperone protein DnaK	59	580-638
+SEQ_00509	P76176	YDGD_ECOLI	ydgD	273	Uncharacterized serine protease YdgD	55	1-55
+SEQ_00510	P45955	CPOB_ECOLI	cpoB	263	Cell division coordinator CpoB	160	1-63,74-170
+SEQ_00511	C1P5Z7	SGRT_ECOLI	sgrT	43	Putative inhibitor of glucose uptake transporter SgrT	43	1-43
+SEQ_00512	P0DQD7	GNDA_ECOLI	gndA	54	Protein GndA	54	1-54
+SEQ_00513	P33924	YEJO_ECOLI	yejO	863	Putative uncharacterized outer membrane protein YejO	55	1-55
+SEQ_00514	P23367	MUTL_ECOLI	mutL	615	DNA mismatch repair protein MutL	148	310-457
+SEQ_00515	P64429	YPFJ_ECOLI	ypfJ	287	Uncharacterized protein YpfJ	100	1-100
+SEQ_00516	P21179	CATE_ECOLI	katE	753	Catalase HPII	96	1-96
+SEQ_00517	Q46786	YGEF_ECOLI	ygeF	148	Putative uncharacterized protein YgeF	60	1-60
+SEQ_00518	P0CF57	INSD5_ECOLI	insD5	301	Transposase InsD for insertion element IS2I	58	1-58
+SEQ_00519	P39398	LGOT_ECOLI	lgoT	453	Probable L-galactonate transporter	55	1-55
+SEQ_00520	P76193	YNHG_ECOLI	ynhG	334	Probable L,D-transpeptidase YnhG	188	1-123,270-334
+SEQ_00521	P76322	YEDM_ECOLI	yedM	116	Uncharacterized protein YedM	60	1-60
+SEQ_00522	P0DP69	PHNE1_ECOLI	phnE1	206	Putative cryptic phosphonate transport system permease protein PhnE1	58	149-206
+SEQ_00523	Q2EER5	YMJC_ECOLI	ymjC	60	Protein YmjC	60	1-60
+SEQ_00524	P77165	PAOA_ECOLI	paoA	229	Aldehyde oxidoreductase iron-sulfur-binding subunit PaoA	87	1-87
+SEQ_00525	P02929	TONB_ECOLI	tonB	239	Protein TonB	186	1-186
+SEQ_00526	P37652	BCSB_ECOLI	bcsB	779	Cyclic di-GMP-binding protein	89	1-89
+SEQ_00527	P0DPN5	YBGU_ECOLI	ybgU	35	Protein YbgU	35	1-35
+SEQ_00528	P46187	RSEC_ECOLI	rseC	159	Protein RseC	89	1-89
+SEQ_00529	P77609	FLXA_ECOLI	flxA	110	Protein FlxA	56	55-110
+SEQ_00530	P22524	MUKE_ECOLI	mukE	234	Chromosome partition protein MukE	59	176-234
+SEQ_00531	P0A8F8	UVRB_ECOLI	uvrB	673	UvrABC system protein B	93	560-652
+SEQ_00532	P76065	YDAU_ECOLI	ydaU	285	Uncharacterized protein YdaU	188	86-217,230-285
+SEQ_00533	P76347	YEEJ_ECOLI	yeeJ	2339	Inverse autotransporter adhesin YeeJ	181	1-181
+SEQ_00534	P45758	GSPD_ECOLI	gspD	650	Putative secretin GspD	60	591-650
+SEQ_00535	P21499	RNR_ECOLI	rnr	813	Ribonuclease R	113	701-813
+SEQ_00536	P0A8K1	PSD_ECOLI	psd	322	Phosphatidylserine decarboxylase proenzyme	60	263-322
+SEQ_00537	P0A912	PAL_ECOLI	pal	173	Peptidoglycan-associated lipoprotein	78	1-78
+SEQ_00538	P77802	ECPC_ECOLI	ecpC	841	Probable outer membrane usher protein EcpC	58	1-58
+SEQ_00539	P16926	MREC_ECOLI	mreC	367	Cell shape-determining protein MreC	188	1-92,272-367
+SEQ_00540	P25714	YIDC_ECOLI	yidC	548	Membrane protein insertase YidC	81	1-81
+SEQ_00541	P61320	LOLB_ECOLI	lolB	207	Outer-membrane lipoprotein LolB	64	1-64
+SEQ_00542	P64426	DIGH_ECOLI	digH	439	Glycosyl hydrolase DigH	80	1-80
+SEQ_00543	O32528	YPDI_ECOLI	ypdI	91	Probable lipoprotein YpdI	91	1-91
+SEQ_00544	P37016	YADK_ECOLI	yadK	198	Uncharacterized fimbrial-like protein YadK	55	1-55
+SEQ_00545	P0A7K2	RL7_ECOLI	rplL	121	Large ribosomal subunit protein bL12	78	1-78
+SEQ_00546	P33225	TORA_ECOLI	torA	848	Trimethylamine-N-oxide reductase 1	67	1-67

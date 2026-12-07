@@ -1,0 +1,97 @@
+{
+  "total_idr_mixed_families": 410,
+  "positive_proteins_before": 348,
+  "positive_proteins_after": 318,
+  "quarantined_proteins_dropped": 30,
+  "pass_families": 366,
+  "quarantine_families": 44,
+  "pass_pct": 89.27,
+  "quarantine_pct": 10.73,
+  "conserved_match_modes": {
+    "strict": 205,
+    "tol_chain": 83,
+    "anchor_core": 6
+  },
+  "tiers": {
+    "PASS_SCER_LINEAGE_EXPANSION": 39,
+    "PASS_CONSERVED_SENSU_STRICTO": 146,
+    "PASS_SUBTELOMERIC_OR_NONSYNTENIC_EXPANSION": 33,
+    "PASS_CONSERVED_DEEP_SACCHAROMYCETACEAE": 148,
+    "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 3,
+    "QUARANTINE_UNCONSERVED_MEDIUM": 41
+  },
+  "by_confidence": {
+    "high": {
+      "pass": 252,
+      "quarantine": 3
+    },
+    "medium": {
+      "pass": 114,
+      "quarantine": 41
+    }
+  },
+  "by_spacing": {
+    "dispersed": {
+      "pass": 230,
+      "quarantine": 27
+    },
+    "tandem": {
+      "pass": 119,
+      "quarantine": 15
+    },
+    "periodic": {
+      "pass": 17,
+      "quarantine": 2
+    }
+  },
+  "scrambled_negative_controls": {
+    "yeast_set_a_pos_block_scramble": {
+      "raw_calls": 19,
+      "pass": 4,
+      "quarantine": 15,
+      "tiers": {
+        "QUARANTINE_UNCONSERVED_MEDIUM": 14,
+        "PASS_CONSERVED_SENSU_STRICTO": 1,
+        "PASS_SCER_LINEAGE_EXPANSION": 1,
+        "PASS_SUBTELOMERIC_OR_NONSYNTENIC_EXPANSION": 1,
+        "PASS_CONSERVED_DEEP_SACCHAROMYCETACEAE": 1,
+        "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 1
+      }
+    },
+    "yeast_set_b_pos_dipep_scramble": {
+      "raw_calls": 72,
+      "pass": 55,
+      "quarantine": 17,
+      "tiers": {
+        "PASS_CONSERVED_DEEP_SACCHAROMYCETACEAE": 36,
+        "QUARANTINE_UNCONSERVED_MEDIUM": 14,
+        "PASS_SCER_LINEAGE_EXPANSION": 8,
+        "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 3,
+        "PASS_SUBTELOMERIC_OR_NONSYNTENIC_EXPANSION": 8,
+        "PASS_CONSERVED_SENSU_STRICTO": 3
+      }
+    },
+    "yeast_set_c_neg_block_scramble": {
+      "raw_calls": 11,
+      "pass": 2,
+      "quarantine": 9,
+      "tiers": {
+        "QUARANTINE_UNCONSERVED_MEDIUM": 8,
+        "PASS_SUBTELOMERIC_OR_NONSYNTENIC_EXPANSION": 1,
+        "PASS_SCER_LINEAGE_EXPANSION": 1,
+        "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 1
+      }
+    },
+    "yeast_set_d_neg_dipep_scramble": {
+      "raw_calls": 11,
+      "pass": 2,
+      "quarantine": 9,
+      "tiers": {
+        "QUARANTINE_UNCONSERVED_MEDIUM": 8,
+        "PASS_SUBTELOMERIC_OR_NONSYNTENIC_EXPANSION": 1,
+        "PASS_SCER_LINEAGE_EXPANSION": 1,
+        "QUARANTINE_UNCONSERVED_DISPERSED_SINGLETON": 1
+      }
+    }
+  }
+}
