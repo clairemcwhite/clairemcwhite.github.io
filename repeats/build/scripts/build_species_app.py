@@ -48,8 +48,9 @@ SPECIES_LABEL = {
     "gemmata": "Gemmata obscuriglobus (UP000245802)",
     "monosiga": "Monosiga brevicollis (choanoflagellate, UP000001357)",
     "spombe": "Schizosaccharomyces pombe (strain 972 / ATCC 24843)",
+    "dictyostelium": "Dictyostelium discoideum (strain AX4, UP000002195)",
 }
-SPECIES_SHORT = {"human": "Human", "yeast": "Yeast", "arabidopsis": "Arabidopsis", "drosophila": "Drosophila", "vaccinia": "Vaccinia", "mimivirus": "Mimivirus", "ecoli": "E. coli", "bsubtilis": "B. subtilis", "haloferax": "H. volcanii", "mjannaschii": "M. jannaschii", "celegans": "C. elegans", "gemmata": "G. obscuriglobus", "monosiga": "M. brevicollis", "spombe": "S. pombe"}
+SPECIES_SHORT = {"human": "Human", "yeast": "Yeast", "arabidopsis": "Arabidopsis", "drosophila": "Drosophila", "vaccinia": "Vaccinia", "mimivirus": "Mimivirus", "ecoli": "E. coli", "bsubtilis": "B. subtilis", "haloferax": "H. volcanii", "mjannaschii": "M. jannaschii", "celegans": "C. elegans", "gemmata": "G. obscuriglobus", "monosiga": "M. brevicollis", "spombe": "S. pombe", "dictyostelium": "D. discoideum"}
 # build/ sits inside the website's repeats/ folder; pages are written one level up.
 OUT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HUMAN = "human"  # full-length screen: data/blinded_proteome.tsv + results/screen_idr100
