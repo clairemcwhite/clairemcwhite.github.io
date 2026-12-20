@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_review_app import HTML_TEMPLATE  # noqa: E402
 from viewer_theme import restyle  # noqa: E402
 import viewer_orthologs  # noqa: E402
+import viewer_xspecies  # noqa: E402
 
 SPECIES_LABEL = {
     "human": "Human (H. sapiens)",
@@ -501,12 +502,13 @@ def build(dataset, out_path=None, siblings=()):
     reduced = any(k.get("segs") for k in key.values())
     datasets, used = [], set()
     n_copies = n_bad = n_dropped = n_emptied = 0
-    orth = None
+    orth = xs = None
     for model, res_dir in runs:
         with open(f"{res_dir}/verified_unblinded.json", encoding="utf-8") as f:
             data = json.load(f)
         if model == "carbon":  # ortholog check was run on the Carbon calls
             orth = viewer_orthologs.attach(dataset, data, key) or orth
+            xs = viewer_xspecies.attach(dataset, data, key) or xs
         n_pos = 0
         for rec in data:
             used.add(rec["seq_id"])
@@ -536,6 +538,8 @@ def build(dataset, out_path=None, siblings=()):
         "uniprot_keys": {s: key[s] for s in sorted(used) if s in key},
     }
     html = wording(restyle(patch_template(dataset, label, len(runs), siblings, reduced)))
+    if xs:  # before the ortholog check, which then sits above it
+        html = viewer_xspecies.patch(html)
     if orth:
         html = viewer_orthologs.patch(html, dataset)
     # #q=GENE in the URL pre-fills the protein search (highlights links into the catalogs this way)
@@ -558,6 +562,8 @@ def build(dataset, out_path=None, siblings=()):
     if reduced:
         print(f"  dropped {n_dropped:,} structured-context repeat families (all runs); "
               f"{n_emptied:,} protein records left with no repeat")
+    if xs:
+        print(f"  cross-species line attached to {xs[0]:,} / {xs[1]:,} compared arrays")
     if orth:
         print(f"  ortholog check attached to {orth[0]:,} / {orth[1]:,} checked arrays")
     if problems:

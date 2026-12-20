@@ -1326,6 +1326,10 @@ kbd, code { font-family: var(--font-outlier); }
 .cmp-note { font-size: var(--text-xs); color: var(--color-muted); }
 .cmp-lane-a { fill: var(--motif-0); } .cmp-lane-b { fill: var(--motif-2); } .cmp-lane-base { fill: var(--color-rule); }
 
+.xs-box { margin-bottom: var(--space-sm); }
+.xs-q { cursor: help; font-weight: 400; }
+
+
 .orth-badge.orth-q, .orth-lab.orth-q { font-weight: 700; color: var(--color-ink); }
 .orth-lab { font-weight: 600; color: var(--color-ink-2); margin-right: var(--space-2xs); }
 .orth-box { margin-bottom: var(--space-sm); }
@@ -3762,6 +3766,7 @@ kbd, code { font-family: var(--font-outlier); }
               <span class="attr-badge">Confidence: ${rep.confidence || 'high'}</span>
               <span class="attr-badge">${numCopies} copies</span>
               ${rep._orth ? `<span class="attr-badge orth-badge orth-${rep._orth[1]}" title="${escapeHtml(rep._orth[2])}">${escapeHtml(rep._orth[0])}</span>` : ''}
+              ${rep._xs && rep._xs[0] ? `<span class="attr-badge xs-badge" title="${escapeHtml(rep._xs[1])}">${escapeHtml(rep._xs[0])}</span>` : ''}
               <span class="attr-badge" style="color: ${allVerified ? 'var(--success)' : 'var(--danger)'};">
                 ${allVerified ? '&check; All copies found verbatim' : '&times; Not all copies found'}
               </span>
@@ -3773,6 +3778,12 @@ kbd, code { font-family: var(--font-outlier); }
               <div class="rationale-quote-box orth-box">
                 <div class="rationale-title">Ortholog check <span class="orth-q" tabindex="0" title="Each disordered or mixed repeat array was searched for in Ensembl Compara orthologs from 16 vertebrates (3 primates: macaque, marmoset, mouse lemur; 7 other placental mammals; 6 deeper vertebrates: opossum, chicken, zebra finch, anole, Xenopus, zebrafish) and compared with shuffles of the same segments. Found outside primates above the shuffled expectation: pass. Not found: pass as a lineage expansion only if it is a high-confidence tandem, periodic or 4+-copy array strongly enriched over shuffled sequence of the same protein; otherwise quarantine. Long consensus patterns can miss divergent orthologs, so a quarantine marks a weaker hit, not a false one.">(?)</span></div>
                 <span class="orth-lab orth-${rep._orth[1]}">${escapeHtml(rep._orth[0])}</span> ${escapeHtml(rep._orth[2])}
+              </div>
+            ` : ''}
+            ${rep._xs ? `
+              <div class="rationale-quote-box xs-box">
+                <div class="rationale-title">Across species <span class="xs-q" tabindex="0" title="Orthologs from eggNOG-mapper in ten species: human, zebrafish, D. melanogaster, C. elegans, S. cerevisiae, S. pombe, D. discoideum, A. thaliana, C. reinhardtii and B. subtilis. For each species, the orthologs are the members of the narrowest eggNOG group the two species share (up to 25 tested). The repeat counts as found when at least one ortholog has two or more copies in its predicted disordered regions and the copies outnumber those in shuffled sequence. Tested against random proteins instead of orthologs, the same rule finds the repeat in under 0.3% of cases. Not found does not mean absent: the repeat may lie outside the predicted disordered regions or have diverged beyond the pattern.">(?)</span></div>
+                ${escapeHtml(rep._xs[1])}
               </div>
             ` : ''}
             ${rep.rationale ? `

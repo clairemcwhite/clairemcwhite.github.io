@@ -66,6 +66,25 @@ for r in tsv(os.path.join(RES, 'hhv_conservation/hhv_repeat_conservation.tsv')):
         r['conservation_class'],
         f"genus {r['genus_with_repeat']}/{r['genus_orthologs']}; subfamily {r['subfamily_with_repeat']}/{r['subfamily_orthologs']}")
 
+# ---- eggNOG orthology (per protein) and cross-species repeat comparison (per array), where available
+EGG = os.path.join(HERE, 'data', 'orthologs', 'eggnog')
+egg, xs = {}, {}
+if os.path.exists(os.path.join(EGG, 'eggnog_per_protein.tsv.gz')):
+    with gzip.open(os.path.join(EGG, 'eggnog_per_protein.tsv.gz'), 'rt', newline='') as f:
+        for r in csv.DictReader(f, delimiter='\t'):
+            egg[(r['species'], r['accession'])] = r
+if os.path.exists(os.path.join(EGG, 'repeat_cross_species_summary.tsv')):
+    for r in tsv(os.path.join(EGG, 'repeat_cross_species_summary.tsv')):
+        xs[(r['species'], r['accession'], r['family_idx'])] = r
+EGG_ORGS = {k[0] for k in egg}
+def egg_cols(org, acc):
+    e = egg.get((org, acc))
+    if not e:
+        return dict(eggnog_og_cellular='', eggnog_og_eukaryota='', eggnog_seed_is_self='') if org not in EGG_ORGS else \
+               dict(eggnog_og_cellular='not mapped', eggnog_og_eukaryota='', eggnog_seed_is_self='')
+    return dict(eggnog_og_cellular=e['og_luca'], eggnog_og_eukaryota=e['og_euk'],
+                eggnog_seed_is_self={'True': 'yes', 'False': 'no'}.get(e['seed_is_own_species'], ''))
+
 # ---- human site groups, read from the live highlights page
 GROUP = ['Known', 'Known motif, new place', 'Novel', 'Other']
 s = open(os.path.join(SITE, 'highlights.html')).read()
@@ -96,9 +115,12 @@ ARR_COLS = ['organism', 'organism_name', 'input_searched', 'array_id', 'seq_id',
             'sequence_context', 'confidence', 'flags', 'coordinates', 'instances', 'rationale',
             'site_group', 'in_functional_region', 'functional_region', 'citation', 'other_reason',
             'ortholog_decision', 'ortholog_tier', 'ortholog_retention',
-            'herpesvirus_conservation', 'herpesvirus_conservation_detail']
+            'herpesvirus_conservation', 'herpesvirus_conservation_detail',
+            'eggnog_og_cellular', 'eggnog_og_eukaryota', 'eggnog_seed_is_self',
+            'cross_species_repeat_present_in', 'cross_species_repeat_absent_in', 'cross_species_no_ortholog_in']
 PROT_COLS = ['organism', 'seq_id', 'accession', 'entry_name', 'gene_name', 'description', 'seq_length',
-             'residues_searched', 'idr_segments', 'has_repeat', 'n_arrays', 'flags']
+             'residues_searched', 'idr_segments', 'has_repeat', 'n_arrays', 'flags',
+             'eggnog_og_cellular', 'eggnog_og_eukaryota', 'eggnog_seed_is_self']
 arrays, prots, counts = [], [], []
 rec_path = os.path.join(OUT, 'all_screen_records.jsonl.gz')
 with gzip.open(rec_path, 'wt') as rec:
@@ -121,6 +143,15 @@ with gzip.open(rec_path, 'wt') as rec:
                 row.update(herpesvirus_conservation=h[0], herpesvirus_conservation_detail=h[1])
             elif org.startswith('hhv'):
                 row.update(herpesvirus_conservation='not checked')
+            row.update(egg_cols(org, r['accession']))
+            x = xs.get((org, r['accession'], r['family_idx']))
+            if x:
+                row.update(cross_species_repeat_present_in=x['repeat_present_in'],
+                           cross_species_repeat_absent_in=x['repeat_absent_in'],
+                           cross_species_no_ortholog_in=x['no_ortholog_in'])
+            elif org in EGG_ORGS:
+                for c in ('cross_species_repeat_present_in', 'cross_species_repeat_absent_in', 'cross_species_no_ortholog_in'):
+                    row[c] = 'not compared'
             arrays.append(row)
         ver = json.load(open(os.path.join(RES, d, 'verified_unblinded.json')))
         for p in ver:
@@ -131,7 +162,7 @@ with gzip.open(rec_path, 'wt') as rec:
                               residues_searched=p.get('retained_aa', p['seq_length']),
                               idr_segments=u.get('segs', '') if org != 'human' else '',
                               has_repeat=str(bool(p['has_repeat'])).lower(), n_arrays=len(p['repeats']),
-                              flags=','.join(p.get('flags') or [])))
+                              flags=','.join(p.get('flags') or []), **egg_cols(org, u.get('accession', ''))))
             rec.write(json.dumps(dict(organism=org, organism_name=name, input_searched=inp, **p)) + '\n')
         counts.append((org, name, inp, len(ver), sum(1 for p in ver if p['repeats']), len(cat)))
 
@@ -181,9 +212,20 @@ Access to Gemini Carbon was provided through the Antigravity Research Access Pro
   disordered/mixed arrays): PASS or QUARANTINE from the ortholog check, its tier, and how many orthologs per clade
   keep the repeat. "not checked" = not part of the ortholog check (e.g. structured arrays).
 - `herpesvirus_conservation` (HHV-1, EBV, HCMV, KSHV): cross-virus conservation class and genus/subfamily counts.
+- `eggnog_og_cellular` / `eggnog_og_eukaryota` (human, S. cerevisiae, A. thaliana, D. melanogaster, C. elegans,
+  B. subtilis): the protein's eggNOG orthologous group at the cellular-organisms and Eukaryota levels, from
+  eggNOG-mapper. `eggnog_seed_is_self`: whether eggNOG-mapper's best hit was the protein itself.
+- `cross_species_repeat_present_in` / `_absent_in` / `_no_ortholog_in` (same organisms; disordered/mixed arrays):
+  the repeat searched for in the predicted-IDR segments of the protein's eggNOG orthologs in ten species
+  (human, D. rerio, D. melanogaster, C. elegans, S. cerevisiae, S. pombe, D. discoideum, A. thaliana,
+  C. reinhardtii, B. subtilis). Orthologs are the members of the narrowest eggNOG group the two species share
+  (up to 25 tested). Present = at least one ortholog has two or more matches and the copies outnumber shuffled
+  sequence (exact pattern: fold >= 2 or z >= 2.5; tolerant pattern: fold >= 2.5 and z >= 3). Against random
+  proteins the same test is positive in 0.26% of cases, against orthologs in 10.1%.
 
 ## all_proteins_screened.tsv columns
 
+The `eggnog_*` columns are as in all_repeat_arrays.tsv.
 `residues_searched` is the number of residues given to the model: the full length for human, the predicted-IDR
 residues for every other organism (`idr_segments` gives the spans).
 """
