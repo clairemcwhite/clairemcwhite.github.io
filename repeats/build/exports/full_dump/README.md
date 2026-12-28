@@ -1,6 +1,6 @@
 # Protein repeat screen: full data dump
 
-Built 2026-12-20 by `scripts/build_full_dump.py`. Repeats were found by Gemini Carbon
+Built 2026-12-28 by `scripts/build_full_dump.py`. Repeats were found by Gemini Carbon
 reading sequences alone (no tools, code or search); every copy's coordinates were checked against the sequence.
 Access to Gemini Carbon was provided through the Antigravity Research Access Program.
 
